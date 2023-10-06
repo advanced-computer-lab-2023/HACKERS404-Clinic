@@ -13,7 +13,6 @@ const emergencyContactSchema = new Schema({
 });
 
 const EmergencyContact = mongoose.model('EmergencyContact', emergencyContactSchema);
-module.exports = EmergencyContact;
 
 const patientSchema = new Schema({
     username: {
@@ -55,4 +54,7 @@ const patientSchema = new Schema({
 });
 
 const Patient = mongoose.model('Patient', patientSchema);
-module.exports = Patient;
+module.exports = {
+    PatientModel : Patient,
+    EmergencyContactModel : EmergencyContact
+}
