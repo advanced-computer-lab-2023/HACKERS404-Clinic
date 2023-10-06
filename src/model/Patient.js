@@ -29,6 +29,10 @@ const patientSchema = new Schema({
     mobileNumber: {
         type: String,
         required: true
+    },
+    family: {
+        type: Array,
+        required: false
     }
 });
 
