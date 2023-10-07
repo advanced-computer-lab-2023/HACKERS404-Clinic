@@ -1,19 +1,6 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const emergencyContactSchema = new Schema({
-    fullName: {
-        type: String,
-        required: true
-    },
-    mobileNumber: {
-        type: String,
-        required: true
-    }
-});
-
-const EmergencyContact = mongoose.model('EmergencyContact', emergencyContactSchema);
-
 const patientSchema = new Schema({
     username: {
         type: String,
@@ -47,14 +34,15 @@ const patientSchema = new Schema({
         type: Array,
         required: false
     },
-    emergencyContact: {
-        type: EmergencyContact,
+    emergencyContactFullName: {
+        type: String,
+        required: true
+    },
+    emergencyContactMobileNumber:{
+        type: String,
         required: true
     }
 });
 
 const Patient = mongoose.model('Patient', patientSchema);
-module.exports = {
-    PatientModel : Patient,
-    EmergencyContactModel : EmergencyContact
-}
+module.exports = {Patient};
