@@ -22,3 +22,8 @@ let clinicDB = mongoose.connection.useDb("Clinic").db;
 app.get("/home", async(req, res) => {
     res.status(200).send("Everything is Here");
 });
+
+app.post("/message", async(req, res) => {
+  console.log("NodeJS Server is connected to ReactJS");
+  res.redirect("/home");
+});

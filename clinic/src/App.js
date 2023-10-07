@@ -17,6 +17,9 @@ function App() {
         >
           Learn React
         </a>
+        <form action='/message' method='POST'>
+          <button type='submit'>Connected?</button>
+        </form>
       </header>
     </div>
   );
