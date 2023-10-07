@@ -1,3 +1,6 @@
+import React from "react";
+
+
 const express = require("express");
 const mongoose = require('mongoose');
 mongoose.set('strictQuery', false);

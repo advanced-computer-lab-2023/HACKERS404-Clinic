@@ -41,7 +41,16 @@ const patientSchema = new Schema({
     emergencyContactMobileNumber:{
         type: String,
         required: true
+    },
+    medicalHistory:{
+        type: String,
+        required: true
+    },
+    allergies:{
+        type: String,
+        required: true
     }
+
 });
 
 const Patient = mongoose.model('Patient', patientSchema);

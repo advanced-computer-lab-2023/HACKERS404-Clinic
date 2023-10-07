@@ -27,6 +27,10 @@ const doctorSchema = new Schema({
         type: Double,
         required: true
     },
+    speciality:{
+        type: String,
+        required: true
+    },
     affiliation: {
         type: String,
         required: true
