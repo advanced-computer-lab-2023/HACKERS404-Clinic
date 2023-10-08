@@ -1,5 +1,6 @@
 const PatientModel = require("../model/Patient.js");
 const FamilyMemberModel = require("../model/FamilyMember.js");
+const AppointmentModel = require("../model/Appointment.js");
 const {default: mongoose} = require("mongoose");
 
 const createPatient = async(req, res) => {
@@ -28,8 +29,30 @@ const addFamilyMember = async(req, res) => {
     }
 };
 
+const makeAppointmentWithDoctor = async(req, res) => {
+    try{
+        const {patientID, doctorID} = req.params;
+        const {date, onSite, location} = req.body;
+        if(onSite && (!location || location === "")){
+            res.status(400).send("location with not entered");
+            return;
+        }
+        const appointment = await AppointmentModel.create({
+            patientID,
+            doctorID,
+            date,
+            onSite,
+            location
+        });
+        res.status(200).send(`Successfully Created the Appointment with ID ${appointment._id}.`);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
 module.exports = {
     createPatient,
     updatePatient,
-    addFamilyMember
+    addFamilyMember,
+    makeAppointmentWithDoctor
 }
