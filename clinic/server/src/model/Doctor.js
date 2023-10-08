@@ -24,9 +24,9 @@ const doctorSchema = new Schema({
         required: true
     },
     hourlyRate: {
-        type: Double,
-        required: true
-    },
+        type: Number, // Use Number as the schema type if it represents a numeric value
+        required: true, // Add any other necessary schema options
+      },
     speciality:{
         type: String,
         required: true

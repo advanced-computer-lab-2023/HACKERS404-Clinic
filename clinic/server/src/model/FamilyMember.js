@@ -3,7 +3,7 @@ const Schema = mongoose.Schema;
 
 const familyMemberSchema = new Schema({
     name: {
-        tpye: String,
+        type: String,
         required: true
     },
     nationalID: {
