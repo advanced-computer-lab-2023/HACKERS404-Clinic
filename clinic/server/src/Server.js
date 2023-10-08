@@ -37,7 +37,7 @@ app.get("/api/adminstrator/doctors", getDoctors);
 app.post("/api/administrator/health-packages", addHealthPackage);
 app.put("/api/administrator/health-packages/:id", updateHealthPackage);
 app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
-app.put("/patient/addFamilyMember/:id", addFamilyMember);
+app.post("/patient/addFamilyMember/:id", addFamilyMember);
 
 
 
