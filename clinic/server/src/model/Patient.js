@@ -31,10 +31,6 @@ const patientSchema = new Schema({
         type: String,
         required: true
     },
-    family: {
-        type: Array,
-        required: false
-    },
     emergencyContactFullName: {
         type: String,
         required: true

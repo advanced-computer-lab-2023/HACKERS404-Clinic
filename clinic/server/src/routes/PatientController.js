@@ -14,32 +14,15 @@ const addFamilyMember = async(req, res) => {
     try{
         const {id} = req.params;
         const {name, nationalID, age, gender, relation} = req.body;
-        const familyMember = new FamilyMemberModel({
+        const familyMember = await FamilyMemberModel.create({
             name: name,
             nationalID: nationalID,
             age: age,
             gender: gender,
-            relation: relation
+            relation: relation,
+            patientID: id
         });
-        const patient = await PatientModel.findById(id);
-        patient.family.push(familyMember);
-        // PatientModel.findByIdAndUpdate(id, {
-        //     username: patient.username,
-        //     name: patient.name,
-        //     email: patient.email,
-        //     password: patient.password,
-        //     dateOfBirth: patient.dateOfBirth,
-        //     gender: patient.gender,
-        //     mobileNumber: patient.mobileNumber,
-        //     emergencyContactFullName: patient.emergencyContactFullName,
-        //     emergencyContactMobileNumber: patient.emergencyContactMobileNumber,
-        //     medicalHistory: patient.medicalHistory,
-        //     allergies: patient.allergies,
-        //     healthPackage: patient.healthPackage,
-        //     family: patient.family
-        // });
-        patient.save();
-        res.status(200).send("Successfully added family member to the patient");
+        res.status(200).send(`Successfully added family member ${familyMember.name} to the patient`);
     }catch(error){
         res.status(400).send(error);
     }
