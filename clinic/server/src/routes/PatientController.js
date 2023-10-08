@@ -11,13 +11,41 @@ const updatePatient = async(req, res) => {
 };
 
 const addFamilyMember = async(req, res) => {
-    const {id} = req.params;
-    const {name, nationalID, age, gender, relation} = req.body;
-    const familyMember = new FamilyMemberModel({
-        name: name,
-        nationalID: nationalID,
-        age: age,
-        gender: gender,
-        relation: relation
-    });
+    try{
+        const {id} = req.params;
+        const {name, nationalID, age, gender, relation} = req.body;
+        const familyMember = new FamilyMemberModel({
+            name: name,
+            nationalID: nationalID,
+            age: age,
+            gender: gender,
+            relation: relation
+        });
+        const patient = await PatientModel.findById(id);
+        patient.family.push(familyMember);
+        // PatientModel.findByIdAndUpdate(id, {
+        //     username: patient.username,
+        //     name: patient.name,
+        //     email: patient.email,
+        //     password: patient.password,
+        //     dateOfBirth: patient.dateOfBirth,
+        //     mobileNumber: patient.mobileNumber,
+        //     emergencyContactFullName: patient.emergencyContactFullName,
+        //     emergencyContactMobileNumber: patient.emergencyContactMobileNumber,
+        //     medicalHistory: patient.medicalHistory,
+        //     allergies: patient.allergies,
+        //     healthPackage: patient.healthPackage,
+        //     family: patient.family
+        // });
+        patient.save();
+        res.status(200).send("Successfully added family member to the patient");
+    }catch(error){
+        //TODO
+    }
 };
+
+module.exports = {
+    createPatient,
+    updatePatient,
+    addFamilyMember
+}
