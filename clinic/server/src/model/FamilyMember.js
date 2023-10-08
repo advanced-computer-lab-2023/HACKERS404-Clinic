@@ -22,6 +22,11 @@ const familyMemberSchema = new Schema({
     relation: {
         type: String,
         required: true
+    },
+    patientID: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "Patient"
     }
 });
 
