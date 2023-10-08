@@ -38,6 +38,11 @@ const doctorSchema = new Schema({
     educationalBackground: {
         type: String,
         required: true
+    },
+    healthPackage: {
+        type: String,
+        enum: ['Silver', 'Gold', 'Platinum'],
+        default: 'Silver'
     }
 });
 

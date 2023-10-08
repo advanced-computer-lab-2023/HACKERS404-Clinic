@@ -49,6 +49,11 @@ const patientSchema = new Schema({
     allergies:{
         type: String,
         required: true
+    },
+    healthPackage: {
+        type: String,
+        enum: ['Silver', 'Gold', 'Platinum'],
+        default: 'null'
     }
 
 });

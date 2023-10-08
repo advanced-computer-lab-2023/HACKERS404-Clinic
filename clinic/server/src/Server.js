@@ -1,8 +1,9 @@
 const express = require('express');
 const cors = require('cors');
 const Doctor = require('./model/Doctor');
-const {getDoctors} = require("./routes/Adminstrator");
 const mongoose = require('mongoose');
+const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage } = require("./routes/Adminstrator");
+
 mongoose.set('strictQuery', false);
 require("dotenv").config();
 
@@ -32,7 +33,9 @@ app.get("/home", async (req, res) => {
 });
 
 app.get("/api/adminstrator/doctors", getDoctors);
-
+app.post("/api/administrator/health-packages", addHealthPackage);
+app.put("/api/administrator/health-packages/:id", updateHealthPackage);
+app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
 
 
 
