@@ -41,7 +41,7 @@ const addFamilyMember = async(req, res) => {
         patient.save();
         res.status(200).send("Successfully added family member to the patient");
     }catch(error){
-        //TODO
+        res.status(400).send(error);
     }
 };
 
