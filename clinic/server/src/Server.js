@@ -3,7 +3,7 @@ const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage } = require("./routes/Adminstrator");
-const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor} = require("./routes/PatientController")
+const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers} = require("./routes/PatientController")
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -39,6 +39,7 @@ app.put("/api/administrator/health-packages/:id", updateHealthPackage);
 app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
 app.post("/patient/addFamilyMember/:id", addFamilyMember);
 app.post("/patient/makeAppointment/:patientID/:doctorID", makeAppointmentWithDoctor);
+app.get("/patient/viewRegisteredFamilyMembers/:patientID", viewResgisteredFamilyMembers);
 
 
 

@@ -29,6 +29,16 @@ const addFamilyMember = async(req, res) => {
     }
 };
 
+const viewResgisteredFamilyMembers = async(req, res) => {
+    try{
+        const {patientID} = req.params;
+        const registeredFamilyMembers = await FamilyMemberModel.find({patientID: patientID});
+        res.status(200).json(registeredFamilyMembers);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
         const {patientID, doctorID} = req.params;
@@ -54,5 +64,6 @@ module.exports = {
     createPatient,
     updatePatient,
     addFamilyMember,
+    viewResgisteredFamilyMembers,
     makeAppointmentWithDoctor
 }
