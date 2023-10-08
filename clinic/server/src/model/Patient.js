@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-mongoose.connection = mongoose.connection.useDb("Clinic");
+// mongoose.connection = mongoose.connection.useDb("Clinic");
 const Schema = mongoose.Schema;
 
 const patientSchema = new Schema({
