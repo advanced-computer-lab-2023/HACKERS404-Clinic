@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+mongoose.connection = mongoose.connection.useDb("Clinic");
 const Schema = mongoose.Schema;
 
 const familyMemberSchema = new Schema({
