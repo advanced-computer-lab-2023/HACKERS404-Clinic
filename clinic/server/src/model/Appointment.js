@@ -1,0 +1,38 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const appointmentSchema = new Schema({
+    patientID: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "Patient"
+    },
+    doctorID: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "Doctor"
+    },
+    date: {
+        type: Date,
+        required: true
+    },
+    onSite: {
+        type: Boolean,
+        required: false,
+        default: true
+    },
+    location: {
+        type: String,
+        required: false,
+        default: ""
+    },
+    status: {
+        type: String,
+        required: false,
+        enum: ["Pending", "Cancelled", "Postponed", "Completed"],
+        default: "Pending"
+    }
+});
+
+const Appointment = mongoose.model('Appointment', appointmentSchema);
+module.exports = Appointment;
