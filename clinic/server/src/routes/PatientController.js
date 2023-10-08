@@ -29,6 +29,7 @@ const addFamilyMember = async(req, res) => {
         //     email: patient.email,
         //     password: patient.password,
         //     dateOfBirth: patient.dateOfBirth,
+        //     gender: patient.gender,
         //     mobileNumber: patient.mobileNumber,
         //     emergencyContactFullName: patient.emergencyContactFullName,
         //     emergencyContactMobileNumber: patient.emergencyContactMobileNumber,
