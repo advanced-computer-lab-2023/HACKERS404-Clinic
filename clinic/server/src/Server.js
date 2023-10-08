@@ -1,29 +1,38 @@
-const express = require("express");
+const express = require('express');
+const cors = require('cors');
+const Doctor = require('./model/Doctor');
+const {getDoctors} = require("./routes/Adminstrator");
 const mongoose = require('mongoose');
 mongoose.set('strictQuery', false);
 require("dotenv").config();
+
 const MongoURI = process.env.MONGO_URI;
 
-const app = express();
+const app = express(); // Initialize the Express app here
 const PORT = process.env.PORT || "8000";
 
+app.use(cors());
+app.use(express.json()); 
+
 mongoose.connect(MongoURI)
-.then(()=>{
-  console.log("MongoDB is now connected!")
-// Starting server
- app.listen(PORT, () => {
-    console.log(`Listening to requests on http://localhost:${PORT}`);
+  .then(() => {
+    console.log("MongoDB is now connected!");
+
+    // Start the server after the database connection is established
+    app.listen(PORT, () => {
+      console.log(`Listening to requests on http://localhost:${PORT}`);
+    });
   })
-})
-.catch(err => console.log(err));
+  .catch((err) => console.log(err));
 
 let clinicDB = mongoose.connection.useDb("Clinic").db;
 
-app.get("/home", async(req, res) => {
-    res.status(200).send("Everything is Here");
+app.get("/home", async (req, res) => {
+  res.status(200).send("Everything is Here");
 });
 
-app.post("/message", async(req, res) => {
-  console.log("NodeJS Server is connected to ReactJS");
-  res.redirect("/home");
-});
+app.get("/api/adminstrator/doctors", getDoctors);
+
+
+
+
