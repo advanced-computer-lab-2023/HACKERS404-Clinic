@@ -3,8 +3,8 @@ const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage } = require("./routes/Adminstrator");
-const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatus, searchDoctorByNameSpecialty} = require("./routes/PatientController");
-const {filterAppointmentsByDateOrStatus, selectPatient} = require("./routes/DoctorController");
+const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, searchDoctorByNameSpecialty, filterAppointmentsByDateOrStatusPatient} = require("./routes/PatientController");
+const {filterAppointmentsByDateStatus, selectPatient} = require("./routes/DoctorController");
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -41,8 +41,8 @@ app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
 app.post("/patient/addFamilyMember/:id", addFamilyMember);
 app.post("/patient/makeAppointment/:patientID/:doctorID", makeAppointmentWithDoctor);
 app.get("/patient/viewRegisteredFamilyMembers/:patientID", viewResgisteredFamilyMembers);
-app.get("/patient/filterAppointments/:patientID", filterAppointmentsByDateOrStatus);
-app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatus);
+app.get("/patient/filterAppointments/:patientID", filterAppointmentsByDateOrStatusPatient);
+app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateStatus);
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
 
