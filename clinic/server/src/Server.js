@@ -4,7 +4,7 @@ const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage } = require("./routes/Adminstrator");
 const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatus, searchDoctorByNameSpecialty} = require("./routes/PatientController");
-const {filterAppointmentsByDateStatus, selectPatient} = require("./routes/DoctorController");
+const {filterAppointmentsByDateOrStatus, selectPatient} = require("./routes/DoctorController");
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -42,8 +42,17 @@ app.post("/patient/addFamilyMember/:id", addFamilyMember);
 app.post("/patient/makeAppointment/:patientID/:doctorID", makeAppointmentWithDoctor);
 app.get("/patient/viewRegisteredFamilyMembers/:patientID", viewResgisteredFamilyMembers);
 app.get("/patient/filterAppointments/:patientID", filterAppointmentsByDateOrStatus);
-app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateStatus);
+app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatus);
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
 
 
+const loginRoute = require('./routes/login');
+const adminDashboardRoute = require('./routes/Admindashboard'); 
+const patientRoute = require('./routes/patientRoutes');
+const doctorRoute = require('./routes/doctorRoutes');
+
+app.use('/login', loginRoute);
+app.use('/Admindashboard', adminDashboardRoute); 
+app.use('/api/patient', patientRoute);
+app.use('/api/doctor', doctorRoute);

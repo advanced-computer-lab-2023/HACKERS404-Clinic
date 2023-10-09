@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Paper, Tabs, Tab, Box } from '@mui/material';
+
+function AdminDashboard() {
+    const [newAdminUsername, setNewAdminUsername] = useState('');
+    const [newAdminPassword, setNewAdminPassword] = useState('');
+    const [removeUsername, setRemoveUsername] = useState('');
+    const [value, setValue] = useState(0);
+
+    const handleAddAdmin = async () => {
+        try {
+            await axios.post('http://localhost:7000/Admindashboard/add-admin', { username: newAdminUsername, password: newAdminPassword });
+            alert('Administrator added successfully!');
+        } catch (error) {
+            console.error('Error adding administrator:', error);
+            alert('Failed to add administrator. Try Again!!');
+        }
+    };
+
+    const handleRemoveUser = async () => {
+        try {
+            await axios.post('http://localhost:7000/Admindashboard/remove-user', { username: removeUsername });
+            alert('User removed successfully!');
+        } catch (error) {
+            console.error('Error removing user:', error);
+            alert('Failed to remove user. Please try again!!');
+        }
+    };
+
+    const handleChange = (event, newValue) => {
+      setValue(newValue);
+  };
+  return (
+    <div>
+        <AppBar position="static">
+            <Toolbar>
+                <Typography variant="h6" style={{ flexGrow: 1 }}>
+                    Welcome to the Admin Dashboard
+                </Typography>
+            </Toolbar>
+        </AppBar>
+        <Container style={{ marginTop: '2em', padding: '2em' }}>
+            <h1>Admin Dashboard</h1>
+            <AppBar position="static" color="default">
+                <Tabs value={value} onChange={handleChange} indicatorColor="primary" textColor="primary" variant="fullWidth">
+                    <Tab label="Add Administrator" />
+                    <Tab label="Remove User" />
+                </Tabs>
+            </AppBar>
+            <TabPanel value={value} index={0}>
+                <Box p={3}>
+                    <h2>Add Administrator</h2>
+                    <TextField 
+                        fullWidth
+                        variant="outlined"
+                        margin="normal"
+                        label="Username" 
+                        value={newAdminUsername} 
+                        onChange={(e) => setNewAdminUsername(e.target.value)} 
+                    />
+                    <TextField 
+                        fullWidth
+                        variant="outlined"
+                        margin="normal"
+                        type="password" 
+                        label="Password" 
+                        value={newAdminPassword} 
+                        onChange={(e) => setNewAdminPassword(e.target.value)} 
+                    />
+                    <Button variant="contained" color="primary" onClick={handleAddAdmin}>Add Administrator</Button>
+                </Box>
+            </TabPanel>
+            <TabPanel value={value} index={1}>
+                <Box p={3}>
+                    <h2>Remove User</h2>
+                    <TextField 
+                        fullWidth
+                        variant="outlined"
+                        margin="normal"
+                        label="Username" 
+                        value={removeUsername} 
+                        onChange={(e) => setRemoveUsername(e.target.value)} 
+                    />
+                    <Button variant="contained" color="secondary" onClick={handleRemoveUser}>Remove User</Button>
+                </Box>
+            </TabPanel>
+        </Container>
+    </div>
+);
+}
+
+function TabPanel(props) {
+const { children, value, index, ...other } = props;
+
+return (
+    <div
+        role="tabpanel"
+        hidden={value !== index}
+        id={`simple-tabpanel-${index}`}
+        aria-labelledby={`simple-tab-${index}`}
+        {...other}
+    >
+        {value === index && (
+            <Box>
+                <Typography>{children}</Typography>
+            </Box>
+        )}
+    </div>
+);
+}
+
+export default AdminDashboard;
