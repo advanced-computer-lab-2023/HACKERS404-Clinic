@@ -2,9 +2,11 @@ const express = require('express');
 const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
+
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage, getHealthPackages } = require("./routes/Adminstrator");
 const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor, selectPatient} = require("./routes/DoctorController");
+
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
