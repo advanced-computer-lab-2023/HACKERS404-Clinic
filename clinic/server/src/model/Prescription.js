@@ -26,5 +26,5 @@ medication:{
 }}
 );
 
-const Prescritption = mongoose.Model('Prescription', prescritptionSchema );
+const Prescritption = mongoose.model('Prescription', prescritptionSchema );
 module.exports = Prescritption;
