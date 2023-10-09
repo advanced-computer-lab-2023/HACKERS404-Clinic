@@ -21,7 +21,7 @@ function Login() {
         setError(null);
 
         try {
-          const response = await axios.post('http://localhost:7000/login', { username, password });
+          const response = await axios.post('http://localhost:8000/login', { username, password });
           if (response.data.message === 'Login successful') {
               switch(response.data.userType) {
                   case 'Admin':
