@@ -1,8 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect,useState } from 'react';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
+import { Link } from 'react-router-dom';
+
+
 
 function HealthPackges() {
+
+
+    function deleteRecordById(id) {
+        axios.delete(`'http://localhost:8000/api/administrator/health-packages/`+id)
+          .then(response => {
+            // Handle success (e.g., update UI)
+            console.log('Record deleted successfully.');
+          })
+          .catch(error => {
+            // Handle error (e.g., show an error message)
+            console.error('Error deleting record:', error);
+          });
+      }
+      const handleDeleteClick = (id) => {
+        deleteRecordById(id);
+      };
+
 const [formData, setFormData] = useState({
     name: '',
     price: '',
@@ -10,7 +30,26 @@ const [formData, setFormData] = useState({
     medicineDiscount: '',
     familyMemberDiscount: '',
    
-});
+})
+const [HealthPackges, setHealthPackges] = useState([]);
+const [error, setError] = useState(null);
+
+useEffect(() => {
+  const fetchHealthPackges = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/administrator/health-packages');
+      setHealthPackges(response.data);
+    } catch (err) {
+      setError('Error fetching HealthPackges data');
+      console.error(err);
+    }
+  };
+
+  fetchHealthPackges();
+}, []);
+
+
+
 
 const handleChange = (event) => {
     const { name, value } = event.target;
@@ -19,6 +58,7 @@ const handleChange = (event) => {
       [name]: value,
     });
   };
+
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -32,6 +72,8 @@ const handleChange = (event) => {
       // Handle error (e.g., display an error message, etc.)
     }
   };
+
+
 
 return (
     <form onSubmit={handleSubmit}>
@@ -57,26 +99,33 @@ return (
         </Grid>
     </Grid>
     <div>
-      <h1>Patient Information</h1>
+      <h1>HealthPackges Information</h1>
       {error && <p>{error}</p>}
       <table>
         <thead>
           <tr>
-            <th>username</th>
             <th>name</th>
-            <th>email</th>
-            <th>dateOfBirth</th>
-            <th>gender</th>
-            <th>mobileNumber</th>
-            <th>emergencyContactName</th>
-            <th>emergencyContactNumber</th>
-            <th>emergencyContactRelation</th>
-
-
-
+            <th>price</th>
+            <th>doctorSessionDiscount</th>
+            <th>medicineDiscount</th>
+            <th>familyMemberDiscount</th>
+            <th>Edit/Delete</th>
           </tr>
         </thead>
-        
+        <tbody>
+          {HealthPackges.map((HealthPackges) => (
+            <tr key={HealthPackges._id}>
+              <td>{HealthPackges.name}</td>
+              <td>{HealthPackges.price}</td>
+              <td>{HealthPackges.doctorSessionDiscount}</td>
+              <td>{HealthPackges.medicineDiscount}</td>
+              <td>{HealthPackges.familyMemberDiscount}</td>
+              <td>
+              <Link to={"/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="" onClick={() => { handleDeleteClick(HealthPackges._id)}}>delete</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
       </table>
     </div>
     </form>
