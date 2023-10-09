@@ -61,7 +61,7 @@ const makeAppointmentWithDoctor = async(req, res) => {
     }
 };
 
-const filterAppointmentsByDateOrStatus = async(req, res) => {
+const filterAppointmentsByDateOrStatusPatient = async(req, res) => {
     try{
         const {patientID} = req.params;
         const {date, status} = req.body;
@@ -97,6 +97,6 @@ module.exports = {
     addFamilyMember,
     viewResgisteredFamilyMembers,
     makeAppointmentWithDoctor,
-    filterAppointmentsByDateOrStatus,
+    filterAppointmentsByDateOrStatusPatient,
     searchDoctorByNameSpecialty
 }

@@ -1,5 +1,5 @@
+const { Double } = require("mongodb");
 const mongoose = require("mongoose");
-// mongoose.connection = mongoose.connection.useDb("Clinic");
 const Schema = mongoose.Schema;
 
 const patientSchema = new Schema({
@@ -31,6 +31,10 @@ const patientSchema = new Schema({
         type: String,
         required: true
     },
+    family: {
+        type: Array,
+        required: false
+    },
     emergencyContactFullName: {
         type: String,
         required: true
@@ -41,11 +45,11 @@ const patientSchema = new Schema({
     },
     medicalHistory:{
         type: String,
-        required: true
+        required: false
     },
     allergies:{
         type: String,
-        required: true
+        required: false
     },
     healthPackage: {
         type: String,
@@ -55,5 +59,5 @@ const patientSchema = new Schema({
 
 });
 
-const Patient = mongoose.model('Patient', patientSchema);
-module.exports = Patient;
+const PatientModel = mongoose.model('Patient', patientSchema,'Patient');
+module.exports = {PatientModel};
