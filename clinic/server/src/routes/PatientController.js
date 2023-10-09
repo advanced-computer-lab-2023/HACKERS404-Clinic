@@ -1,6 +1,7 @@
 const PatientModel = require("../model/Patient.js");
 const FamilyMemberModel = require("../model/FamilyMember.js");
 const AppointmentModel = require("../model/Appointment.js");
+const DoctorModel = require("../model/Doctor.js");
 const {default: mongoose} = require("mongoose");
 
 const createPatient = async(req, res) => {
@@ -71,11 +72,31 @@ const filterAppointmentsByDateOrStatus = async(req, res) => {
     }
 };
 
+const searchDoctorByNameSpecialty = async(req, res) => {
+    try{
+        const {name, speciality} = req.body;
+        let allDoctors;
+        if(name && !speciality){
+            allDoctors = DoctorModel.find({name: name});
+        }else if(!name && speciality){
+            allDoctors = DoctorModel.find({speciality: speciality});
+        }else if(name && speciality){
+            allDoctors = DoctorModel.find({name: name, speciality: speciality});
+        }else {
+            allDoctors = DoctorModel.find({});
+        }
+        res.status(200).json(allDoctors);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
 module.exports = {
     createPatient,
     updatePatient,
     addFamilyMember,
     viewResgisteredFamilyMembers,
     makeAppointmentWithDoctor,
-    filterAppointmentsByDateOrStatus
+    filterAppointmentsByDateOrStatus,
+    searchDoctorByNameSpecialty
 }
