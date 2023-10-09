@@ -7,6 +7,9 @@ import AdminDashboard from './AdminDashboard';
 import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 import HealthPackges from './Components/HealthPackges';
+import HealthPackgesEdit from './Components/HealthPackgesEdit';
+
+import './Table.css';
 
 function Navigation() {
   const location = useLocation();
@@ -18,7 +21,7 @@ function Navigation() {
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" style={{ flexGrow: 1 }}>
-            Virtual Pharmacy
+            Virtual Clinc
           </Typography>
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
             Register Doctor
@@ -49,6 +52,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
           <Route path="/healthpackges" element={<HealthPackges />} />
+          <Route path="/healthpackges/edit" element={<HealthPackgesEdit />} />
         </Routes>
       </Container>
     </Router>
