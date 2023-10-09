@@ -1,4 +1,5 @@
 const AppointmentModel = require("../model/Appointment");
+const PatientModel = require("../model/Patient");
 const DoctorModel = require("../model/Doctor");
 const {default:mongoose} = require("mongoose");
 
@@ -13,6 +14,17 @@ const filterAppointmentsByDateOrStatus = async(req, res) => {
     }
 };
 
+const selectPatient = async(req, res) => {
+    try{
+        const {patientID} = req.params;
+        const selectedPatient = PatientModel.findById(patientID);
+        res.status(200).json(selectedPatient);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
 module.exports = {
-    filterAppointmentsByDateOrStatus
+    filterAppointmentsByDateOrStatus,
+    selectPatient
 }
