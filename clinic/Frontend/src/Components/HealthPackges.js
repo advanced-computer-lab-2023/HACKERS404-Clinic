@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { Button, TextField, Typography, Grid } from '@mui/material';
+
+function HealthPackges() {
+const [formData, setFormData] = useState({
+    name: '',
+    price: '',
+    doctorSessionDiscount: '',
+    medicineDiscount: '',
+    familyMemberDiscount: '',
+   
+});
+
+const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      // Replace the URL with your API endpoint
+      const response = await axios.post('http://localhost:8000/api/administrator/health-packages', formData);
+      console.log('Data saved:', response.data);
+      // Handle success (e.g., display a success message, redirect user, etc.)
+    } catch (error) {
+      console.error('Error saving data:', error);
+      // Handle error (e.g., display an error message, etc.)
+    }
+  };
+
+return (
+    <form onSubmit={handleSubmit}>
+    <Typography variant="h4" gutterBottom>HealthPackges</Typography>
+    <Grid container spacing={3} direction="column">
+        <Grid item>
+        <TextField label="Name" name="name" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+        <TextField label="Price" name="price" type="number" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+        <TextField label="Doctor Session Discount" name="doctorSessionDiscount" type="number" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+        <TextField label="Medicine Discount" name="medicineDiscount" type="number" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+        <TextField label="Family Member Discount" name="familyMemberDiscount" type="number" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+        <Button type="submit" variant="contained" color="primary">Add</Button>
+        </Grid>
+    </Grid>
+    <div>
+      <h1>Patient Information</h1>
+      {error && <p>{error}</p>}
+      <table>
+        <thead>
+          <tr>
+            <th>username</th>
+            <th>name</th>
+            <th>email</th>
+            <th>dateOfBirth</th>
+            <th>gender</th>
+            <th>mobileNumber</th>
+            <th>emergencyContactName</th>
+            <th>emergencyContactNumber</th>
+            <th>emergencyContactRelation</th>
+
+
+
+          </tr>
+        </thead>
+        
+      </table>
+    </div>
+    </form>
+);
+}
+
+export default HealthPackges;

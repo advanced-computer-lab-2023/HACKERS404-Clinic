@@ -6,6 +6,7 @@ import Login from './Login';
 import AdminDashboard from './AdminDashboard';
 import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import HealthPackges from './Components/HealthPackges';
 
 function Navigation() {
   const location = useLocation();
@@ -28,6 +29,9 @@ function Navigation() {
           <Button color="inherit" component={RouterLink} to="/login">
             Login
           </Button>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
+            Health packages
+          </Button>
         </Toolbar>
       </AppBar>
     )
@@ -44,6 +48,7 @@ function App() {
           <Route path="/register-patient-doctor" element={<PatientDoctorRegistration />} />
           <Route path="/login" element={<Login />} />
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
+          <Route path="/healthpackges" element={<HealthPackges />} />
         </Routes>
       </Container>
     </Router>

@@ -10,7 +10,7 @@ function AdminDashboard() {
 
     const handleAddAdmin = async () => {
         try {
-            await axios.post('http://localhost:7000/Admindashboard/add-admin', { username: newAdminUsername, password: newAdminPassword });
+            await axios.post('http://localhost:8000/Admindashboard/add-admin', { username: newAdminUsername, password: newAdminPassword });
             alert('Administrator added successfully!');
         } catch (error) {
             console.error('Error adding administrator:', error);
@@ -20,7 +20,7 @@ function AdminDashboard() {
 
     const handleRemoveUser = async () => {
         try {
-            await axios.post('http://localhost:7000/Admindashboard/remove-user', { username: removeUsername });
+            await axios.post('http://localhost:8000/Admindashboard/remove-user', { username: removeUsername });
             alert('User removed successfully!');
         } catch (error) {
             console.error('Error removing user:', error);

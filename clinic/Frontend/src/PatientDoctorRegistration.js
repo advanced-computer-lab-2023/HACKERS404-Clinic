@@ -26,7 +26,7 @@ function PatientDoctorRegistration() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post('http://localhost:7000/api/Patient/register', formData);
+      const response = await axios.post('http://localhost:8000/api/Patient/register', formData);
       console.log('Data saved:', response.data);
     } catch (error) {
       console.error('Error saving data:', error);
