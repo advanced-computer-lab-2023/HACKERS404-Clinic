@@ -49,7 +49,7 @@ app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
 
 const loginRoute = require('./routes/login');
 const adminDashboardRoute = require('./routes/Admindashboard'); 
-const patientRoute = require('../../src/Routes/patientRoutes');
+const patientRoute = require('./routes/patientRoutes');
 const doctorRoute = require('./routes/doctorRoutes');
 
 app.use('/login', loginRoute);
