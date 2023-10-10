@@ -18,13 +18,19 @@ date: {
 },
 diagnosis:{
     type: String,
-    required: true
+    required: false
 },
 medication:{
     type: [String],
+    required: false
+},
+filled: {
+    type: Boolean,
     required: true
-}}
+}
+}
 );
+
 
 const Prescritption = mongoose.model('Prescription', prescritptionSchema );
 module.exports = Prescritption;

@@ -24,7 +24,11 @@ const selectPatient = async(req, res) => {
     }
 };
 
+
+
 module.exports = {
     filterAppointmentsByDateOrStatusDoctor,
     selectPatient
 }
+
+
