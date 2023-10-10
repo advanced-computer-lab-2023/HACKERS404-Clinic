@@ -24,7 +24,6 @@ const selectPatient = async(req, res) => {
     }
 };
 
-<<<<<<< Updated upstream
 
 
 module.exports = {
@@ -33,7 +32,6 @@ module.exports = {
 }
 
 
-=======
 const filterappointment = async(req,res)=>{
     try{
        const {date,time}=req.body;
@@ -124,4 +122,3 @@ module.exports = {
     filterAppointmentsByDateOrStatusDoctor,
     selectPatient,updateDoctorInfo,filterbyname,getPatientDoctorAppointments,filterappointment,createUser
 }
->>>>>>> Stashed changes

@@ -39,10 +39,9 @@ function Navigation() {
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
             Health packages
           </Button>
-<<<<<<< Updated upstream
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
             Admin Dashboard
-=======
+            </Button>
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/UpdateDoctorInfo">
           Update Doctor Info
           </Button>
@@ -54,7 +53,6 @@ function Navigation() {
           </Button>
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/FilterAppointments">
           FilterAppointments
->>>>>>> Stashed changes
           </Button>
         </Toolbar>
       </AppBar>
