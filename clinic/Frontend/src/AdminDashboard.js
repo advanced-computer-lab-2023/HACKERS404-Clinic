@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import Doctors from './Doctors';
 import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Paper, Tabs, Tab, Box } from '@mui/material';
 
 function AdminDashboard() {
@@ -46,6 +47,7 @@ function AdminDashboard() {
                 <Tabs value={value} onChange={handleChange} indicatorColor="primary" textColor="primary" variant="fullWidth">
                     <Tab label="Add Administrator" />
                     <Tab label="Remove User" />
+                    <Tab label="Doctors" />
                 </Tabs>
             </AppBar>
             <TabPanel value={value} index={0}>
@@ -84,6 +86,9 @@ function AdminDashboard() {
                     />
                     <Button variant="contained" color="secondary" onClick={handleRemoveUser}>Remove User</Button>
                 </Box>
+            </TabPanel>
+            <TabPanel value={value} index={2}>
+                 <Doctors />
             </TabPanel>
         </Container>
     </div>

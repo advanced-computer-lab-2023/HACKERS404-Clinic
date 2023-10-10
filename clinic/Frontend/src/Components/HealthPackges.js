@@ -1,40 +1,19 @@
-import React, { useEffect,useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
 import { Link } from 'react-router-dom';
 
-
-
 function HealthPackges() {
-
-
-    function deleteRecordById(id) {
-        axios.delete(`'http://localhost:8000/api/administrator/health-packages/`+id)
-          .then(response => {
-            // Handle success (e.g., update UI)
-            console.log('Record deleted successfully.');
-          })
-          .catch(error => {
-            // Handle error (e.g., show an error message)
-            console.error('Error deleting record:', error);
-          });
-      }
-      const handleDeleteClick = (id) => {
-        deleteRecordById(id);
-      };
-
-const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     name: '',
     price: '',
     doctorSessionDiscount: '',
     medicineDiscount: '',
     familyMemberDiscount: '',
-   
-})
-const [HealthPackges, setHealthPackges] = useState([]);
-const [error, setError] = useState(null);
+  });
+  const [HealthPackges, setHealthPackges] = useState([]);
+  const [error, setError] = useState(null);
 
-useEffect(() => {
   const fetchHealthPackges = async () => {
     try {
       const response = await axios.get('http://localhost:8000/api/administrator/health-packages');
@@ -45,13 +24,23 @@ useEffect(() => {
     }
   };
 
-  fetchHealthPackges();
-}, []);
+  useEffect(() => {
+    fetchHealthPackges();
+  }, []);
 
+  const handleDeleteClick = (id) => {
+    axios
+      .delete(`http://localhost:8000/api/administrator/health-packages/${id}`)
+      .then((response) => {
+        console.log('Record deleted successfully.');
+        fetchHealthPackges();
+      })
+      .catch((error) => {
+        console.error('Error deleting record:', error);
+      });
+  };
 
-
-
-const handleChange = (event) => {
+  const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData({
       ...formData,
@@ -59,17 +48,13 @@ const handleChange = (event) => {
     });
   };
 
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      // Replace the URL with your API endpoint
       const response = await axios.post('http://localhost:8000/api/administrator/health-packages', formData);
       console.log('Data saved:', response.data);
-      // Handle success (e.g., display a success message, redirect user, etc.)
     } catch (error) {
       console.error('Error saving data:', error);
-      // Handle error (e.g., display an error message, etc.)
     }
   };
 
@@ -121,7 +106,7 @@ return (
               <td>{HealthPackges.medicineDiscount}</td>
               <td>{HealthPackges.familyMemberDiscount}</td>
               <td>
-              <Link to={"/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="" onClick={() => { handleDeleteClick(HealthPackges._id)}}>delete</a>
+              <Link to={"/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="#" onClick={(e) => { e.preventDefault(); handleDeleteClick(HealthPackges._id)}}>delete</a>
               </td>
             </tr>
           ))}
@@ -133,3 +118,4 @@ return (
 }
 
 export default HealthPackges;
+

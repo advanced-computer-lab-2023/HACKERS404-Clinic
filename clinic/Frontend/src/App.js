@@ -35,6 +35,9 @@ function Navigation() {
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
             Health packages
           </Button>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
+            Admin Dashboard
+          </Button>
         </Toolbar>
       </AppBar>
     )
