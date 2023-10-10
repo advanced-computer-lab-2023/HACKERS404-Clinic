@@ -3,7 +3,6 @@ const FamilyMemberModel = require("../model/FamilyMember.js");
 const AppointmentModel = require("../model/Appointment.js");
 const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
-const PatientModel = require("../model/Patient.js");
 const {default: mongoose} = require("mongoose");
 
 
