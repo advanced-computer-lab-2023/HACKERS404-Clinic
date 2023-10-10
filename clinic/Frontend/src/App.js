@@ -8,6 +8,10 @@ import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 import HealthPackges from './Components/HealthPackges';
 import HealthPackgesEdit from './Components/HealthPackgesEdit';
+import UpdateDoctorInfoComponent from './Components/Update_DoctorInfo';
+import Doctorlists from './Components/Doctor_Patient_Lists'; 
+import SearchByName from './Components/SearchPatientsbyname'
+import FilterByDateAndTime from './Components/FilterAppointments'
 
 import './Table.css';
 
@@ -35,8 +39,22 @@ function Navigation() {
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
             Health packages
           </Button>
+<<<<<<< Updated upstream
           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
             Admin Dashboard
+=======
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/UpdateDoctorInfo">
+          Update Doctor Info
+          </Button>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewPatient">
+          View Patients_List
+          </Button>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/filterbyname">
+          SearchPatientByName
+          </Button>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/FilterAppointments">
+          FilterAppointments
+>>>>>>> Stashed changes
           </Button>
         </Toolbar>
       </AppBar>
@@ -56,6 +74,10 @@ function App() {
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
           <Route path="/healthpackges" element={<HealthPackges />} />
           <Route path="/healthpackges/edit" element={<HealthPackgesEdit />} />
+          <Route path="/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
+          <Route path="/ViewPatient" element={<Doctorlists />} />
+          <Route path="/filterbyname" element={<SearchByName/>}/>
+          <Route path='/FilterAppointments' element={<FilterByDateAndTime/>}/>
         </Routes>
       </Container>
     </Router>

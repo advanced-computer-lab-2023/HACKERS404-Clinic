@@ -1,44 +1,42 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-const doctorSchema = new Schema({
-    username: {
-        type: String,
-       
-    },
+const userSchema = new Schema({
+  username:{
+    type:String,
+    required:true,
+  },
+  
     name: {
-        type: String,
-    
-    },
-    email: {
-        type: String,
-       
-    },  
-    password: {
-        type: String,
-       
-    },
-    dateOfBirth: {
-        type: Date,
-       
-    },
-    hourlyRate: {
-        type: String,
-       
-    },
-    speciality:{
-        type: String,
-        required: false
-    },
-    affiliation: {
-        type: String,
-        required: true
-    },
-    educationalBackground: {
-        type: String,
-        required: true
-    }
-}, { collection: 'Doctor' }); 
-const Doctor = mongoose.models.Doctor || mongoose.model('Doctor', doctorSchema,'');
+    type: String,
+    required: true,
+  },
+  email: {
+    type: String,
+    required: true
+  },
+  password:{
+    type:String,
+    required:true,
+  },
 
-module.exports = Doctor;
+  dateofBirth: {
+    type: Date,
+    required: true,
+  },
+  hourlyRate: {
+    type: Number,
+    required: true,
+  },
+  affiliation: {
+    type: String,
+    required: true,
+  },
+  educationBackground: {
+    type: String,
+    required: true,
+  }
+}, { timestamps: true });
+
+const doctors = mongoose.model('doctors',userSchema);
+module.exports = doctors;
