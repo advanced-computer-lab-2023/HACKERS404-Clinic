@@ -125,7 +125,7 @@ const filterAppointmentsByDateOrStatusPatient = async(req, res) => {
 
 const searchDoctorByNameSpecialty = async(req, res) => {
     try{
-        const {name, speciality} = req.body;
+        const {name, speciality} = req.query;
         let allDoctors;
         if(name && !speciality){
             allDoctors = DoctorModel.find({name: name});
