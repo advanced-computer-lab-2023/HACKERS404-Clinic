@@ -78,8 +78,8 @@ function App() {
           <Route path="/ViewPatient" element={<Doctorlists />} />
           <Route path="/filterbyname" element={<SearchByName/>}/>
           <Route path='/FilterAppointments' element={<FilterByDateAndTime/>}/>
-          <Route path='/patient-dashboard' element={<PatientDashboard/>}/>
-          <Route path='/addFamilyMember' element={<AddFamilyMemberForm/>}></Route>
+          <Route path='/patient-dashboard/:patientID' element={<PatientDashboard/>}/>
+          <Route path='/patient-dashboard/:patientID/addFamilyMember' element={<AddFamilyMemberForm/>}/>
         </Routes>
       </Container>
     </Router>

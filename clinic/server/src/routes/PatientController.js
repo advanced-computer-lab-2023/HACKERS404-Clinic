@@ -63,10 +63,12 @@ const updatePatient = async(req, res) => {
 };
 
 const addFamilyMember = async(req, res) => {
+    console.log("Entered");
     try{
         const {id} = req.params;
+        console.log(id);
         const {name, nationalID, age, gender, relation} = req.body;
-        if(FamilyMemberModel.find({name: name, nationalID: nationalID})) return res.status(400).send(`There already exists a family member with the name ${name}.`);
+        // if(FamilyMemberModel.find({name: name, nationalID: nationalID})) return res.status(400).send(`There already exists a family member with the name ${name}.`);
         const familyMember = await FamilyMemberModel.create({
             name: name,
             nationalID: nationalID,

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 
 function AddFamilyMemberForm() {
+    const {patientID} = useParams();
     const [formData, setFormData] = useState({
         name: '',
         nationalID: '',
@@ -23,7 +25,7 @@ function AddFamilyMemberForm() {
     event.preventDefault();
     try {
       // Replace the URL with your API endpoint
-      const response = await axios.post('http://localhost:8000/api/Doctor/register', formData);
+      const response = await axios.post(`http://localhost:8000/patient/addFamilyMember/${patientID}`, formData);
       console.log('Data saved:', response.data);
       // Handle success (e.g., display a success message, redirect user, etc.)
     } catch (error) {

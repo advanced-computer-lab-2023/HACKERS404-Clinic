@@ -1,8 +1,10 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
-import {Link as RouterLink} from 'react-router-dom';
+import {Link as RouterLink, useParams} from 'react-router-dom';
 
 function PatientDashboard() {
+    const {patientID} = useParams();
+    const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     return (
         <div>
             <AppBar>
@@ -10,7 +12,7 @@ function PatientDashboard() {
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Login
                     </Typography>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/addFamilyMember">
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                         Add Family Member
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">

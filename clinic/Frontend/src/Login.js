@@ -31,10 +31,10 @@ function Login() {
                       navigate('/AdminDashboard');
                       break;
                   case 'Doctor':
-                      navigate('/doctor-dashboard');
+                      navigate(`/doctor-dashboard/${response.data.ID}`);
                       break;
                   case 'Patient':
-                      navigate('/patient-dashboard');
+                      navigate(`/patient-dashboard/${response.data.ID}`);
                       break;
                   default:
                       console.error('Unknown user type');
