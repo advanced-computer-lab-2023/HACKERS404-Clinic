@@ -52,7 +52,7 @@ app.get("/ViewMyPatients",getPatientDoctorAppointments);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
-app.post("/addDoctor",createDoctor);
+app.post("/api/Doctor/register",createDoctor);
 
 
 const loginRoute = require('./routes/login');
