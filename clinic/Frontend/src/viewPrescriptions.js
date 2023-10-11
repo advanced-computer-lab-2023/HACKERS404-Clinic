@@ -22,17 +22,23 @@ const Prescriptions = () => {
       <Table>
         <TableHead>
           <TableRow>
+            <TableCell>Patient</TableCell>
+            <TableCell>Doctor</TableCell>
+            <TableCell>Date</TableCell>
+            <TableCell>Diagnosis</TableCell>
             <TableCell>Medication</TableCell>
-            <TableCell>Dosage</TableCell>
-            <TableCell>Instructions</TableCell>
+            <TableCell>Filled</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {prescriptions.map((prescription) => (
             <TableRow key={prescription._id}>
+              <TableCell>{prescription.patientID}</TableCell>
+              <TableCell>{prescription.doctorID}</TableCell>
+              <TableCell>{prescription.date}</TableCell>
+              <TableCell>{prescription.diagnosis}</TableCell>
               <TableCell>{prescription.medication}</TableCell>
-              <TableCell>{prescription.dosage}</TableCell>
-              <TableCell>{prescription.instructions}</TableCell>
+              <TableCell>{prescription.filled}</TableCell>
             </TableRow>
           ))}
         </TableBody>
