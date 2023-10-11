@@ -16,6 +16,7 @@ import PatientDashboard from './PatientDashboard';
 import AddFamilyMemberForm from './AddFamilyMemberForm';
 
 import './Table.css';
+import FamilyMembersView from './FamilyMembersView';
 
 // function Navigation() {
 //   const location = useLocation();
@@ -80,6 +81,7 @@ function App() {
           <Route path='/FilterAppointments' element={<FilterByDateAndTime/>}/>
           <Route path='/patient-dashboard/:patientID' element={<PatientDashboard/>}/>
           <Route path='/patient-dashboard/:patientID/addFamilyMember' element={<AddFamilyMemberForm/>}/>
+          <Route path='/patient-dashboard/:patientID/viewFamilyMembers' element={<FamilyMembersView/>}/>
         </Routes>
       </Container>
     </Router>

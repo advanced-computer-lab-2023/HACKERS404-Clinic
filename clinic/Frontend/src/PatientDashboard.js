@@ -1,10 +1,11 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import { AddCircleOutline } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 
 function PatientDashboard() {
     const {patientID} = useParams();
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
+    const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
     return (
         <div>
             <AppBar>
@@ -15,8 +16,8 @@ function PatientDashboard() {
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                         Add Family Member
                     </Button>
-                    <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
-                        Register Patient 
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToViewFamilyMembers}>
+                        View Registered Family Members 
                     </Button>
                 </Toolbar>
             </AppBar>

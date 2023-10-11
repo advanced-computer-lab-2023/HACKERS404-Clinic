@@ -9,7 +9,8 @@ const familyMemberSchema = new Schema({
     },
     nationalID: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     age: {
         type: Number,
