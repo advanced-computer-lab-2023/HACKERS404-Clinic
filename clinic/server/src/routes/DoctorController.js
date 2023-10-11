@@ -24,14 +24,6 @@ const selectPatient = async(req, res) => {
     }
 };
 
-
-
-module.exports = {
-    filterAppointmentsByDateOrStatusDoctor,
-    selectPatient
-}
-
-
 const filterappointment = async(req,res)=>{
     try{
        const {date,time}=req.body;
@@ -95,7 +87,7 @@ const getPatientDoctorAppointments = async (req, res) => {
        res.status(500).json({ error: "Failed to update user." });
     }
  };
- const createUser = async (req, res) => {
+ const createDoctor = async (req, res) => {
    const { username, name, email, password, dateofBirth, hourlyRate, affiliation, educationBackground } = req.body;
  
    try {
@@ -120,5 +112,10 @@ const getPatientDoctorAppointments = async (req, res) => {
 
 module.exports = {
     filterAppointmentsByDateOrStatusDoctor,
-    selectPatient,updateDoctorInfo,filterbyname,getPatientDoctorAppointments,filterappointment,createUser
+    selectPatient,
+    updateDoctorInfo,
+    filterbyname,
+    getPatientDoctorAppointments,
+    filterappointment,
+    createDoctor
 }
