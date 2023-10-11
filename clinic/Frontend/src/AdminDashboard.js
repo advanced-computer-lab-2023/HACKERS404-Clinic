@@ -2,12 +2,17 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import Doctors from './Doctors';
 import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Paper, Tabs, Tab, Box } from '@mui/material';
+import { AddCircleOutline, Accessibility } from '@mui/icons-material';
+import {Link as RouterLink} from 'react-router-dom';
+
 
 function AdminDashboard() {
     const [newAdminUsername, setNewAdminUsername] = useState('');
     const [newAdminPassword, setNewAdminPassword] = useState('');
     const [removeUsername, setRemoveUsername] = useState('');
     const [value, setValue] = useState(0);
+    const healthpackges = `/AdminDashboard/healthpackges`;
+
 
     const handleAddAdmin = async () => {
         try {
@@ -51,6 +56,9 @@ function AdminDashboard() {
                 </Tabs>
             </AppBar>
             <TabPanel value={value} index={0}>
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={healthpackges}>
+                        Health Packages
+                    </Button>
                 <Box p={3}>
                     <h2>Add Administrator</h2>
                     <TextField 
@@ -71,6 +79,7 @@ function AdminDashboard() {
                         onChange={(e) => setNewAdminPassword(e.target.value)} 
                     />
                     <Button variant="contained" color="primary" onClick={handleAddAdmin}>Add Administrator</Button>
+                  
                 </Box>
             </TabPanel>
             <TabPanel value={value} index={1}>
