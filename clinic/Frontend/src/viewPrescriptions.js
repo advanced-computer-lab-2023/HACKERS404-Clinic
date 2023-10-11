@@ -37,8 +37,8 @@ const Prescriptions = () => {
               <TableCell>{prescription.doctorID}</TableCell>
               <TableCell>{prescription.date}</TableCell>
               <TableCell>{prescription.diagnosis}</TableCell>
-              <TableCell>{prescription.medication}</TableCell>
-              <TableCell>{prescription.filled}</TableCell>
+              <TableCell>{prescription.medication.join(", ")}</TableCell>
+              <TableCell>{(prescription.filled)? "Yes" : "No"}</TableCell>
             </TableRow>
           ))}
         </TableBody>
