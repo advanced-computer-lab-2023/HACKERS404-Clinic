@@ -171,6 +171,7 @@ const selectPrescription = async(req, res) => {
 
 const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
     try{
+        console.log("Entered");
         const patient = await PatientModel.findById(req.params.patientID);
         let sessionPrice = 0;
         const allDoctors = await DoctorModel.find();
@@ -186,7 +187,8 @@ const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
             const doctorDetails = {
                 name: allDoctors[i].name,
                 specialty: allDoctors[i].specialty,
-                sessionPrice: sessionPrice
+                sessionPrice: sessionPrice,
+                doctorID: allDoctors[i]._id
             };
             result.push(doctorDetails);
         }

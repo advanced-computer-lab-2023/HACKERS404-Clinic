@@ -48,13 +48,13 @@ app.get("/patient/filterAppointments/:patientID", filterAppointmentsByDateOrStat
 app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatusDoctor);
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
-app.get("/patient/viewDoctorSpecialtySessionPrice", viewDoctorsBasedOnSpecialtyAndSessionPrice);
+app.get("/patient/viewDoctorSpecialtySessionPrice/:patientID", viewDoctorsBasedOnSpecialtyAndSessionPrice);
 app.get("/ViewMyPatients",getPatientDoctorAppointments);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
 app.post("/api/Doctor/register",createDoctor);
-app.get("//patient/viewPrescriptions/:patientID", viewPrescriptions);
+app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
 
 
 const loginRoute = require('./routes/login');
