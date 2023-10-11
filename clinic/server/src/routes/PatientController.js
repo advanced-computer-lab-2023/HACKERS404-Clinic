@@ -128,17 +128,6 @@ const selectDoctor = async(req, res) => {
     }
 };
 
-//This is to view all details of selected doctor including specilaty, affiliation (hospital), educational background --fares
-const viewDoctorDetails = async(req, res) => {
-    try{
-        const {doctorID} = req.params;
-        const selectedDoctor = DoctorModel.findById(doctorID);
-        res.status(200).json(selectedDoctor);
-    }catch(error){
-        res.status(400).send(error);
-    }
-};
-
 
 // To view a lits of my prescriptions -- fares
 const viewPrescriptions = async(req, res) => {
@@ -221,7 +210,6 @@ module.exports = {
     searchDoctorByNameSpecialty,
     filterDoctorsBySpecialtyOrAvailability,
     selectDoctor,
-    viewDoctorDetails,
     viewPrescriptions,
     filterPrescriptions,
     selectPrescription,
