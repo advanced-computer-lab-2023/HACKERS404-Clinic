@@ -10,6 +10,7 @@ const [formData, setFormData] = useState({
     password: '',
     dateOfBirth: '',
     hourlyRate: '',
+    sepcialty: '',
     affiliation: '',
     educationalBackground: '',
 });

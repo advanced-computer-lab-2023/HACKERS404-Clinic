@@ -10,8 +10,10 @@ import HealthPackges from './Components/HealthPackges';
 import HealthPackgesEdit from './Components/HealthPackgesEdit';
 import UpdateDoctorInfoComponent from './Components/Update_DoctorInfo';
 import Doctorlists from './Components/Doctor_Patient_Lists'; 
-import SearchByName from './Components/SearchPatientsbyname'
-import FilterByDateAndTime from './Components/FilterAppointments'
+import SearchByName from './Components/SearchPatientsbyname';
+import FilterByDateAndTime from './Components/FilterAppointments';
+import PatientDashboard from './PatientDashboard';
+import AddFamilyMemberForm from './AddFamilyMemberForm';
 
 import './Table.css';
 
@@ -76,6 +78,8 @@ function App() {
           <Route path="/ViewPatient" element={<Doctorlists />} />
           <Route path="/filterbyname" element={<SearchByName/>}/>
           <Route path='/FilterAppointments' element={<FilterByDateAndTime/>}/>
+          <Route path='/patient-dashboard' element={<PatientDashboard/>}/>
+          <Route path='/addFamilyMember' element={<AddFamilyMemberForm/>}></Route>
         </Routes>
       </Container>
     </Router>
