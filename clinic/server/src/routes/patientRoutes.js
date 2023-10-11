@@ -5,6 +5,8 @@ const UserModel = require("../model/User");
 
 router.post('/register', async (req, res) => {
   try {
+    const user = await UserModel.find({username: req.body.username});
+    // if(user) return res.status(400).send("Username Already Exists");
     const newUser = await UserModel.create({
       username: req.body.username,
       password: req.body.password
@@ -23,7 +25,7 @@ router.post('/register', async (req, res) => {
     });
     // const patient = new PatientModel(req.body);
     // await patient.save();
-    res.status(201).send(patient);
+    res.status(201).send(newPatient);
   } catch (error) {
     console.error("Error saving patient:", error);
     res.status(400).send(error);

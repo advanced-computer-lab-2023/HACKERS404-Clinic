@@ -91,6 +91,8 @@ const getPatientDoctorAppointments = async (req, res) => {
  const createDoctor = async (req, res) => {
    const { username, name, email, password, dateofBirth, hourlyRate, affiliation, educationBackground } = req.body;
    try {
+      const existingUser = await UserModel.find({username: username});
+      // if(existingUser != []) return res.status(400).send("Username Already Exists");
       const newUser = await UserModel.create({
          username: username,
          password: password

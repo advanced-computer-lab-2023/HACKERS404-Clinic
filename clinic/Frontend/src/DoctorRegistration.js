@@ -52,7 +52,7 @@ return (
         <TextField label="Password" name="password" type="password" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Date of Birth" name="dateOfBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+        <TextField label="Date of Birth" name="dateofBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
         </Grid>
         <Grid item>
         <TextField label="Hourly Rate" name="hourlyRate" type="number" required onChange={handleChange} fullWidth />
@@ -61,7 +61,7 @@ return (
         <TextField label="Affiliation (Hospital)" name="affiliation" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Educational Background" name="educationalBackground" required onChange={handleChange} fullWidth />
+        <TextField label="Educational Background" name="educationBackground" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
         <Button type="submit" variant="contained" color="primary">Submit Request</Button>
