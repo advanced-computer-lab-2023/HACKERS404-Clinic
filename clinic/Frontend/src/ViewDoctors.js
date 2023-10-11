@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button } from '@mui/material';
+import {Link as RouterLink, useParams} from 'react-router-dom';
+import { AddCircleOutline } from '@mui/icons-material';
 
 function ViewDoctors() {
     const [doctorData, setDoctorData] = useState([]);
@@ -34,6 +35,11 @@ function ViewDoctors() {
                                 <TableCell>{doctor.name}</TableCell>
                                 <TableCell>{doctor.specialty}</TableCell>
                                 <TableCell>{doctor.sessionPrice}</TableCell>
+                                <TableCell>
+                                <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to="">
+                                    Select Doctor
+                                </Button>
+                                </TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

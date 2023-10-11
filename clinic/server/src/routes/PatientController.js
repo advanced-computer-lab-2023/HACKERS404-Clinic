@@ -133,7 +133,7 @@ const selectDoctor = async(req, res) => {
 const viewPrescriptions = async(req, res) => {
     try{
         const {patientID} = req.params;
-        const myPrescriptions = PrescritptionModel.find({patientID: patientID});
+        const myPrescriptions = await PrescritptionModel.find({patientID: patientID});
         res.status(200).json(myPrescriptions);
     }catch(error){
         res.status(400).send(error);
@@ -171,7 +171,6 @@ const selectPrescription = async(req, res) => {
 
 const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
     try{
-        console.log("Entered");
         const patient = await PatientModel.findById(req.params.patientID);
         let sessionPrice = 0;
         const allDoctors = await DoctorModel.find();
