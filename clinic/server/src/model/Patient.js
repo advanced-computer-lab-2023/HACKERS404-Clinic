@@ -5,7 +5,8 @@ const Schema = mongoose.Schema;
 const patientSchema = new Schema({
     userData: {
         type: mongoose.Types.ObjectId,
-        required: true
+        required: true,
+        ref: "User"
     },
     username: {
         type: String,
@@ -34,10 +35,6 @@ const patientSchema = new Schema({
     mobileNumber: {
         type: String,
         required: true
-    },
-    family: {
-        type: Array,
-        required: false
     },
     emergencyContactFullName: {
         type: String,

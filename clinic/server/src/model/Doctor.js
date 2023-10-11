@@ -4,7 +4,8 @@ const Schema = mongoose.Schema;
 const userSchema = new Schema({
   userData: {
     type: mongoose.Types.ObjectId,
-    required: true
+    required: true,
+    ref: "User"
   },
   username:{
     type:String,

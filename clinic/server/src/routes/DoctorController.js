@@ -1,6 +1,7 @@
 const AppointmentModel = require("../model/Appointment");
 const PatientModel = require("../model/Patient");
 const DoctorModel = require("../model/Doctor");
+const UserModel = require("../model/User");
 const {default:mongoose} = require("mongoose");
 
 const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
@@ -89,17 +90,21 @@ const getPatientDoctorAppointments = async (req, res) => {
  };
  const createDoctor = async (req, res) => {
    const { username, name, email, password, dateofBirth, hourlyRate, affiliation, educationBackground } = req.body;
- 
    try {
+      const newUser = await UserModel.create({
+         username: username,
+         password: password
+      });
      const user = await DoctorModel.create({
-       username,
-       name,
-       email,
-       password,
-       dateofBirth,
-       hourlyRate,
-       affiliation,
-       educationBackground,
+      userData: newUser._id,
+      username: username,
+      name: name,
+      email: email,
+      password: password,
+      dateofBirth: dateofBirth,
+      hourlyRate: hourlyRate,
+      affiliation: affiliation,
+      educationBackground: educationBackground,
      });
  
      console.log(user);
