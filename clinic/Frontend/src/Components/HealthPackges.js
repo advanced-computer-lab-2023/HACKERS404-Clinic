@@ -106,7 +106,7 @@ return (
               <td>{HealthPackges.medicineDiscount}</td>
               <td>{HealthPackges.familyMemberDiscount}</td>
               <td>
-              <Link to={"/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="#" onClick={(e) => { e.preventDefault(); handleDeleteClick(HealthPackges._id)}}>delete</a>
+              <Link to={"/AdminDashboard/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="#" onClick={(e) => { e.preventDefault(); handleDeleteClick(HealthPackges._id)}}>delete</a>
               </td>
             </tr>
           ))}

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
+import {Link as RouterLink, useParams} from 'react-router-dom';
+
 
 function HealthPackges() {
-
+  const {healthpackgesID} = useParams();
   const [formData, setFormData] = useState({
     name: '',
     price: '',
@@ -11,22 +13,9 @@ function HealthPackges() {
     medicineDiscount: '',
     familyMemberDiscount: '',
   });
-  const [healthPackages, setHealthPackages] = useState([]);
-  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const fetchHealthPackages = async () => {
-      try {
-        const response = await axios.get('http://localhost:8000/api/administrator/health-packages');
-        setHealthPackages(response.data);
-      } catch (err) {
-        setError('Error fetching HealthPackages data');
-        console.error(err);
-      }
-    };
 
-    fetchHealthPackages();
-  }, []);
+  
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -39,25 +28,16 @@ function HealthPackges() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.put('http://localhost:8000/api/administrator/health-packages', formData);
+      const response = await axios.put(`http://localhost:8000/api/administrator/health-packages/${healthpackgesID}`, formData);
       console.log('Data saved:', response.data);
     } catch (error) {
       console.error('Error saving data:', error);
     }
   };
 
-  const deleteRecordById = async (id) => {
-    try {
-      await axios.delete(`http://localhost:8000/api/administrator/health-packages/${id}`);
-      console.log('Record deleted successfully.');
-    } catch (error) {
-      console.error('Error deleting record:', error);
-    }
-  };
+ 
 
-  const handleDeleteClick = (id) => {
-    deleteRecordById(id);
-  };
+
 
   return (
     <div>
@@ -84,36 +64,7 @@ function HealthPackges() {
           </Grid>
         </Grid>
       </form>
-      <div style={{ overflowX: 'auto' }}>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Doctor Session Discount</th>
-              <th>Medicine Discount</th>
-              <th>Family Member Discount</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {healthPackages.map((healthPackage) => (
-              <tr key={healthPackage._id}>
-                <td>{healthPackage._id}</td>
-                <td>{healthPackage.name}</td>
-                <td>{healthPackage.price}</td>
-                <td>{healthPackage.doctorSessionDiscount}</td>
-                <td>{healthPackage.medicineDiscount}</td>
-                <td>{healthPackage.familyMemberDiscount}</td>
-                <td>
-                  <Button variant="contained" color="secondary" onClick={() => handleDeleteClick(healthPackage._id)}>Delete</Button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      
     </div>
   );
 }

@@ -73,8 +73,8 @@ function App() {
           <Route path="/register-patient-doctor" element={<PatientDoctorRegistration />} />
           <Route path="/" element={<Login />} />
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
-          <Route path="/patient-dashboard/:patientID/healthpackges" element={<HealthPackges />} />
-          <Route path="/patient-dashboard/:patientID/healthpackges/edit" element={<HealthPackgesEdit />} />
+          <Route path="/AdminDashboard/healthpackges" element={<HealthPackges />} />
+          <Route path="/AdminDashboard/healthpackges/edit/:healthpackgesID" element={<HealthPackgesEdit />} />
           <Route path="/doctor-dashboard/:doctorID/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
           <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists" element={<Doctor_Patient_Lists />} />
           <Route path="/doctor-dashboard/:doctorID/SearchPatientsbyname" element={<SearchPatientsbyname/>}/>
