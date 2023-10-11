@@ -6,62 +6,6 @@ const PrescritptionModel = require("../model/Prescription.js");
 const {default: mongoose} = require("mongoose");
 
 
-
-// this is to create a new patient -- fares
-const createPatient = async(req, res) => {
-    try{
-        const {username, name, email, password, dateOfBirth, gender, mobileNumber, family, emergencyContactFullName, emergencyContactMobileNumber, medicalHistory, allergies, healthPackage} = req.body;
-        if(await PatientModel.findOne({email: email})) return res.status(400).send(`There already exists a patient with the email ${email}.`);
-        const patient = await PatientModel.create({
-            username: username,
-            name: name,
-            email: email,
-            password: password,
-            dateOfBirth: dateOfBirth,
-            gender: gender,
-            mobileNumber: mobileNumber,
-            family: family,
-            emergencyContactFullName: emergencyContactFullName,
-            emergencyContactMobileNumber: emergencyContactMobileNumber,
-            medicalHistory: medicalHistory,
-            allergies: allergies,
-            healthPackage: healthPackage
-        });
-        res.status(200).send(`Successfully created patient ${patient.name} with ID ${patient._id}`);
-    }catch(error){
-        res.status(400).send(error);
-    }
-};
-
-
-
-//This is to update patient information -- fares
-const updatePatient = async(req, res) => {
-    try{
-        const {id} = req.params;
-        const {username, name, email, password, dateOfBirth, gender, mobileNumber, family, emergencyContactFullName, emergencyContactMobileNumber, medicalHistory, allergies, healthPackage} = req.body;
-        const patient = await PatientModel.findById(id);
-        if(!patient) return res.status(400).send(`There is no patient with ID ${id}.`);
-        patient.username = username || patient.username;
-        patient.name = name || patient.name;
-        patient.email = email || patient.email;
-        patient.password = password || patient.password;
-        patient.dateOfBirth = dateOfBirth || patient.dateOfBirth;
-        patient.gender = gender || patient.gender;
-        patient.mobileNumber = mobileNumber || patient.mobileNumber;
-        patient.family = family || patient.family;
-        patient.emergencyContactFullName = emergencyContactFullName || patient.emergencyContactFullName;
-        patient.emergencyContactMobileNumber = emergencyContactMobileNumber || patient.emergencyContactMobileNumber;
-        patient.medicalHistory = medicalHistory || patient.medicalHistory;
-        patient.allergies = allergies || patient.allergies;
-        patient.healthPackage = healthPackage || patient.healthPackage;
-        await patient.save();
-        res.status(200).send(`Successfully updated patient ${patient.name} with ID ${patient._id}`);
-    }catch(error){
-        res.status(400).send(error);
-    }
-};
-
 const addFamilyMember = async(req, res) => {
     console.log("Entered");
     try{
@@ -245,8 +189,6 @@ const selectPrescription = async(req, res) => {
 
 
 module.exports = {
-    createPatient,
-    updatePatient,
     addFamilyMember,
     viewResgisteredFamilyMembers,
     makeAppointmentWithDoctor,

@@ -4,7 +4,7 @@ const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage, getHealthPackages } = require("./routes/Adminstrator");
-const {createPatient, updatePatient, addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty} = require("./routes/PatientController");
+const {addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,createDoctor,selectPatient,updateDoctorInfo,filterbyname,getPatientDoctorAppointments,filterappointment} = require("./routes/DoctorController");
 
 
