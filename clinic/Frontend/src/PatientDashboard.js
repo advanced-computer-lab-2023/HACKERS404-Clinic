@@ -7,10 +7,6 @@ function PatientDashboard() {
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
     const pathToViewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
-    const Login = `/`;
-
-
-
     return (
         <div>
             <AppBar>
@@ -37,3 +33,5 @@ function PatientDashboard() {
 }
 
 export default PatientDashboard;
+
+
