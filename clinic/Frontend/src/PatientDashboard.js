@@ -6,7 +6,7 @@ function PatientDashboard() {
     const {patientID} = useParams();
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
-    const pathToViewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
+    const pathToViewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
     const Login = `/`;
 
 
@@ -15,20 +15,18 @@ function PatientDashboard() {
         <div>
             <AppBar>
                 <Toolbar>
-                  
-                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 500 }} component={RouterLink} to={Login}>
-                        Login
-                    </Button>
+                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                        Patient Dashboard
+                    </Typography>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                         Add Family Member
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>
                         View Registered Family Members 
                     </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
-                        View Appointments 
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewDoctors}>
+                        View Doctors
                     </Button>
-                   
                 </Toolbar>
             </AppBar>
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
