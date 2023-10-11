@@ -21,14 +21,14 @@ function Doctors() {
                 <Table>
                     <TableHead>
                         <TableRow>
-                            <TableCell><b>id</b></TableCell>
+                            <TableCell><b>Doctor ID</b></TableCell>
                             <TableCell><b>Username</b></TableCell>
                             <TableCell><b>Name</b></TableCell>
                             <TableCell><b>Email</b></TableCell>
                             <TableCell><b>Password</b></TableCell>
                             <TableCell><b>Date of Birth</b></TableCell>
                             <TableCell><b>Hourly Rate</b></TableCell>
-                            <TableCell><b>Speciality</b></TableCell>
+                            <TableCell><b>Specialty</b></TableCell>
                             <TableCell><b>Affiliation</b></TableCell>
                             <TableCell><b>Educational Background</b></TableCell>
                         </TableRow>
@@ -41,11 +41,11 @@ function Doctors() {
                                 <TableCell>{doctor.name}</TableCell>
                                 <TableCell>{doctor.email}</TableCell>
                                 <TableCell>{doctor.password}</TableCell>
-                                <TableCell>{doctor.dateOfBirth}</TableCell>
+                                <TableCell>{doctor.dateofBirth}</TableCell>
                                 <TableCell>{doctor.hourlyRate}</TableCell>
-                                <TableCell>{doctor.speciality}</TableCell>
+                                <TableCell>{doctor.specialty}</TableCell>
                                 <TableCell>{doctor.affiliation}</TableCell>
-                                <TableCell>{doctor.educationalBackground}</TableCell>
+                                <TableCell>{doctor.educationBackground}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
