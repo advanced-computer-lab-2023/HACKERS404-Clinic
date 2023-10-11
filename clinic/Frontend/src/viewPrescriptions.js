@@ -1,37 +1,41 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
+import { useParams } from "react-router-dom";
 
 const Prescriptions = () => {
   const [prescriptions, setPrescriptions] = useState([]);
+  const {patientID} = useParams();
 
   useEffect(() => {
     // Fetch the list of prescriptions from the backend API.
     axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
       setPrescriptions(response.data);
+    }).catch(error => {
+      console.error("error fetching data:", error)
     });
-  }, []);
+  });
 
   return (
     <div>
       <h1>Prescriptions</h1>
-
       <Table>
-        <thead>
-          <tr>
-            <th>Medication</th>
-            <th>Dosage</th>
-            <th>Instructions</th>
-          </tr>
-        </thead>
-        <tbody>
+        <TableHead>
+          <TableRow>
+            <TableCell>Medication</TableCell>
+            <TableCell>Dosage</TableCell>
+            <TableCell>Instructions</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {prescriptions.map((prescription) => (
-            <tr key={prescription.id}>
-              <td>{prescription.medication}</td>
-              <td>{prescription.dosage}</td>
-              <td>{prescription.instructions}</td>
-            </tr>
+            <TableRow key={prescription._id}>
+              <TableCell>{prescription.medication}</TableCell>
+              <TableCell>{prescription.dosage}</TableCell>
+              <TableCell>{prescription.instructions}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
+        </TableBody>
       </Table>
     </div>
   );

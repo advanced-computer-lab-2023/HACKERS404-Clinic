@@ -4,7 +4,7 @@ const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 
 const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage, getHealthPackages } = require("./routes/Adminstrator");
-const {addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty, viewDoctorsBasedOnSpecialtyAndSessionPrice} = require("./routes/PatientController");
+const {addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty, viewDoctorsBasedOnSpecialtyAndSessionPrice, viewPrescriptions} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,createDoctor,selectPatient,updateDoctorInfo,filterbyname,getPatientDoctorAppointments,filterappointment} = require("./routes/DoctorController");
 
 
@@ -54,6 +54,7 @@ app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
 app.post("/api/Doctor/register",createDoctor);
+app.get("//patient/viewPrescriptions/:patientID", viewPrescriptions);
 
 
 const loginRoute = require('./routes/login');
