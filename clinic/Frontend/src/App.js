@@ -9,12 +9,12 @@ import { /*AppBar, Toolbar, Typography, Button,*/ Container } from '@mui/materia
 import HealthPackges from './Components/HealthPackges';
 import HealthPackgesEdit from './Components/HealthPackgesEdit';
 import UpdateDoctorInfoComponent from './Components/Update_DoctorInfo';
-import Doctorlists from './Components/Doctor_Patient_Lists'; 
-import SearchByName from './Components/SearchPatientsbyname';
-import FilterByDateAndTime from './Components/FilterAppointments';
+import Doctor_Patient_Lists from './Components/Doctor_Patient_Lists'; 
+import SearchPatientsbyname from './Components/SearchPatientsbyname';
+import FilterAppointments from './Components/FilterAppointments';
 import PatientDashboard from './PatientDashboard';
 import AddFamilyMemberForm from './AddFamilyMemberForm';
-
+import DoctorDashboard from './Components/DoctorDashboard';
 import './Table.css';
 import FamilyMembersView from './FamilyMembersView';
 
@@ -73,13 +73,14 @@ function App() {
           <Route path="/register-patient-doctor" element={<PatientDoctorRegistration />} />
           <Route path="/" element={<Login />} />
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
-          <Route path="/healthpackges" element={<HealthPackges />} />
-          <Route path="/healthpackges/edit" element={<HealthPackgesEdit />} />
-          <Route path="/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
-          <Route path="/ViewPatient" element={<Doctorlists />} />
-          <Route path="/filterbyname" element={<SearchByName/>}/>
-          <Route path='/FilterAppointments' element={<FilterByDateAndTime/>}/>
+          <Route path="/patient-dashboard/:patientID/healthpackges" element={<HealthPackges />} />
+          <Route path="/patient-dashboard/:patientID/healthpackges/edit" element={<HealthPackgesEdit />} />
+          <Route path="/doctor-dashboard/:doctorID/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
+          <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists" element={<Doctor_Patient_Lists />} />
+          <Route path="/doctor-dashboard/:doctorID/SearchPatientsbyname" element={<SearchPatientsbyname/>}/>
+          <Route path='/doctor-dashboard/:doctorID/FilterAppointments' element={<FilterAppointments/>}/>
           <Route path='/patient-dashboard/:patientID' element={<PatientDashboard/>}/>
+          <Route path='/doctor-dashboard/:doctorID' element={<DoctorDashboard />}/>
           <Route path='/patient-dashboard/:patientID/addFamilyMember' element={<AddFamilyMemberForm/>}/>
           <Route path='/patient-dashboard/:patientID/viewFamilyMembers' element={<FamilyMembersView/>}/>
         </Routes>

@@ -7,13 +7,19 @@ function PatientDashboard() {
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
     const pathToViewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
+    const healthpackges = `/patient-dashboard/${patientID}/healthpackges`;
+    const Login = `/`;
+
+
+
     return (
         <div>
             <AppBar>
                 <Toolbar>
-                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                  
+                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 500 }} component={RouterLink} to={Login}>
                         Login
-                    </Typography>
+                    </Button>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                         Add Family Member
                     </Button>
@@ -22,6 +28,9 @@ function PatientDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
                         View Appointments 
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={healthpackges}>
+                        Health Packages
                     </Button>
                 </Toolbar>
             </AppBar>

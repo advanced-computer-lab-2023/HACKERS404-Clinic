@@ -1,0 +1,45 @@
+import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
+import { AddCircleOutline, Accessibility } from '@mui/icons-material';
+import {Link as RouterLink, useParams} from 'react-router-dom';
+
+function DoctorDashboard() {
+    const {doctorID} = useParams();
+    const UpdateDoctorInfo = `/doctor-dashboard/${doctorID}/UpdateDoctorInfo`;
+    const Doctor_Patient_Lists = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists`;
+    const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
+    const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
+    const Login = `/`;
+
+    
+    return (
+        <div>
+            <AppBar>
+                <Toolbar>
+                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 930 }} component={RouterLink} to={Login}>
+                        Login
+                    </Button>
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={UpdateDoctorInfo}>
+                        Update Info
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={Doctor_Patient_Lists}>
+                        View Patient
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={SearchPatientsbyname}>
+                        Search
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={FilterAppointments}>
+                        Filter
+                    </Button>
+
+
+                    
+                </Toolbar>
+            </AppBar>
+            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
+                
+            </Container>
+        </div>
+    );
+}
+
+export default DoctorDashboard;
