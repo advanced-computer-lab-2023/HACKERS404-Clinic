@@ -2,6 +2,7 @@ const AppointmentModel = require("../model/Appointment");
 const PatientModel = require("../model/Patient");
 const DoctorModel = require("../model/Doctor");
 const UserModel = require("../model/User");
+const PrescritptionModel = require("../model/Prescription");
 const {default:mongoose} = require("mongoose");
 
 const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
@@ -118,6 +119,24 @@ const getPatientDoctorAppointments = async (req, res) => {
    }
  };
 
+ const makePrescription = async(req, res) => {
+   try{
+      const {patientID, doctorID} = req.params;
+      const {date, diagnosis, medication, filled} = req.body;
+      const newPrescription = await PrescritptionModel.create({
+         patientID: patientID,
+         doctorID: doctorID,
+         date: date,
+         diagnosis: diagnosis,
+         medication: medication,
+         filled: filled
+      });
+      res.status(201).json(newPrescription);
+   }catch(error){
+      res.status(400).send(error);
+   }
+ };
+
 module.exports = {
     filterAppointmentsByDateOrStatusDoctor,
     selectPatient,
@@ -125,5 +144,6 @@ module.exports = {
     filterbyname,
     getPatientDoctorAppointments,
     filterappointment,
-    createDoctor
+    createDoctor,
+    makePrescription
 }

@@ -3,9 +3,26 @@ const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 
-const { getDoctors, addHealthPackage, updateHealthPackage, deleteHealthPackage, getHealthPackages } = require("./routes/Adminstrator");
-const {addFamilyMember, makeAppointmentWithDoctor, viewResgisteredFamilyMembers, filterAppointmentsByDateOrStatusPatient, searchDoctorByNameSpecialty, viewDoctorsBasedOnSpecialtyAndSessionPrice, viewPrescriptions} = require("./routes/PatientController");
-const {filterAppointmentsByDateOrStatusDoctor,createDoctor,selectPatient,updateDoctorInfo,filterbyname,getPatientDoctorAppointments,filterappointment} = require("./routes/DoctorController");
+const { getDoctors,
+  addHealthPackage,
+  updateHealthPackage,
+  deleteHealthPackage,
+  getHealthPackages } = require("./routes/Adminstrator");
+const {addFamilyMember,
+  makeAppointmentWithDoctor,
+  viewResgisteredFamilyMembers,
+  filterAppointmentsByDateOrStatusPatient,
+  searchDoctorByNameSpecialty,
+  viewDoctorsBasedOnSpecialtyAndSessionPrice,
+  viewPrescriptions} = require("./routes/PatientController");
+const {filterAppointmentsByDateOrStatusDoctor,
+  createDoctor,
+  selectPatient,
+  updateDoctorInfo,
+  filterbyname,
+  getPatientDoctorAppointments,
+  filterappointment,
+  makePrescription} = require("./routes/DoctorController");
 
 
 mongoose.set('strictQuery', false);
@@ -55,6 +72,7 @@ app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
 app.post("/api/Doctor/register",createDoctor);
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
+app.post("/Doctor/makePrescription/:patientID/:doctorID", makePrescription);
 
 
 const loginRoute = require('./routes/login');
