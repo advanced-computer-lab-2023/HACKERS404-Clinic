@@ -19,7 +19,7 @@ const appointmentSchema = new Schema({
     onSite: {
         type: Boolean,
         required: false,
-        default: true
+        default: false
     },
     location: {
         type: String,
