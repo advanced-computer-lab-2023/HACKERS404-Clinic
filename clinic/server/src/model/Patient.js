@@ -60,5 +60,5 @@ const patientSchema = new Schema({
 
 });
 
-const PatientModel = mongoose.model('Patient', patientSchema,'Patient');
+const PatientModel = mongoose.model('Patient', patientSchema);
 module.exports = PatientModel;

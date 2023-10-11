@@ -50,7 +50,7 @@ function PatientDoctorRegistration() {
           <TextField label="Password" name="password" type="password" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Date of Birth" name="dateofBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField label="Date of Birth" name="dateOfBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
         </Grid>
         <Grid item>
           <FormControl fullWidth required>

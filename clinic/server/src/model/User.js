@@ -10,6 +10,11 @@ const userSchema = new Schema({
     password: {
         type: String,
         required: true
+    },
+    userType: {
+        type: String,
+        required: true,
+        enum: ["Doctor", "Patient"]
     }
 });
 
