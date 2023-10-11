@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
+import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import {Link as RouterLink} from 'react-router-dom';
 
 function Login() {
     const [username, setUsername] = useState('');
@@ -49,30 +52,44 @@ function Login() {
 
     return (
         <div>
-            <h1>Login</h1>
-            <form onSubmit={handleLogin}>
-                <label htmlFor="username">Username</label>
-                <input 
-                    type="text" 
-                    id="username"
-                    placeholder="Username" 
-                    value={username} 
-                    onChange={(e) => setUsername(e.target.value)} 
-                    required
-                />
-                <label htmlFor="password">Password</label>
-                <input 
-                    type="password" 
-                    id="password"
-                    placeholder="Password" 
-                    value={password} 
-                    onChange={(e) => setPassword(e.target.value)} 
-                    required
-                />
-                <button type="submit" disabled={loading}>
-                    {loading ? 'Logging in...' : 'Login'}
-                </button>
-            </form>
+            <AppBar>
+                <Toolbar>
+                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                        Login
+                    </Typography>
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
+                        Register Doctor
+                    </Button>
+                    <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
+                        Register Patient 
+                    </Button>
+                </Toolbar>
+            </AppBar>
+            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
+                <form onSubmit={handleLogin}>
+                    <label htmlFor="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username"
+                        placeholder="Username" 
+                        value={username} 
+                        onChange={(e) => setUsername(e.target.value)} 
+                        required
+                    />
+                    <label htmlFor="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password"
+                        placeholder="Password" 
+                        value={password} 
+                        onChange={(e) => setPassword(e.target.value)} 
+                        required
+                    />
+                    <button type="submit" disabled={loading}>
+                        {loading ? 'Logging in...' : 'Login'}
+                    </button>
+                </form>
+            </Container>
             {error && <p>{error}</p>}
         </div>
     );

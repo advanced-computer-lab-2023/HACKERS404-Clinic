@@ -2,7 +2,7 @@ const Admin = require('../model/Admin');
 const Doctor = require('../model/Doctor');
 const PatientModel = require('../model/Patient'); 
 
-exports.checkLogin = async (req, res) => {
+const checkLogin = async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -37,3 +37,5 @@ exports.checkLogin = async (req, res) => {
         res.status(500).json({ message: 'Server error' });
     }
 };
+
+module.exports = checkLogin;

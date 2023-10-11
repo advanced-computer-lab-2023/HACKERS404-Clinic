@@ -22,7 +22,7 @@ function Navigation() {
 
   return (
     showAppBar && (
-      <AppBar position="static">
+      <AppBar>
         <Toolbar>
           <Typography variant="h6" style={{ flexGrow: 1 }}>
             Virtual Clinc
@@ -63,12 +63,12 @@ function Navigation() {
 function App() {
   return (
     <Router>
-      <Navigation />
+      {/* <Navigation /> */}
       <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
         <Routes>
           <Route path="/register-doctor" element={<DoctorRegistration />} />
           <Route path="/register-patient-doctor" element={<PatientDoctorRegistration />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Login />} />
           <Route path="/AdminDashboard" element={<AdminDashboard />} />
           <Route path="/healthpackges" element={<HealthPackges />} />
           <Route path="/healthpackges/edit" element={<HealthPackgesEdit />} />
