@@ -7,10 +7,8 @@ const {default: mongoose} = require("mongoose");
 
 
 const addFamilyMember = async(req, res) => {
-    console.log("Entered");
     try{
         const {id} = req.params;
-        console.log(id);
         const {name, nationalID, age, gender, relation} = req.body;
         // if(FamilyMemberModel.find({name: name, nationalID: nationalID})) return res.status(400).send(`There already exists a family member with the name ${name}.`);
         const familyMember = await FamilyMemberModel.create({
@@ -130,17 +128,6 @@ const selectDoctor = async(req, res) => {
     }
 };
 
-//This is to view all details of selected doctor including specilaty, affiliation (hospital), educational background --fares
-const viewDoctorDetails = async(req, res) => {
-    try{
-        const {doctorID} = req.params;
-        const selectedDoctor = DoctorModel.findById(doctorID);
-        res.status(200).json(selectedDoctor);
-    }catch(error){
-        res.status(400).send(error);
-    }
-};
-
 
 // To view a lits of my prescriptions -- fares
 const viewPrescriptions = async(req, res) => {
@@ -182,6 +169,33 @@ const selectPrescription = async(req, res) => {
     }
 };
 
+const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
+    try{
+        const patient = await PatientModel.findById(req.params.patientID);
+        let sessionPrice = 0;
+        const allDoctors = await DoctorModel.find();
+        let result = [];
+        for(let i = 0; i < allDoctors.length; i++){
+            if(patient.healthPackage === "Silver"){
+                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.4;
+            }else if(patient.healthPackage === "Gold"){
+                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.6;
+            }else if(patient.healthPackage === "Platinum"){
+                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.8;
+            }
+            const doctorDetails = {
+                name: allDoctors[i].name,
+                specialty: allDoctors[i].specialty,
+                sessionPrice: sessionPrice
+            };
+            result.push(doctorDetails);
+        }
+        res.status(200).json(result);
+    }catch(error){
+        res.status(400).send(error);
+    }
+}
+
 
 
 
@@ -196,9 +210,9 @@ module.exports = {
     searchDoctorByNameSpecialty,
     filterDoctorsBySpecialtyOrAvailability,
     selectDoctor,
-    viewDoctorDetails,
     viewPrescriptions,
     filterPrescriptions,
-    selectPrescription
+    selectPrescription,
+    viewDoctorsBasedOnSpecialtyAndSessionPrice
 }
 
