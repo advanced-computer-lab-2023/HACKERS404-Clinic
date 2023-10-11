@@ -89,7 +89,7 @@ const getPatientDoctorAppointments = async (req, res) => {
     }
  };
  const createDoctor = async (req, res) => {
-   const { username, name, email, password, dateofBirth, hourlyRate, affiliation, educationBackground } = req.body;
+   const { username, name, email, password, dateofBirth, hourlyRate, specialty, affiliation, educationBackground } = req.body;
    try {
       const existingUser = await UserModel.find({username: username});
       const newUser = await UserModel.create({
@@ -105,6 +105,7 @@ const getPatientDoctorAppointments = async (req, res) => {
       password: password,
       dateofBirth: dateofBirth,
       hourlyRate: hourlyRate,
+      specialty: specialty,
       affiliation: affiliation,
       educationBackground: educationBackground,
      });

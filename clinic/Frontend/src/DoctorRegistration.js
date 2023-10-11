@@ -58,6 +58,9 @@ return (
         <TextField label="Hourly Rate" name="hourlyRate" type="number" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
+        <TextField label="Specialty" name="specialty" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
         <TextField label="Affiliation (Hospital)" name="affiliation" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>

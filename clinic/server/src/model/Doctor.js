@@ -31,6 +31,10 @@ const userSchema = new Schema({
     type: Number,
     required: true,
   },
+  specialty: {
+    type: String,
+    required: true
+  },
   affiliation: {
     type: String,
     required: true,

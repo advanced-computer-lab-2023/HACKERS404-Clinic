@@ -1,11 +1,11 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes, Link as RouterLink, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, /*Link as RouterLink, useLocation*/ } from 'react-router-dom';
 import DoctorRegistration from './DoctorRegistration';
 import PatientDoctorRegistration from './PatientDoctorRegistration';
 import Login from './Login';
 import AdminDashboard from './AdminDashboard';
-import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import { /*AppBar, Toolbar, Typography, Button,*/ Container } from '@mui/material';
+// import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 import HealthPackges from './Components/HealthPackges';
 import HealthPackgesEdit from './Components/HealthPackgesEdit';
 import UpdateDoctorInfoComponent from './Components/Update_DoctorInfo';
@@ -15,50 +15,50 @@ import FilterByDateAndTime from './Components/FilterAppointments'
 
 import './Table.css';
 
-function Navigation() {
-  const location = useLocation();
+// function Navigation() {
+//   const location = useLocation();
 
-  const showAppBar = !location.pathname.includes('/AdminDashboard');
+//   const showAppBar = !location.pathname.includes('/AdminDashboard');
 
-  return (
-    showAppBar && (
-      <AppBar>
-        <Toolbar>
-          <Typography variant="h6" style={{ flexGrow: 1 }}>
-            Virtual Clinc
-          </Typography>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
-            Register Doctor
-          </Button>
-          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
-            Register Patient 
-          </Button>
-          <Button color="inherit" component={RouterLink} to="/login">
-            Login
-          </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
-            Health packages
-          </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
-            Admin Dashboard
-            </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/UpdateDoctorInfo">
-          Update Doctor Info
-          </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewPatient">
-          View Patients_List
-          </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/filterbyname">
-          SearchPatientByName
-          </Button>
-          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/FilterAppointments">
-          FilterAppointments
-          </Button>
-        </Toolbar>
-      </AppBar>
-    )
-  );
-}
+//   return (
+//     showAppBar && (
+//       <AppBar>
+//         <Toolbar>
+//           <Typography variant="h6" style={{ flexGrow: 1 }}>
+//             Virtual Clinc
+//           </Typography>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
+//             Register Doctor
+//           </Button>
+//           <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
+//             Register Patient 
+//           </Button>
+//           <Button color="inherit" component={RouterLink} to="/login">
+//             Login
+//           </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
+//             Health packages
+//           </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
+//             Admin Dashboard
+//             </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/UpdateDoctorInfo">
+//           Update Doctor Info
+//           </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewPatient">
+//           View Patients_List
+//           </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/filterbyname">
+//           SearchPatientByName
+//           </Button>
+//           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/FilterAppointments">
+//           FilterAppointments
+//           </Button>
+//         </Toolbar>
+//       </AppBar>
+//     )
+//   );
+// }
 
 function App() {
   return (
