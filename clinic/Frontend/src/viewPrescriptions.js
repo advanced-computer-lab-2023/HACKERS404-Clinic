@@ -9,6 +9,7 @@ import { TextField } from '@mui/material';
     const [searchDate, setSearchDate] = useState("");
     const {patientID} = useParams();
     const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
+    const pathToPatientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {
       axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
@@ -90,6 +91,9 @@ import { TextField } from '@mui/material';
               ))}
             </TableBody>
           </Table>
+          <Button color="primary"  component={RouterLink} to={pathToPatientDashboard}>
+            Back
+            </Button>
         </div>
       );
   };

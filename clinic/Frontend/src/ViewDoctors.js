@@ -12,6 +12,7 @@ function ViewDoctors() {
     const [timeFilter, setTimeFilter] = useState('');
     const { patientID } = useParams();
     const pathToSelectDoctor = `/patient-dashboard/${patientID}/selectDoctor`;
+    const pathToPatientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {
         axios
@@ -115,7 +116,12 @@ function ViewDoctors() {
                     </TableBody>
                 </Table>
             </div>
+
+        <Button color="primary" component={RouterLink} to={pathToPatientDashboard}>
+            Back
+        </Button>
         </div>
+        
     );
 }
 
