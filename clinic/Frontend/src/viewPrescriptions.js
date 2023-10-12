@@ -11,7 +11,6 @@ import { TextField } from '@mui/material';
     const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
 
     useEffect(() => {
-      // Fetch the list of prescriptions from the backend API.
       axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
         setPrescriptions(response.data);
       }).catch(error => {
