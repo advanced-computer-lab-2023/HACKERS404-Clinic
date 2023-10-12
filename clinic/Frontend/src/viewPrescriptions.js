@@ -6,6 +6,7 @@ import { useParams } from "react-router-dom";
 const Prescriptions = () => {
   const [prescriptions, setPrescriptions] = useState([]);
   const {patientID} = useParams();
+  const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
 
   useEffect(() => {
     // Fetch the list of prescriptions from the backend API.
@@ -39,6 +40,11 @@ const Prescriptions = () => {
               <TableCell>{prescription.diagnosis}</TableCell>
               <TableCell>{prescription.medication.join(", ")}</TableCell>
               <TableCell>{(prescription.filled)? "Yes" : "No"}</TableCell>
+              <TableCell>
+                                <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToSelectPrescription}>
+                                    Select Prescription
+                                </Button>
+                                </TableCell>
             </TableRow>
           ))}
         </TableBody>
