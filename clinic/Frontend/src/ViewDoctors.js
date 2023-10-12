@@ -7,6 +7,7 @@ import { AddCircleOutline } from '@mui/icons-material';
 function ViewDoctors() {
     const [doctorData, setDoctorData] = useState([]);
     const {patientID} = useParams();
+    const pathToSelectDoctor = `/patient-dashboard/${patientID}/selectDoctor`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/viewDoctorSpecialtySessionPrice/${patientID}`)
@@ -36,7 +37,7 @@ function ViewDoctors() {
                                 <TableCell>{doctor.specialty}</TableCell>
                                 <TableCell>{doctor.sessionPrice}</TableCell>
                                 <TableCell>
-                                <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to="">
+                                <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToSelectDoctor}>
                                     Select Doctor
                                 </Button>
                                 </TableCell>
