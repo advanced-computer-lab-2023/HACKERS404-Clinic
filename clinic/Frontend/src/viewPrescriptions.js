@@ -3,6 +3,7 @@ import axios from "axios";
 import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
 import { useParams } from "react-router-dom";
 import { TextField } from '@mui/material';
+import {MenuItem} from '@mui/material';
 
   const Prescriptions = () => {
     const [prescriptions, setPrescriptions] = useState([]);
