@@ -26,24 +26,24 @@ function Prescriptions() {
 
   const handleShowFilled = (event) => {
     setShowFilled(event.target.value);
-      }
+  }
 
-      const handleSearchDoctor = (event) => {
-        setSearchDoctor(event.target.value);
-      }
+  const handleSearchDoctor = (event) => {
+    setSearchDoctor(event.target.value);
+  }
 
-      const filteredPrescriptions = prescriptions.filter(prescription => {
-        if (showFilled === "all") {
-          return true;
-        } else if (showFilled === "filled") {
-          return prescription.filled;
-        } else {
-          return !prescription.filled;
-        }
-      }).filter(prescription => prescription.date === searchDate)
-        .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
+  const filteredPrescriptions = prescriptions.filter(prescription => {
+    if (showFilled === "all") {
+      return true;
+    } else if (showFilled === "filled") {
+      return prescription.filled;
+    } else {
+      return !prescription.filled;
+    }
+  }).filter(prescription => prescription.date === searchDate)
+    .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
 
-      return (
+  return (
         <div>
           <h1>Prescriptions</h1>
           <TextField label="Search by date" variant="outlined" onChange={handleSearch} />
@@ -92,6 +92,6 @@ function Prescriptions() {
             </TableBody>
           </Table>
         </div>
-      );
+  );
 }
 export default Prescriptions;
