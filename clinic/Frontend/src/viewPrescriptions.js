@@ -4,20 +4,20 @@ import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material'
 import { useParams } from "react-router-dom";
 import { TextField } from '@mui/material';
 
-function Prescriptions() {
-  const [prescriptions, setPrescriptions] = useState([]);
-  const [searchDate, setSearchDate] = useState("");
-  const {patientID} = useParams();
-  const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
+  const Prescriptions = () => {
+    const [prescriptions, setPrescriptions] = useState([]);
+    const [searchDate, setSearchDate] = useState("");
+    const {patientID} = useParams();
+    const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
 
-  useEffect(() => {
-    // Fetch the list of prescriptions from the backend API.
-    axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
-      setPrescriptions(response.data);
-    }).catch(error => {
-      console.error("error fetching data:", error)
-    });
-  }, [patientID]);
+    useEffect(() => {
+      // Fetch the list of prescriptions from the backend API.
+      axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
+        setPrescriptions(response.data);
+      }).catch(error => {
+        console.error("error fetching data:", error)
+      });
+    }, [patientID]);
 
   
   const handleSearch = (event) => {
@@ -91,6 +91,9 @@ function Prescriptions() {
               ))}
             </TableBody>
           </Table>
+          <Button color="primary"  component={RouterLink} to={pathToPatientDashboard}>
+            Back
+            </Button>
         </div>
   );
 }
