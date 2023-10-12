@@ -2,28 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
 import { useParams } from "react-router-dom";
-
-const Prescriptions = () => {
-  const [prescriptions, setPrescriptions] = useState([]);
-  const {patientID} = useParams();
-  const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
-
-  useEffect(() => {
-    // Fetch the list of prescriptions from the backend API.
-    axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
-      setPrescriptions(response.data);
-    }).catch(error => {
-      console.error("error fetching data:", error)
-    });
-  });
-
-  
-
-  import React, { useState, useEffect } from "react";
-  import axios from "axios";
-  import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-  import { useParams } from "react-router-dom";
-  import { TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 
   const Prescriptions = () => {
     const [prescriptions, setPrescriptions] = useState([]);
@@ -40,42 +19,7 @@ const Prescriptions = () => {
       });
     }, [patientID]);
 
-    const handleSearch = (event) => {
-      setSearchDate(event.target.value);
-    }
-
-    const filteredPrescriptions = prescriptions.filter(prescription => prescription.date === searchDate);
-
-    
-
-    import React, { useState, useEffect } from "react";
-    import axios from "axios";
-    import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-    import { useParams } from "react-router-dom";
-    import { TextField, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
-
-    import axios from "axios";
-    import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-    import { useParams } from "react-router-dom";
-    import { TextField, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
-
-    const Prescriptions = () => {
-      const [prescriptions, setPrescriptions] = useState([]);
-      const [searchDate, setSearchDate] = useState("");
-      const [showFilled, setShowFilled] = useState("all");
-      const [searchDoctor, setSearchDoctor] = useState("");
-      const {patientID} = useParams();
-      const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
-
-      useEffect(() => {
-        // Fetch the list of prescriptions from the backend API.
-        axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
-          setPrescriptions(response.data);
-        }).catch(error => {
-          console.error("error fetching data:", error)
-        });
-      }, [patientID]);
-
+  
       const handleSearch = (event) => {
         setSearchDate(event.target.value);
       }
