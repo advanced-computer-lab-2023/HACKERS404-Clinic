@@ -22,8 +22,8 @@ const Prescriptions = () => {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>Patient</TableCell>
-            <TableCell>Doctor</TableCell>
+            <TableCell>Patient Name</TableCell>
+            <TableCell>Doctor Name</TableCell>
             <TableCell>Date</TableCell>
             <TableCell>Diagnosis</TableCell>
             <TableCell>Medication</TableCell>
@@ -33,8 +33,8 @@ const Prescriptions = () => {
         <TableBody>
           {prescriptions.map((prescription) => (
             <TableRow key={prescription._id}>
-              <TableCell>{prescription.patientID}</TableCell>
-              <TableCell>{prescription.doctorID}</TableCell>
+              <TableCell>{prescription.patientName}</TableCell>
+              <TableCell>{prescription.doctorName}</TableCell>
               <TableCell>{prescription.date}</TableCell>
               <TableCell>{prescription.diagnosis}</TableCell>
               <TableCell>{prescription.medication.join(", ")}</TableCell>
