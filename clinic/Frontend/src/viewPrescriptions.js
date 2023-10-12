@@ -76,8 +76,8 @@ import { TextField } from '@mui/material';
             <TableBody>
               {filteredPrescriptions.map((prescription) => (
                 <TableRow key={prescription._id}>
-                  <TableCell>{prescription.patientID}</TableCell>
-                  <TableCell>{prescription.doctorID}</TableCell>
+                  <TableCell>{prescription.patientName}</TableCell>
+                  <TableCell>{prescription.doctorName}</TableCell>
                   <TableCell>{prescription.date}</TableCell>
                   <TableCell>{prescription.diagnosis}</TableCell>
                   <TableCell>{prescription.medication.join(", ")}</TableCell>
