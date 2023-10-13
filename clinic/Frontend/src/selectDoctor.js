@@ -6,6 +6,20 @@ import { useParams } from 'react-router-dom';
 function DoctorDetails() {
     const [doctors, setDoctors] = useState([]);
     const {doctorID, patientID} = useParams();
+    const [formData, setFormData] = useState({
+        date: '',
+        time: '',
+        onSite: '',
+        location: ''
+    });
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setFormData({
+          ...formData,
+          [name]: value,
+        });
+    };
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/selectDoctor/${doctorID}`)
@@ -18,17 +32,12 @@ function DoctorDetails() {
     }, []);
 
     const makeAnAppointment = async (event) => {
-        const date = new Date(event.target.date);
-        date.setHours(parseInt(event.target.time));
-        const onSite = (event.target.onSite === "Yes")? true : false;
-        const location = (onSite)? doctors[0].affiliation : "";
-        const body = {
-            date: date,
-            onSite: onSite,
-            location: location
+        try{
+            const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}`, formData);
+            console.log(res);
+        }catch(error){
+            console.error(error);
         }
-        await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}`, body)
-        .catch(error => console.log(error));
     }
 
     return (
@@ -81,6 +90,7 @@ function DoctorDetails() {
                     variant="outlined"
                     size="small"
                     type="date"
+                    onChange={handleChange}
                     style={{ marginRight: '16px' }}
                 />
                 <TextField
@@ -89,10 +99,11 @@ function DoctorDetails() {
                     variant="outlined"
                     size="small"
                     type="time"
+                    onChange={handleChange}
                 />
                 <b>On Site:</b>
-                <input type="radio" value="Yes" name="OnSite"/>Yes
-                <input type="radio" value="No" name="OnSite"/>No
+                <input type="radio" value="Yes" name="OnSite" onChange={handleChange}/>Yes
+                <input type="radio" value="No" name="OnSite" onChange={handleChange}/>No
                 <Button onClick={makeAnAppointment}>
                     Make Appointment
                 </Button>
