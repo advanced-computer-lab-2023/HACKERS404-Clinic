@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-import { useParams } from "react-router-dom";
+import { Table, TableHead, TableBody, TableRow, TableCell, Button } from '@mui/material';
+import { AddCircleOutline } from '@mui/icons-material';
+import { useParams, Link as RouterLink } from "react-router-dom";
 import { TextField } from '@mui/material';
 import {MenuItem} from '@mui/material';
 
@@ -10,6 +11,7 @@ import {MenuItem} from '@mui/material';
     const [searchDate, setSearchDate] = useState("");
     const {patientID} = useParams();
     const pathToSelectPrescription = `/patient-dashboard/${patientID}/selectPrescription`;
+    const pathToPatientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {
       // Fetch the list of prescriptions from the backend API.
@@ -25,29 +27,29 @@ import {MenuItem} from '@mui/material';
     setSearchDate(event.target.value);
   }
 
-  const handleShowFilled = (event) => {
-    setShowFilled(event.target.value);
-  }
+  // const handleShowFilled = (event) => {
+  //   setShowFilled(event.target.value);
+  // }
 
-  const handleSearchDoctor = (event) => {
-    setSearchDoctor(event.target.value);
-  }
+  // const handleSearchDoctor = (event) => {
+  //   setSearchDoctor(event.target.value);
+  // }
 
-  const filteredPrescriptions = prescriptions.filter(prescription => {
-    if (showFilled === "all") {
-      return true;
-    } else if (showFilled === "filled") {
-      return prescription.filled;
-    } else {
-      return !prescription.filled;
-    }
-  }).filter(prescription => prescription.date === searchDate)
-    .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
+  // const filteredPrescriptions = prescriptions.filter(prescription => {
+  //   if (showFilled === "all") {
+  //     return true;
+  //   } else if (showFilled === "filled") {
+  //     return prescription.filled;
+  //   } else {
+  //     return !prescription.filled;
+  //   }
+  // }).filter(prescription => prescription.date === searchDate)
+  //   .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
 
   return (
         <div>
           <h1>Prescriptions</h1>
-          <TextField label="Search by date" variant="outlined" onChange={handleSearch} />
+          {/* <TextField label="Search by date" variant="outlined" onChange={handleSearch} />
           <FormControl variant="outlined" sx={{ m: 1, minWidth: 120 }}>
             <InputLabel id="filled-select-label">Show Filled</InputLabel>
             <Select
@@ -62,7 +64,7 @@ import {MenuItem} from '@mui/material';
               <MenuItem value="unfilled">Unfilled</MenuItem>
             </Select>
           </FormControl>
-          <TextField label="Search by doctor" variant="outlined" onChange={handleSearchDoctor} />
+          <TextField label="Search by doctor" variant="outlined" onChange={handleSearchDoctor} /> */}
           <Table>
             <TableHead>
               <TableRow>
@@ -75,7 +77,7 @@ import {MenuItem} from '@mui/material';
               </TableRow>
             </TableHead>
             <TableBody>
-              {filteredPrescriptions.map((prescription) => (
+              {prescriptions.map((prescription) => (
                 <TableRow key={prescription._id}>
                   <TableCell>{prescription.patientName}</TableCell>
                   <TableCell>{prescription.doctorName}</TableCell>
@@ -84,7 +86,7 @@ import {MenuItem} from '@mui/material';
                   <TableCell>{prescription.medication.join(", ")}</TableCell>
                   <TableCell>{(prescription.filled)? "Yes" : "No"}</TableCell>
                   <TableCell>
-                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToSelectPrescription}>
+                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/patient-dashboard/${patientID}/selectPrescription/${prescription._id}`}>
                       Select Prescription
                     </Button>
                   </TableCell>

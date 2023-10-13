@@ -139,6 +139,7 @@ const viewPrescriptions = async(req, res) => {
             const patientName = (await PatientModel.findById(myPrescriptions[i].patientID)).name;
             const doctorName = (await DoctorModel.findById(myPrescriptions[i].doctorID)).name;
             const newPres = {
+                _id: myPrescriptions[i]._id,
                 patientName: patientName,
                 doctorName: doctorName,
                 date: myPrescriptions[i].date,

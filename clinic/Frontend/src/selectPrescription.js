@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useParams } from 'react-router-dom';
 
 function PrescriptionDetails({ prescriptionId }) {
     const [prescription, setPrescription] = useState(null);
+    const {prescriptionID} = useParams();
 
     useEffect(() => {
-        axios.get(`http://localhost:8000/patient/selectPrescription/${prescriptionId}`)
+        axios.get(`http://localhost:8000/patient/selectPrescription/${prescriptionID}`)
             .then(response => {
                 setPrescription(response.data);
             })
@@ -37,4 +39,4 @@ function PrescriptionDetails({ prescriptionId }) {
     );
 }
 
-module.exports = PrescriptionDetails;
+export default PrescriptionDetails;
