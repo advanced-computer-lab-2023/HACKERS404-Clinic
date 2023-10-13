@@ -31,37 +31,17 @@ function ViewDoctorPatients() {
                                 <b>Name</b>
                             </TableCell>
                             <TableCell>
-                                <b>Email</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Mobile Number</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Date Of Birth</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Gender</b>
-                            </TableCell>
-                            <TableCell>
                                 <b>Medical History</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Allergies</b>
                             </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
                         {doctorPatientsData.map((patient) => (
-                            <TableRow key={patient.doctorID}>
+                            <TableRow key={patient._id}>
                                 <TableCell>{patient.name}</TableCell>
-                                <TableCell>{patient.email}</TableCell>
-                                <TableCell>{patient.mobileNumber}</TableCell>
-                                <TableCell>{patient.dateofBirth}</TableCell>
-                                <TableCell>{patient.gender}</TableCell>
                                 <TableCell>{patient.medicalHistory}</TableCell>
-                                <TableCell>{patient.allergies}</TableCell>
                                 <TableCell>
-                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/doctor-dashboard/${doctorID}/selectPatient/${patient._id}`}>
+                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patient._id}`}>
                                         Select Patient
                                     </Button>
                                 </TableCell>
