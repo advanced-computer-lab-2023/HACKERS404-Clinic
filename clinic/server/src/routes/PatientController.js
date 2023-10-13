@@ -178,7 +178,16 @@ const selectPrescription = async(req, res) => {
     try{
         const {prescriptionID} = req.params;
         const selectedPrescription = await PrescritptionModel.findById(prescriptionID);
-        res.status(200).json(selectedPrescription);
+        const result = {
+            _id: selectedPrescription._id,
+            patientName: (await PatientModel.findById(selectedPrescription.patientID)).name,
+            doctorName: (await DoctorModel.findById(selectedPrescription.doctorID)).name,
+            date: selectedPrescription.date,
+            diagnosis: selectedPrescription.diagnosis,
+            medication: selectedPrescription.medication,
+            filled: selectedPrescription.filled
+        }
+        res.status(200).json([result]);
     }catch(error){
         res.status(400).send(error);
     }
