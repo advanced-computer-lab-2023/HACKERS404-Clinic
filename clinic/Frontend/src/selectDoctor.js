@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button} from '@mui/material';
+import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import { useParams } from 'react-router-dom';
 
 function DoctorDetails() {
@@ -33,6 +33,7 @@ function DoctorDetails() {
 
     const makeAnAppointment = async (event) => {
         try{
+            formData.location = (formData.onSite == "Yes")? doctors[0].affiliation : "";
             const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}`, formData);
             console.log(res);
         }catch(error){
@@ -102,8 +103,12 @@ function DoctorDetails() {
                     onChange={handleChange}
                 />
                 <b>On Site:</b>
-                <input type="radio" value="Yes" name="OnSite" onChange={handleChange}/>Yes
-                <input type="radio" value="No" name="OnSite" onChange={handleChange}/>No
+                <FormControl>
+                    <Select labelId="onSite" name="onSite" onChange={handleChange} displayEmpty value={formData.onSite}>
+                        <MenuItem value="Yes"><em>Yes</em></MenuItem>
+                        <MenuItem value="No">No</MenuItem>
+                    </Select>
+                </FormControl>
                 <Button onClick={makeAnAppointment}>
                     Make Appointment
                 </Button>

@@ -37,9 +37,9 @@ const viewResgisteredFamilyMembers = async(req, res) => {
 
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
-        console.log("Enter");
         const {patientID, doctorID} = req.params;
         const {date, time, onSite, location} = req.body;
+        console.log(`${onSite} and ${location}`);
         const theDate = new Date(date);
         theDate.setHours(parseInt(time.split(':')[0]));
         theDate.setMinutes(parseInt(time.split(':')[1]));
@@ -51,7 +51,7 @@ const makeAppointmentWithDoctor = async(req, res) => {
             patientID,
             doctorID,
             date: theDate,
-            onSite: (onSite === "Yes")? true : false,
+            onSite: (onSite == "Yes")? true : false,
             location: location
         });
         res.status(200).send(`Successfully Created the Appointment with ID ${appointment._id}.`);
