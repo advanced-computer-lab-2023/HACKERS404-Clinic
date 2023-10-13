@@ -121,7 +121,7 @@ const filterDoctorsBySpecialtyOrAvailability = async(req, res) => {
 const selectDoctor = async(req, res) => {
     try{
         const {doctorID} = req.params;
-        const selectedDoctor = DoctorModel.findById(doctorID);
+        const selectedDoctor = await DoctorModel.findById(doctorID);
         res.status(200).json([selectedDoctor]);
     }catch(error){
         res.status(400).send(error);
