@@ -7,6 +7,7 @@ import { AddCircleOutline } from '@mui/icons-material';
 
 function ViewDoctors() {
     const [doctorData, setDoctorData] = useState([]);
+    const [nameFilter, setNameFilter] = useState('');
     const [specialtyFilter, setSpecialtyFilter] = useState('');
     const [dateFilter, setDateFilter] = useState('');
     const [timeFilter, setTimeFilter] = useState('');
@@ -25,6 +26,10 @@ function ViewDoctors() {
             });
     }, []);
 
+    const handleNameFilterChange = (event) => {
+        setNameFilter(event.target.value);
+    };
+
     const handleSpecialtyFilterChange = (event) => {
         setSpecialtyFilter(event.target.value);
     };
@@ -38,7 +43,10 @@ function ViewDoctors() {
     };
 
     const filteredDoctorData = doctorData.filter((doctor) => {
-        if (specialtyFilter && doctor.specialty !== specialtyFilter) {
+        if (nameFilter && !doctor.name.includes(nameFilter)) {
+            return false;
+        }
+        if (specialtyFilter && !doctor.specialty.includes(specialtyFilter)) {
             return false;
         }
 
@@ -56,6 +64,14 @@ function ViewDoctors() {
     return (
         <div>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+                <TextField
+                    label="Name"
+                    variant="outlined"
+                    size="small"
+                    value={nameFilter}
+                    onChange={handleNameFilterChange}
+                    style={{ marginRight: '16px' }}
+                />
                 <TextField
                     label="Specialty"
                     variant="outlined"
