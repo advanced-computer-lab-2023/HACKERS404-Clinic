@@ -21,6 +21,7 @@ import Prescriptions from './viewPrescriptions';
 import ViewDoctors from './ViewDoctors';
 import PrescriptionDetails from './selectPrescription';
 import DoctorDetails from './selectDoctor';
+import ViewAppointmentsPatient from './ViewAppointmentsPatient';
 
 // function Navigation() {
 //   const location = useLocation();
@@ -91,6 +92,7 @@ function App() {
           <Route path='/patient-dashboard/:patientID/viewPrescriptions' element={<Prescriptions/>}/>
           <Route path='/patient-dashboard/:patientID/selectPrescription/:prescriptionID' element={<PrescriptionDetails/>}/>
           <Route path ='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
+          <Route path ='/patient-dashboard/:patientID/viewAppointments' element={<ViewAppointmentsPatient/>}/>
         </Routes>
       </Container>
     </Router>

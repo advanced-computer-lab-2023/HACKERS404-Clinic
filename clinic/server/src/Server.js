@@ -11,7 +11,7 @@ const { getDoctors,
 const {addFamilyMember,
   makeAppointmentWithDoctor,
   viewResgisteredFamilyMembers,
-  filterAppointmentsByDateOrStatusPatient,
+  getAppointmentsPatient,
   searchDoctorByNameSpecialty,
   viewDoctorsBasedOnSpecialtyAndSessionPrice,
   viewPrescriptions,
@@ -63,7 +63,7 @@ app.get("/api/administrator/health-packages", getHealthPackages);
 app.post("/patient/addFamilyMember/:id", addFamilyMember);
 app.post("/patient/makeAppointment/:patientID/:doctorID", makeAppointmentWithDoctor);
 app.get("/patient/viewRegisteredFamilyMembers/:patientID", viewResgisteredFamilyMembers);
-app.get("/patient/filterAppointments/:patientID", filterAppointmentsByDateOrStatusPatient);
+app.get("/patient/viewAppointments/:patientID", getAppointmentsPatient);
 app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatusDoctor);
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);

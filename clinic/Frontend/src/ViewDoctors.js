@@ -12,7 +12,6 @@ function ViewDoctors() {
     const [dateFilter, setDateFilter] = useState('');
     const [timeFilter, setTimeFilter] = useState('');
     const { patientID } = useParams();
-    const pathToSelectDoctor = `/patient-dashboard/${patientID}/selectDoctor`;
     const pathToPatientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {

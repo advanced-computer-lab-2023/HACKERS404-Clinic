@@ -60,11 +60,10 @@ const makeAppointmentWithDoctor = async(req, res) => {
     }
 };
 
-const filterAppointmentsByDateOrStatusPatient = async(req, res) => {
+const getAppointmentsPatient = async(req, res) => {
     try{
         const {patientID} = req.params;
-        const {date, status} = req.body;
-        const allAppointments = await AppointmentModel.find({patientID: patientID, date: date, status: status});
+        const allAppointments = await AppointmentModel.find({patientID: patientID});
         res.status(200).json(allAppointments);
     }catch(error){
         res.status(400).send(error);
@@ -235,7 +234,7 @@ module.exports = {
     addFamilyMember,
     viewResgisteredFamilyMembers,
     makeAppointmentWithDoctor,
-    filterAppointmentsByDateOrStatusPatient,
+    getAppointmentsPatient,
     searchDoctorByNameSpecialty,
     filterDoctorsBySpecialtyOrAvailability,
     selectDoctor,
