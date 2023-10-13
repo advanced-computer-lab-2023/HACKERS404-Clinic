@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
+import { Table, TableHead, TableBody, TableRow, TableCell} from '@mui/material';
 
-function PrescriptionDetails({ prescriptionId }) {
-    const [prescription, setPrescription] = useState(null);
+function PrescriptionDetails() {
+    const [prescription, setPrescription] = useState();
     const {prescriptionID} = useParams();
 
     useEffect(() => {
@@ -16,25 +17,31 @@ function PrescriptionDetails({ prescriptionId }) {
             });
     }, []);
 
-
-    if (!prescription) {
-        return <div>Loading...</div>;
-    }
-
     return (
         <div>
             <h1>Prescription Details</h1>
-
-            {prescription.map(prescription => (
-            <><p key={prescription.prescriptionId}>ID: {prescription.id}</p>
-            <p>Patient: {prescription.patientID}</p>
-            <p>Doctor: {prescription.doctorID}</p>
-            <p>Date: {prescription.date}</p>
-            <p>Diagnosis: {prescription.diagnosis}</p>
-            <p>Medication: {prescription.medication.join(", ")}</p>
-            <p>Filled:  {(prescription.filled)? "Yes" : "No"}</p></>
-        
-            ))}
+            <Table>
+                <TableHead>
+                    <TableRow>
+                        <TableCell>Patient</TableCell>
+                        <TableCell>Doctor</TableCell>
+                        <TableCell>Date</TableCell>
+                        <TableCell>Diagnosis</TableCell>
+                        <TableCell>Medication</TableCell>
+                        <TableCell>Filled</TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    <TableRow key={prescription._id}>
+                    <TableCell>{prescription.patientID}</TableCell>
+                    <TableCell>{prescription.doctorID}</TableCell>
+                    <TableCell>{prescription.date}</TableCell>
+                    <TableCell>{prescription.diagnosis}</TableCell>
+                    <TableCell>{prescription.medication.join(", ")}</TableCell>
+                    <TableCell>{(prescription.filled)? "Yes" : "No"}</TableCell>
+                    </TableRow>
+                </TableBody>
+            </Table>
         </div>
     );
 }
