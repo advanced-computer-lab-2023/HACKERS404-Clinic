@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 
 function DoctorDetails() {
     const [doctors, setDoctors] = useState([]);
-    const {doctorID} = useParams();
+    const {doctorID, patientID} = useParams();
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/selectDoctor/${doctorID}`)
@@ -16,6 +16,20 @@ function DoctorDetails() {
                 console.error('Error fetching selected doctor:', error);
             });
     }, []);
+
+    const makeAnAppointment = async (event) => {
+        const date = new Date(event.target.date);
+        date.setHours(parseInt(event.target.time));
+        const onSite = (event.target.onSite === "Yes")? true : false;
+        const location = (onSite)? doctors[0].affiliation : "";
+        const body = {
+            date: date,
+            onSite: onSite,
+            location: location
+        }
+        await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}`, body)
+        .catch(error => console.log(error));
+    }
 
     return (
         <div>
@@ -63,6 +77,7 @@ function DoctorDetails() {
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
                 <TextField
                     label="Date"
+                    name='date'
                     variant="outlined"
                     size="small"
                     type="date"
@@ -70,11 +85,15 @@ function DoctorDetails() {
                 />
                 <TextField
                     label="Time"
+                    name='time'
                     variant="outlined"
                     size="small"
                     type="time"
                 />
-                <Button>
+                <b>On Site:</b>
+                <input type="radio" value="Yes" name="OnSite"/>Yes
+                <input type="radio" value="No" name="OnSite"/>No
+                <Button onClick={makeAnAppointment}>
                     Make Appointment
                 </Button>
             </div>

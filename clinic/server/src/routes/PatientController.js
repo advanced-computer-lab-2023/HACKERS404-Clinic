@@ -39,10 +39,11 @@ const makeAppointmentWithDoctor = async(req, res) => {
     try{
         const {patientID, doctorID} = req.params;
         const {date, onSite, location} = req.body;
-        if(onSite && (!location || location === "")){
-            res.status(400).send("location with not entered");
-            return;
-        }
+        console.log(date);
+        // if(onSite && (!location || location === "")){
+        //     res.status(400).send("location with not entered");
+        //     return;
+        // }
         const appointment = await AppointmentModel.create({
             patientID,
             doctorID,
