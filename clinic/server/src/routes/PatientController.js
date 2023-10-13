@@ -176,10 +176,8 @@ const filterPrescriptions = async(req, res) => {
 // To select a prescription from my list of perscriptions -- fares
 const selectPrescription = async(req, res) => {
     try{
-        console.log("entered");
         const {prescriptionID} = req.params;
         const selectedPrescription = await PrescritptionModel.findById(prescriptionID);
-        console.log(selectedPrescription.patientID);
         res.status(200).json(selectedPrescription);
     }catch(error){
         res.status(400).send(error);
