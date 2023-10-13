@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell} from '@mui/material';
+import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button} from '@mui/material';
 import { useParams } from 'react-router-dom';
 
 function DoctorDetails() {
@@ -60,6 +60,24 @@ function DoctorDetails() {
                     ))}
                 </TableBody>
             </Table>
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+                <TextField
+                    label="Date"
+                    variant="outlined"
+                    size="small"
+                    type="date"
+                    style={{ marginRight: '16px' }}
+                />
+                <TextField
+                    label="Time"
+                    variant="outlined"
+                    size="small"
+                    type="time"
+                />
+                <Button>
+                    Make Appointment
+                </Button>
+            </div>
         </div>
     );
 }
