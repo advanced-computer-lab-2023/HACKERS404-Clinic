@@ -70,6 +70,30 @@ const getAppointmentsPatient = async(req, res) => {
     }
 };
 
+const cancelAppointmentPatient = async (req, res) =>{
+    try{
+        const {appointmentID} = req.params;
+        const appointment = await AppointmentModel.findById(appointmentID);
+        appointment.status = "Cancelled";
+        appointment.save();
+        res.status(200).json(appointment);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
+const postponeAppointmentPatient = async (req, res) =>{
+    try{
+        const {appointmentID} = req.params;
+        const appointment = await AppointmentModel.findById(appointmentID);
+        appointment.status = "Postponed";
+        appointment.save();
+        res.status(200).json(appointment);
+    }catch(error){
+        res.status(400).send(error);
+    }
+}
+
 const searchDoctorByNameSpecialty = async(req, res) => {
     try{
         const {name, speciality} = req.query;
@@ -241,6 +265,8 @@ module.exports = {
     viewPrescriptions,
     filterPrescriptions,
     selectPrescription,
-    viewDoctorsBasedOnSpecialtyAndSessionPrice
+    viewDoctorsBasedOnSpecialtyAndSessionPrice,
+    cancelAppointmentPatient,
+    postponeAppointmentPatient
 }
 

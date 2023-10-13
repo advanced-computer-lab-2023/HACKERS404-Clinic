@@ -3,15 +3,12 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-import { AddCircleOutline } from '@mui/icons-material';
 
 function ViewAppointmentsPatient() {
     const [appointments, setAppointments] = useState([]);
     const [statusFilter, setStatusFilter] = useState('');
     const [dateFilter, setDateFilter] = useState('');
-    const [timeFilter, setTimeFilter] = useState('');
     const { patientID } = useParams();
-    const pathToPatientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {
         axios
@@ -32,9 +29,21 @@ function ViewAppointmentsPatient() {
         setDateFilter(event.target.value);
     };
 
-    const handleTimeFilterChange = (event) => {
-        setTimeFilter(event.target.value);
-    };
+    const handleCancel = async (id) => {
+        try{
+            await axios.put(`http://localhost:8000/patient/cancelAppointment/${id}`).catch(error => console.log(error));
+        }catch(error){
+            //
+        }
+    }
+
+    const handlePostpone = async (id) => {
+        try{
+            await axios.put(`http://localhost:8000/patient/postponeAppointment/${id}`).catch(error => console.log(error));
+        }catch(error){
+            //
+        }
+    }
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
         if (statusFilter && !appointment.status.includes(statusFilter)) {
@@ -103,12 +112,12 @@ function ViewAppointmentsPatient() {
                                 <TableCell>{appointment.location}</TableCell>
                                 <TableCell>{appointment.status}</TableCell>
                                 <TableCell>
-                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink}>
+                                    <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
                                         Cancel Appointment
                                     </Button>
                                 </TableCell>
                                 <TableCell>
-                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink}>
+                                    <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
                                         Postpone Appointment
                                     </Button>
                                 </TableCell>
