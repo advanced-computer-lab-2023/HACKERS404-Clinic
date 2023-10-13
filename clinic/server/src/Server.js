@@ -15,7 +15,8 @@ const {addFamilyMember,
   searchDoctorByNameSpecialty,
   viewDoctorsBasedOnSpecialtyAndSessionPrice,
   viewPrescriptions,
-  selectPrescription} = require("./routes/PatientController");
+  selectPrescription,
+  selectDoctor} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -75,6 +76,7 @@ app.post("/api/Doctor/register",createDoctor);
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
 app.post("/Doctor/makePrescription/:patientID/:doctorID", makePrescription);
 app.get("/patient/selectPrescription/:prescriptionID", selectPrescription);
+app.get("/patient/selectDoctor/:doctorID", selectDoctor);
 
 
 const loginRoute = require('./routes/login');
