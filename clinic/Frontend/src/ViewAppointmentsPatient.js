@@ -83,10 +83,10 @@ function ViewAppointmentsPatient() {
                     <TableHead>
                         <TableRow>
                             <TableCell>
-                                <b>Patient ID</b>
+                                <b>Patient Name</b>
                             </TableCell>
                             <TableCell>
-                                <b>Doctor ID</b>
+                                <b>Doctor Name</b>
                             </TableCell>
                             <TableCell>
                                 <b>Date</b>
@@ -105,8 +105,8 @@ function ViewAppointmentsPatient() {
                     <TableBody>
                         {filteredAppointmentsData.map((appointment) => (
                             <TableRow key={appointment._id}>
-                                <TableCell>{appointment.patientID}</TableCell>
-                                <TableCell>{appointment.doctorID}</TableCell>
+                                <TableCell>{appointment.patientName}</TableCell>
+                                <TableCell>{appointment.doctorName}</TableCell>
                                 <TableCell>{appointment.date}</TableCell>
                                 <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
                                 <TableCell>{appointment.location}</TableCell>

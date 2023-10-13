@@ -64,7 +64,22 @@ const getAppointmentsPatient = async(req, res) => {
     try{
         const {patientID} = req.params;
         const allAppointments = await AppointmentModel.find({patientID: patientID});
-        res.status(200).json(allAppointments);
+        let result = [];
+        for(let i = 0; i < allAppointments.length; i++){
+            const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+            const appoin = {
+                _id: allAppointments[i]._id,
+                patientName: PatientName,
+                doctorName: DoctorName,
+                date: allAppointments[i].date,
+                onSite: allAppointments[i].onSite,
+                location: allAppointments[i].location,
+                status: allAppointments[i].status
+            };
+            result.push(appoin);
+        }
+        res.status(200).json(result);
     }catch(error){
         res.status(400).send(error);
     }
