@@ -26,8 +26,6 @@ const checkLogin = async (req, res) => {
                 const doctor = await Doctor.findOne({userData: user._id});
                 id = doctor._id;
             }
-
-            console.log(id);
             if (password === user.password) { 
                 res.status(200).json({ message: 'Login successful', userType: userType, ID: id });
             } else {
