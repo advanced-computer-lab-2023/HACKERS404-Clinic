@@ -15,9 +15,9 @@ function DoctorDashboard() {
         <div>
             <AppBar>
                 <Toolbar>
-                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 930 }} component={RouterLink} to={Login}>
-                        Login
-                    </Button>
+                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                        Doctor Dashboard
+                    </Typography>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={UpdateDoctorInfo}>
                         Update Info
                     </Button>

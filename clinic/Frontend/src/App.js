@@ -9,7 +9,7 @@ import { /*AppBar, Toolbar, Typography, Button,*/ Container } from '@mui/materia
 import HealthPackges from './Components/HealthPackges';
 import HealthPackgesEdit from './Components/HealthPackgesEdit';
 import UpdateDoctorInfoComponent from './Components/Update_DoctorInfo';
-import Doctor_Patient_Lists from './Components/Doctor_Patient_Lists'; 
+import ViewDoctorPatients from './Components/Doctor_Patient_Lists'; 
 import SearchPatientsbyname from './Components/SearchPatientsbyname';
 import FilterAppointments from './Components/FilterAppointments';
 import PatientDashboard from './PatientDashboard';
@@ -81,7 +81,7 @@ function App() {
           <Route path="/AdminDashboard/healthpackges" element={<HealthPackges />} />
           <Route path="/AdminDashboard/healthpackges/edit/:healthpackgesID" element={<HealthPackgesEdit />} />
           <Route path="/doctor-dashboard/:doctorID/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
-          <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists" element={<Doctor_Patient_Lists />} />
+          <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists" element={<ViewDoctorPatients />} />
           <Route path="/doctor-dashboard/:doctorID/SearchPatientsbyname" element={<SearchPatientsbyname/>}/>
           <Route path='/doctor-dashboard/:doctorID/FilterAppointments' element={<FilterAppointments/>}/>
           <Route path='/patient-dashboard/:patientID' element={<PatientDashboard/>}/>

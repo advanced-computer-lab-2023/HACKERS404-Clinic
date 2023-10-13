@@ -8,11 +8,13 @@ function PatientDoctorRegistration() {
     name: '',
     email: '',
     password: '',
-    dateOfBirth: '',
+    dateofBirth: '',
     gender: '',
     mobileNumber: '',
-     emergencyContactFullName: '',
+    emergencyContactFullName: '',
     emergencyContactMobileNumber: '',
+    medicalHistory: '',
+    allergies: ''
   });
 
   const handleChange = (event) => {
@@ -50,7 +52,7 @@ function PatientDoctorRegistration() {
           <TextField label="Password" name="password" type="password" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Date of Birth" name="dateOfBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField label="Date of Birth" name="dateofBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
         </Grid>
         <Grid item>
           <FormControl fullWidth required>
@@ -71,6 +73,12 @@ function PatientDoctorRegistration() {
         </Grid>
         <Grid item>
           <TextField label="Emergency Contact Number" name="emergencyContactMobileNumber" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Medical History" name="medicalHistory" required onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="allergies" name="allergies" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
           <Button type="submit" variant="contained" color="primary">Register</Button>

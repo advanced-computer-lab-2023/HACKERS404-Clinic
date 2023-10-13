@@ -16,11 +16,13 @@ router.post('/register', async (req, res) => {
       name: req.body.name,
       email: req.body.email,
       password: req.body.password,
-      dateOfBirth: req.body.dateOfBirth,
+      dateofBirth: req.body.dateofBirth,
       gender: req.body.gender,
       mobileNumber: req.body.mobileNumber,
       emergencyContactFullName: req.body.emergencyContactFullName,
-      emergencyContactMobileNumber: req.body.emergencyContactMobileNumber
+      emergencyContactMobileNumber: req.body.emergencyContactMobileNumber,
+      medicalHistory: req.body.medicalHistory,
+      allergies: req.body.allergies
     });
     // const patient = new PatientModel(req.body);
     // await patient.save();

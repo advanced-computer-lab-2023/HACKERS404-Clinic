@@ -1,71 +1,79 @@
-import React, { Component } from 'react';
+
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button} from '@mui/material';
+import { Link as RouterLink, useParams } from 'react-router-dom';
+import { AddCircleOutline } from '@mui/icons-material';
 
-import './Doctorlists.css'; // Import your CSS file for styling
+function ViewDoctorPatients() {
+    const [doctorPatientsData, setDoctorPatientsData] = useState([]);
+    const { doctorID } = useParams();
 
-class Doctorlists extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      data: [],
-    };
-  }
-
-  componentDidMount() {
-    axios.get('http://localhost:8000/ViewMyPatients')
-      .then((response) => {
-        console.log('Received data:', response.data);
-        this.setState({ data: response.data });
-      })
-      .catch((error) => {
-        console.error('Error fetching data:', error);
-        if (error.response) {
-          console.error('Response data:', error.response.data);
-        } else if (error.request) {
-          console.error('No response received:', error.request);
-        } else {
-          console.error('Error:', error.message);
-        }
-      });
-  }
-
-  render() {
-    const { data } = this.state;
+    useEffect(() => {
+        axios
+            .get(`http://localhost:8000/ViewMyPatients/${doctorID}`)
+            .then((response) => {
+                setDoctorPatientsData(response.data);
+            })
+            .catch((error) => {
+                console.error('Error fetching doctor data:', error);
+            });
+    }, []);
 
     return (
-      <div className="patient-info">
-        <h1>Patient's Info Table</h1>
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Age</th>
-              <th>ContactNo</th>
-              <th>Medical History</th>
-              <th>Purpose</th>
-              <th>Date</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((item, index) => (
-              <tr key={index}>
-                <td>{item.Name}</td>
-                <td>{item['Email']}</td>
-                <td>{item['Age']}</td>
-                <td>{item['ContactInfo']}</td>
-                <td>{item['Medical History']}</td>
-                <td>{item['Purpose']}</td>
-                <td>{item['Date']}</td>
-                <td>{item['Time']}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+        <div>
+          <h1>My Patients</h1>
+            <div style={{ overflowX: 'auto' }}>
+                <Table>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>
+                                <b>Name</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Email</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Mobile Number</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Date Of Birth</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Gender</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Medical History</b>
+                            </TableCell>
+                            <TableCell>
+                                <b>Allergies</b>
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {doctorPatientsData.map((patient) => (
+                            <TableRow key={patient.doctorID}>
+                                <TableCell>{patient.name}</TableCell>
+                                <TableCell>{patient.email}</TableCell>
+                                <TableCell>{patient.mobileNumber}</TableCell>
+                                <TableCell>{patient.dateofBirth}</TableCell>
+                                <TableCell>{patient.gender}</TableCell>
+                                <TableCell>{patient.medicalHistory}</TableCell>
+                                <TableCell>{patient.allergies}</TableCell>
+                                <TableCell>
+                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/doctor-dashboard/${doctorID}/selectPatient/${patient._id}`}>
+                                        Select Patient
+                                    </Button>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </div>
+        </div>
+        
     );
-  }
 }
 
-export default Doctorlists;
+export default ViewDoctorPatients;
+

@@ -26,7 +26,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
   filterbyname,
   getPatientDoctorAppointments,
   filterappointment,
-  makePrescription} = require("./routes/DoctorController");
+  makePrescription,
+  getDoctorsPatients} = require("./routes/DoctorController");
 
 
 mongoose.set('strictQuery', false);
@@ -70,7 +71,7 @@ app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatus
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
 app.get("/patient/viewDoctorSpecialtySessionPrice/:patientID", viewDoctorsBasedOnSpecialtyAndSessionPrice);
-app.get("/ViewMyPatients",getPatientDoctorAppointments);
+app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);

@@ -46,11 +46,29 @@ const filterappointment = async(req,res)=>{
       res.status(400).json({error:error.message});
    }
 };
+
+const getDoctorsPatients = async (req, res) => {
+   try{
+      const {doctorID} = req.params;
+      const allAppointments = await AppointmentModel.find({doctorID: doctorID});
+      let result = [];
+      for(let i = 0; i < allAppointments.length; i++){
+         const patient = await PatientModel.findById(allAppointments[i].patientID);
+         if(result.includes(patient)){
+            continue;
+         }
+         result.push(patient);
+      }
+      res.status(200).json(result);
+   }catch (error){
+      res.status(400).send(error);
+   }
+};
+
 const getPatientDoctorAppointments = async (req, res) => {
     try {
-      const appointmentsCursor = await mongoose.connection.useDb('Clinc').collection('appointments').find({});
-      const appointments = await appointmentsCursor.toArray(); // Retrieve data as an array
-       
+      const {doctorID} = req.params;
+      const appointments = AppointmentModel.find({doctorID: doctorID});
       res.status(200).json(appointments);
     } catch (error) {
       res.status(400).json({ error: error.message });
@@ -145,5 +163,6 @@ module.exports = {
     getPatientDoctorAppointments,
     filterappointment,
     createDoctor,
-    makePrescription
+    makePrescription,
+    getDoctorsPatients
 }
