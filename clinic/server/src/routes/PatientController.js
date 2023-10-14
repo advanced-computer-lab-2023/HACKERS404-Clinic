@@ -107,7 +107,7 @@ const postponeAppointmentPatient = async (req, res) =>{
     }catch(error){
         res.status(400).send(error);
     }
-}
+};
 
 const searchDoctorByNameSpecialty = async(req, res) => {
     try{

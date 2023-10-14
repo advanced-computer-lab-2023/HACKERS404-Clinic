@@ -8,7 +8,7 @@ function DoctorDashboard() {
     const Doctor_Patient_Lists = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists`;
     const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
     const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
-    const Login = `/`;
+    const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
 
     
     return (
@@ -30,9 +30,9 @@ function DoctorDashboard() {
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={FilterAppointments}>
                         Filter
                     </Button>
-
-
-                    
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
+                        View Appointments
+                    </Button>
                 </Toolbar>
             </AppBar>
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>

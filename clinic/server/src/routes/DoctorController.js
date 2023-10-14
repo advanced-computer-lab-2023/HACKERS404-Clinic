@@ -68,12 +68,64 @@ const getDoctorsPatients = async (req, res) => {
 const getPatientDoctorAppointments = async (req, res) => {
     try {
       const {doctorID} = req.params;
-      const appointments = AppointmentModel.find({doctorID: doctorID});
-      res.status(200).json(appointments);
+        const allAppointments = await AppointmentModel.find({doctorID: doctorID});
+        let result = [];
+        for(let i = 0; i < allAppointments.length; i++){
+            const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+            const appoin = {
+                _id: allAppointments[i]._id,
+                patientName: PatientName,
+                doctorName: DoctorName,
+                date: allAppointments[i].date,
+                onSite: allAppointments[i].onSite,
+                location: allAppointments[i].location,
+                status: allAppointments[i].status
+            };
+            result.push(appoin);
+        }
+        res.status(200).json(result);
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(400).send(error);
     }
- };
+};
+
+const cancelAppointmentDoctor = async (req, res) =>{
+   try{
+       const {appointmentID} = req.params;
+       const appointment = await AppointmentModel.findById(appointmentID);
+       appointment.status = "Cancelled";
+       appointment.save();
+       res.status(200).json(appointment);
+   }catch(error){
+       res.status(400).send(error);
+   }
+};
+
+const postponeAppointmentDoctor = async (req, res) =>{
+   try{
+       const {appointmentID} = req.params;
+       const appointment = await AppointmentModel.findById(appointmentID);
+       appointment.status = "Postponed";
+       appointment.save();
+       res.status(200).json(appointment);
+   }catch(error){
+       res.status(400).send(error);
+   }
+};
+
+const completeAppointmentDoctor = async (req, res) =>{
+   try{
+       const {appointmentID} = req.params;
+       const appointment = await AppointmentModel.findById(appointmentID);
+       appointment.status = "Completed";
+       appointment.save();
+       res.status(200).json(appointment);
+   }catch(error){
+       res.status(400).send(error);
+   }
+};
+
  const updateDoctorInfo = async (req, res) => {
     try {
        const userId = req.params.id; // Extract the user ID from the request parameters
@@ -164,5 +216,8 @@ module.exports = {
     filterappointment,
     createDoctor,
     makePrescription,
-    getDoctorsPatients
+    getDoctorsPatients,
+    cancelAppointmentDoctor,
+    postponeAppointmentDoctor,
+    completeAppointmentDoctor
 }

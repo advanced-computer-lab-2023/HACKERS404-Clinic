@@ -27,7 +27,10 @@ const {filterAppointmentsByDateOrStatusDoctor,
   getPatientDoctorAppointments,
   filterappointment,
   makePrescription,
-  getDoctorsPatients} = require("./routes/DoctorController");
+  getDoctorsPatients,
+  postponeAppointmentDoctor,
+  cancelAppointmentDoctor,
+  completeAppointmentDoctor} = require("./routes/DoctorController");
 
 
 mongoose.set('strictQuery', false);
@@ -82,6 +85,10 @@ app.get("/patient/selectPrescription/:prescriptionID", selectPrescription);
 app.get("/patient/selectDoctor/:doctorID", selectDoctor);
 app.put("/patient/cancelAppointment/:appointmentID", cancelAppointmentPatient);
 app.put("/patient/postponeAppointment/:appointmentID", postponeAppointmentPatient);
+app.get("/doctor/viewAppointments/:doctorID", getPatientDoctorAppointments);
+app.put("/doctor/cancelAppointment/:appointmentID", cancelAppointmentDoctor);
+app.put("/doctor/postponeAppointment/:appointmentID", postponeAppointmentDoctor);
+app.put("/doctor/completeAppointment/:appointmentID", completeAppointmentDoctor);
 
 
 const loginRoute = require('./routes/login');
