@@ -1,0 +1,64 @@
+const { Double } = require("mongodb");
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const patientSchema = new Schema({
+    userData: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "User"
+    },
+    username: {
+        type: String,
+        required: true
+    },
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true
+    },
+    password: {
+        type: String,
+        required: true
+    },
+    dateOfBirth: {
+        type: Date,
+        required: true
+    },
+    gender: {
+        type: String,
+        required: true
+    },
+    mobileNumber: {
+        type: String,
+        required: true
+    },
+    emergencyContactFullName: {
+        type: String,
+        required: true
+    },
+    emergencyContactMobileNumber:{
+        type: String,
+        required: true
+    },
+    medicalHistory:{
+        type: String,
+        required: false
+    },
+    allergies:{
+        type: String,
+        required: false
+    },
+    healthPackage: {
+        type: String,
+        enum: ['Silver', 'Gold', 'Platinum'],
+        default: 'Silver'
+    }
+
+});
+
+const PatientModel = mongoose.model('Patient', patientSchema);
+module.exports = PatientModel;
