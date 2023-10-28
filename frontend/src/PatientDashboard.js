@@ -1,5 +1,5 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, Accessibility } from '@mui/icons-material';
+import { AddCircleOutline, Accessibility, EditAttributes } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 
 function PatientDashboard() {
@@ -16,6 +16,9 @@ function PatientDashboard() {
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Patient Dashboard
                     </Typography>
+                    <Button color="inherit" startIcon={<EditAttributes />} component={RouterLink} to="">
+                        Edit Patient Info
+                    </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to="">
                         Logout
                     </Button>
