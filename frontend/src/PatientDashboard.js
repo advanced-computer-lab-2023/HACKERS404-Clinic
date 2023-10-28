@@ -25,11 +25,15 @@ function PatientDashboard() {
                 <Button color='primary' variant='contained' size='large' startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                     Add Family Member
                 </Button>
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>                        View Registered Family Members 
+                &nbsp;&nbsp;&nbsp;
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>
+                    View Registered Family Members 
                 </Button>
+                &nbsp;&nbsp;&nbsp;
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewDoctors}>
                     View Doctors
                 </Button>
+                &nbsp;&nbsp;&nbsp;
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewPrescriptions}>
                     View Prescriptions
                 </Button>
