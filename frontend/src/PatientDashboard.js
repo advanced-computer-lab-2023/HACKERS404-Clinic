@@ -16,25 +16,26 @@ function PatientDashboard() {
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Patient Dashboard
                     </Typography>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
-                        Add Family Member
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>
-                        View Registered Family Members 
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewDoctors}>
-                        View Doctors
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewPrescriptions}>
-                        View Prescriptions
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
-                        View Appointments
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to="">
+                        Logout
                     </Button>
                 </Toolbar>
             </AppBar>
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                
+            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px', flexWrap:'wrap',}}>
+                <Button color='primary' variant='contained' size='large' startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
+                    Add Family Member
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>                        View Registered Family Members 
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewDoctors}>
+                    View Doctors
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewPrescriptions}>
+                    View Prescriptions
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
+                    View Appointments
+                </Button>
             </Container>
         </div>
     );
