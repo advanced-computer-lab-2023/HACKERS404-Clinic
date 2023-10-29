@@ -1,0 +1,95 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { styled } from '@mui/material/styles';
+import { Button, TextField, Typography, Grid } from '@mui/material';
+import { CloudUpload } from '@mui/icons-material';
+
+const VisuallyHiddenInput = styled('input')({
+    clip: 'rect(0 0 0 0)',
+    clipPath: 'inset(50%)',
+    height: 1,
+    overflow: 'hidden',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    whiteSpace: 'nowrap',
+    width: 1,
+  });
+
+function PatientEditInfo() {
+  const [formData, setFormData] = useState({
+    username: '',
+    name: '',
+    email: '',
+    dateOfBirth: '',
+    mobileNumber: '',
+    emergencyContactFullName: '',
+    emergencyContactMobileNumber: '',
+    medicalHistory: '',
+    allergies: ''
+  });
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const response = await axios.post('To be Decided', formData);
+      console.log('Data saved:', response.data);
+    } catch (error) {
+      console.error('Error saving data:', error);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <Typography variant="h4" gutterBottom>Edit Your Information</Typography>
+      <Grid container spacing={3} direction="column">
+        <Grid item>
+          <TextField label="Username" name="username" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Name" name="name" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Email" name="email" type="email" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Date of Birth" name="dateOfBirth" type="date" onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+        </Grid>
+        <Grid item>
+          <TextField label="Mobile Number" name="mobileNumber" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Emergency Contact Name" name="emergencyContactFullName" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Emergency Contact Number" name="emergencyContactMobileNumber" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="Medical History" name="medicalHistory" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+          <TextField label="allergies" name="allergies" onChange={handleChange} fullWidth />
+        </Grid>
+        <Grid item>
+            <Button variant="contained" startIcon={<CloudUpload/>}>
+                Upload Medical History Documents
+                <VisuallyHiddenInput type="file"/>
+            </Button>
+        </Grid>
+        <Grid item>
+          <Button type="submit" variant="contained" color="primary">Save Changes</Button>
+        </Grid>
+      </Grid>
+    </form>
+  );
+}
+
+export default PatientEditInfo;
