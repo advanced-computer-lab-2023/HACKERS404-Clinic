@@ -1,96 +1,77 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Link as RouterLink, useParams } from 'react-router-dom';
 
-class UpdateDoctorInfoComponent extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      userId: '', // Add userId state
-      email: '',
-      hourlyRate: '',
-      affiliation: '',
-      successMessage: '',
-      errorMessage: '',
-    };
-  }
-
-  // Function to handle form input changes
-  handleInputChange = (e) => {
-    const { name, value } = e.target;
-    this.setState({ [name]: value });
-  };
+function UpdateDoctorInfoComponent() {
+  const [userId, setUserId] = useState('');
+  const [email, setEmail] = useState('');
+  const [hourlyRate, setHourlyRate] = useState('');
+  const [affiliation, setAffiliation] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const { doctorID } = useParams();
 
   // Function to handle form submission
-  handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Extract userId from the state
-    const { userId } = this.state;
-
     try {
-      const response = await axios.put(`http://localhost:8000/updateUser/${userId}`, this.state);
+      const response = await axios.put(`http://localhost:8000/updateUser/${doctorID}`, {
+        email,
+        hourlyRate,
+        affiliation,
+      });
       console.log('Updated user:', response.data);
       // Display a success message
-      this.setState({ successMessage: 'User updated successfully', errorMessage: '' });
+      setSuccessMessage('User updated successfully');
+      setErrorMessage('');
     } catch (error) {
       console.error('Error updating user:', error);
       // Display an error message
-      this.setState({ successMessage: '', errorMessage: 'Failed to update user' });
+      setSuccessMessage('');
+      setErrorMessage('Failed to update user');
     }
   };
 
-  render() {
-    return (
-      <div>
-        <h3>Update User Information</h3>
-        <form onSubmit={this.handleSubmit}>
-          <div className="form-group">
-            <label>User ID:</label>
-            <input
-              type="text"
-              name="userId"
-              value={this.state.userId}
-              onChange={this.handleInputChange}
-            />
-          </div>
-          <div className="form-group">
-            <label>Email:</label>
-            <input
-              type="text"
-              name="email"
-              value={this.state.email}
-              onChange={this.handleInputChange}
-            />
-          </div>
-          <div className="form-group">
-            <label>Hourly Rate:</label>
-            <input
-              type="number"
-              name="hourlyRate"
-              value={this.state.hourlyRate}
-              onChange={this.handleInputChange}
-            />
-          </div>
-          <div className="form-group">
-            <label>Affiliation:</label>
-            <input
-              type="text"
-              name="affiliation"
-              value={this.state.affiliation}
-              onChange={this.handleInputChange}
-            />
-          </div>
-          <div className="form-group">
-            <button type="submit" className="btn btn-primary">
-              Update
-            </button>
-          </div>
-          {this.state.successMessage && <p className="success">{this.state.successMessage}</p>}
-          {this.state.errorMessage && <p className="error">{this.state.errorMessage}</p>}
-        </form>
-      </div>
-    );
-  }
+  return (
+    <div>
+      <h3>Update User Information</h3>
+      <form onSubmit={handleSubmit}>
+        
+        <div className="form-group">
+          <label>Email:</label>
+          <input
+            type="text"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="form-group">
+          <label>Hourly Rate:</label>
+          <input
+            type="number"
+            value={hourlyRate}
+            onChange={(e) => setHourlyRate(e.target.value)}
+          />
+        </div>
+        <div className="form-group">
+          <label>Affiliation:</label>
+          <input
+            type="text"
+            value={affiliation}
+            onChange={(e) => setAffiliation(e.target.value)}
+          />
+        </div>
+        <div className="form-group">
+          <button type="submit" className="btn btn-primary">
+            Update
+          </button>
+        </div>
+        {successMessage && <p className="success">{successMessage}</p>}
+        {errorMessage && <p className="error">{errorMessage}</p>}
+      </form>
+    </div>
+  );
 }
 
 export default UpdateDoctorInfoComponent;
