@@ -49,6 +49,7 @@ function Login() {
           setLoading(false);
       }
   };
+  
 
     return (
         <div>
@@ -88,8 +89,14 @@ function Login() {
                     <button type="submit" disabled={loading}>
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
-                </form>
-            </Container>
+                    </form>
+                     <p style={{ marginTop: '10px' }}>  {/* You can adjust the style as you see fit */}
+                     <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
+                     </p>
+                
+               
+               </Container>
+            
             {error && <p>{error}</p>}
         </div>
     );

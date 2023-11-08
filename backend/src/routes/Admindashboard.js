@@ -6,17 +6,22 @@ const PatientModel = require('../model/Patient');
 
 router.post('/add-admin', async (req, res) => {
     try {
-      const { username, password } = req.body;
-      
+        const { username, password, email } = req.body;  // Extract email from request body
 
-        const existingAdmin = await Admin.findOne({ username });
+        // Check for existing username or email
+        const existingAdmin = await Admin.findOne({ $or: [{ username }, { email }] });
         if (existingAdmin) {
-            return res.status(400).json({ message: 'Username already exists' });
+            if (existingAdmin.username === username) {
+                return res.status(400).json({ message: 'Username already exists' });
+            } else {
+                return res.status(400).json({ message: 'Email already exists' });
+            }
         }
 
         const newAdmin = new Admin({
             username,
-            password 
+            password,
+            email   // Add email to the new admin creation
         });
 
         await newAdmin.save();
@@ -24,7 +29,7 @@ router.post('/add-admin', async (req, res) => {
         res.status(201).json({ message: 'Admin added' });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ message: 'Try a different username!' });
+        res.status(500).json({ message: 'Try a different username or email!' });
     }
 });
 

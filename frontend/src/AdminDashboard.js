@@ -9,6 +9,7 @@ import {Link as RouterLink} from 'react-router-dom';
 function AdminDashboard() {
     const [newAdminUsername, setNewAdminUsername] = useState('');
     const [newAdminPassword, setNewAdminPassword] = useState('');
+    const [newAdminEmail, setNewAdminEmail] = useState('');
     const [removeUsername, setRemoveUsername] = useState('');
     const [value, setValue] = useState(0);
     const healthpackges = `/AdminDashboard/healthpackges`;
@@ -16,13 +17,18 @@ function AdminDashboard() {
 
     const handleAddAdmin = async () => {
         try {
-            await axios.post('http://localhost:8000/Admindashboard/add-admin', { username: newAdminUsername, password: newAdminPassword });
+            await axios.post('http://localhost:8000/Admindashboard/add-admin', { 
+                username: newAdminUsername, 
+                password: newAdminPassword,
+                email: newAdminEmail  
+            });
             alert('Administrator added successfully!');
         } catch (error) {
             console.error('Error adding administrator:', error);
             alert('Failed to add administrator. Try Again!!');
         }
     };
+    
 
     const handleRemoveUser = async () => {
         try {
@@ -78,6 +84,15 @@ function AdminDashboard() {
                         value={newAdminPassword} 
                         onChange={(e) => setNewAdminPassword(e.target.value)} 
                     />
+                    
+                    <TextField 
+                        fullWidth
+                        variant="outlined"
+                        margin="normal"
+                        type="Email" 
+                        label="Email" 
+                        value={newAdminEmail} 
+                        onChange={(e) => setNewAdminEmail(e.target.value)} />
                     <Button variant="contained" color="primary" onClick={handleAddAdmin}>Add Administrator</Button>
                   
                 </Box>

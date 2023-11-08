@@ -18,20 +18,21 @@ const {addFamilyMember,
   selectPrescription,
   selectDoctor,
   cancelAppointmentPatient,
-  postponeAppointmentPatient} = require("./routes/PatientController");
-const {filterAppointmentsByDateOrStatusDoctor,
-  createDoctor,
-  selectPatient,
-  updateDoctorInfo,
-  filterbyname,
-  getPatientDoctorAppointments,
-  filterappointment,
-  makePrescription,
-  getDoctorsPatients,
-  postponeAppointmentDoctor,
-  cancelAppointmentDoctor,
-  completeAppointmentDoctor} = require("./routes/DoctorController");
+    postponeAppointmentPatient} = require("./routes/PatientController");
+  const {filterAppointmentsByDateOrStatusDoctor,
+    createDoctor,
+    selectPatient,
+    updateDoctorInfo,
+    filterbyname,
+    getPatientDoctorAppointments,
+    filterappointment,
+    makePrescription,
+    getDoctorsPatients,
+    postponeAppointmentDoctor,
+    cancelAppointmentDoctor,
+    completeAppointmentDoctor} = require("./routes/DoctorController");
 
+    
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -41,8 +42,16 @@ const MongoURI = process.env.MONGO_URI;
 const app = express(); // Initialize the Express app here
 const PORT = process.env.PORT || "8000";
 
+
 app.use(cors());
-app.use(express.json()); 
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something went wrong!');
+});
+
 
 mongoose.connect(MongoURI)
   .then(() => {
@@ -78,7 +87,7 @@ app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
-app.post("/api/Doctor/register",createDoctor);
+
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
 app.post("/Doctor/makePrescription/:patientID/:doctorID", makePrescription);
 app.get("/patient/selectPrescription/:prescriptionID", selectPrescription);
@@ -91,12 +100,18 @@ app.put("/doctor/postponeAppointment/:appointmentID", postponeAppointmentDoctor)
 app.put("/doctor/completeAppointment/:appointmentID", completeAppointmentDoctor);
 
 
-const loginRoute = require('./routes/login');
-const adminDashboardRoute = require('./routes/Admindashboard'); 
-const patientRoute = require('./routes/patientRoutes');
-const doctorRoute = require('./routes/doctorRoutes');
+  const loginRoute = require('./routes/login');
+  const adminDashboardRoute = require('./routes/Admindashboard');
+  const patientRoute = require('./routes/patientRoutes');
+  const doctorRoute = require('./routes/doctorRoutes');
+  const otpRoutes = require('./routes/request-otp');
+  const resetRoutes = require('./routes/reset-password'); 
+  app.use('/login', loginRoute);
+  app.use('/Admindashboard', adminDashboardRoute);
+  app.use('/api/patient', patientRoute);
+  app.use('/api/doctor', doctorRoute); 
 
-app.use('/login', loginRoute);
-app.use('/Admindashboard', adminDashboardRoute); 
-app.use('/api/patient', patientRoute);
-app.use('/api/doctor', doctorRoute);
+  app.use('/reset-password', resetRoutes); 
+  
+
+app.use('/routes/request-otp', otpRoutes);

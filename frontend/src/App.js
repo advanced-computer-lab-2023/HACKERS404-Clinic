@@ -25,6 +25,11 @@ import ViewAppointmentsPatient from './ViewAppointmentsPatient';
 import SelectPatient from './Components/SelectPatient';
 import ViewAppointmentsDoctor from './Components/ViewAppointmentsDoctor';
 import PatientEditInfo from './PatientEditInfo';
+import ForgotPassword from './ForgotPassword';
+import Confirmation from './Confirmation'; 
+import ResetPassword from './ResetPassword';
+
+
 
 // function Navigation() {
 //   const location = useLocation();
@@ -99,6 +104,11 @@ function App() {
           <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID" element={<SelectPatient/>}/>
           <Route path="/doctor-dashboard/:doctorID/viewAppointments" element={<ViewAppointmentsDoctor/>}/>
           <Route path="/patient-dashboard/:patientID/editInfo" element={<PatientEditInfo/>}/>
+          <Route path="/confirmation" element={<Confirmation/>}/> 
+          <Route path="/forgotpassword" element={<ForgotPassword />} />
+          <Route path="/resetPassword" element={<ResetPassword />} />
+
+
         </Routes>
       </Container>
     </Router>

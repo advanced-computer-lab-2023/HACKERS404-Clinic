@@ -5,6 +5,7 @@ const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
 const {default:mongoose} = require("mongoose");
 
+
 const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
     try{
         const {doctorID} = req.params;
@@ -159,36 +160,44 @@ const completeAppointmentDoctor = async (req, res) =>{
        res.status(500).json({ error: "Failed to update user." });
     }
  };
- const createDoctor = async (req, res) => {
-   const { username, name, email, password, dateOfBirth, hourlyRate, specialty, affiliation, educationBackground } = req.body;
-   try {
-      const existingUser = await UserModel.find({username: username});
-      const newUser = await UserModel.create({
-         username: username,
-         password: password,
-         userType: "Doctor"
-      });
-     const user = await DoctorModel.create({
-      userData: newUser._id,
-      username: username,
-      name: name,
-      email: email,
-      password: password,
-      dateOfBirth: dateOfBirth,
-      hourlyRate: hourlyRate,
-      specialty: specialty,
-      affiliation: affiliation,
-      educationBackground: educationBackground,
-     });
- 
-     console.log(user);
-     res.status(200).json(user);
-   } catch (error) {
-     console.error(error);
-     res.status(400).json({ error: error.message });
-   }
- };
 
+
+ const createDoctor = async (req, res) => {
+   try {
+      if (!req.body.username || !req.body.password) {
+         return res.status(400).json({ error: 'Username and password are required' });
+     }
+     
+       const existingEntity = await DoctorModel.findOne({ username: req.body.username });
+       if (existingEntity) {
+           return res.status(409).json({ error: 'Username already exists' });
+       }
+
+       const newUser = await UserModel.create({
+           username: req.body.username,
+           password: req.body.password,
+           userType: "Doctor"
+       });
+
+       const doctor = await DoctorModel.create({
+           userData: newUser._id,
+           ...req.body,
+           idDocument: req.files.idDocument[0].path,
+           medicalLicense: req.files.medicalLicense[0].path,
+           medicalDegree: req.files.medicalDegree[0].path
+       });
+
+       res.status(200).json(doctor);
+   } catch (error) {
+      console.error("Error:", error); // Detailed error message
+      res.status(500).json({ error: 'Internal Server Error' });
+  }
+  
+   
+};
+
+
+ 
  const makePrescription = async(req, res) => {
    try{
       const {patientID, doctorID} = req.params;

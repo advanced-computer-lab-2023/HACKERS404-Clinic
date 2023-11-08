@@ -9,7 +9,15 @@ const adminSchema = new Schema({
     password: {
         type: String,
         required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        match: [/.+@.+\..+/, "Please enter a valid email address"], 
     }
 });
+
 const Admin = mongoose.model('Admin', adminSchema);
+
 module.exports = Admin;
