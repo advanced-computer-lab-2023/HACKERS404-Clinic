@@ -42,10 +42,11 @@ const linkPatientAsFamilyMember = async(req, res) => {
         const {email, mobilePhone, relation, nationalID} = req.body;
         if(email && !mobilePhone){
             const Patient = await PatientModel.findOne({email});
+            const age = (new Date(Date.now()).getFullYear() - new Date(Patient.dateOfBirth.getFullYear()));
             const result = await FamilyMemberModel.create({
                 name: Patient.name,
                 nationalID: nationalID,
-                age: Patient.age,
+                age: age,
                 gender: Patient.gender,
                 relation: relation,
                 patientID: patientID
@@ -53,10 +54,11 @@ const linkPatientAsFamilyMember = async(req, res) => {
             return res.status(200).json({message: "Created Successfully", result});
         }else if(!email && mobilePhone){
             const Patient = await PatientModel.findOne({mobileNumber: mobilePhone});
+            const age = (new Date(Date.now()).getFullYear() - new Date(Patient.dateOfBirth.getFullYear()));
             const result = await FamilyMemberModel.create({
                 name: Patient.name,
                 nationalID: nationalID,
-                age: Patient.age,
+                age: age,
                 gender: Patient.gender,
                 relation: relation,
                 patientID: patientID
@@ -64,10 +66,11 @@ const linkPatientAsFamilyMember = async(req, res) => {
             return res.status(200).json({message: "Created Successfully", result});
         }else if(email && mobilePhone){
             const Patient = await PatientModel.findOne({email, mobileNumber: mobilePhone});
+            const age = (new Date(Date.now()).getFullYear() - new Date(Patient.dateOfBirth.getFullYear()));
             const result = await FamilyMemberModel.create({
                 name: Patient.name,
                 nationalID: nationalID,
-                age: Patient.age,
+                age: age,
                 gender: Patient.gender,
                 relation: relation,
                 patientID: patientID

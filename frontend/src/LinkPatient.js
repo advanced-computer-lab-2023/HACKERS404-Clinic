@@ -11,11 +11,12 @@ function LinkPatient() {
     const {patientID} = useParams();
 
     const handleLink = async (event) => {
-        const form = new FormData();
-        form.append('email', email);
-        form.append('mobilePhone', mobilePhone);
-        form.append('relation', relation);
-        form.append('nationalID', nationalID);
+        const form = {
+            email: email,
+            mobilePhone: mobilePhone,
+            relation: relation,
+            nationalID: nationalID
+        };
         await axios.post(`http://localhost:8000/linkPatient/${patientID}`, form)
         .then(res => {})
         .catch(error => console.error(error));
