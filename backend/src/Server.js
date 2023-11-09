@@ -20,7 +20,8 @@ const {addFamilyMember,
   selectDoctor,
   cancelAppointmentPatient,
   postponeAppointmentPatient,
-  uploadFile} = require("./routes/PatientController");
+  uploadFile,
+  linkPatientAsFamilyMember} = require("./routes/PatientController");
   const {filterAppointmentsByDateOrStatusDoctor,
     createDoctor,
     selectPatient,
@@ -97,6 +98,7 @@ app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
 app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
+app.post("/linkPatient/:patientID", linkPatientAsFamilyMember);
 app.put("/updateUser/:id", updateDoctorInfo);
 
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);

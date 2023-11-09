@@ -36,6 +36,51 @@ const addFamilyMember = async(req, res) => {
     }
 };
 
+const linkPatientAsFamilyMember = async(req, res) => {
+    try {
+        const {patientID} = req.params;
+        const {email, mobilePhone, relation, nationalID} = req.body;
+        if(email && !mobilePhone){
+            const Patient = await PatientModel.findOne({email});
+            const result = await FamilyMemberModel.create({
+                name: Patient.name,
+                nationalID: nationalID,
+                age: Patient.age,
+                gender: Patient.gender,
+                relation: relation,
+                patientID: patientID
+            });
+            return res.status(200).json({message: "Created Successfully", result});
+        }else if(!email && mobilePhone){
+            const Patient = await PatientModel.findOne({mobileNumber: mobilePhone});
+            const result = await FamilyMemberModel.create({
+                name: Patient.name,
+                nationalID: nationalID,
+                age: Patient.age,
+                gender: Patient.gender,
+                relation: relation,
+                patientID: patientID
+            });
+            return res.status(200).json({message: "Created Successfully", result});
+        }else if(email && mobilePhone){
+            const Patient = await PatientModel.findOne({email, mobileNumber: mobilePhone});
+            const result = await FamilyMemberModel.create({
+                name: Patient.name,
+                nationalID: nationalID,
+                age: Patient.age,
+                gender: Patient.gender,
+                relation: relation,
+                patientID: patientID
+            });
+            return res.status(200).json({message: "Created Successfully", result});
+        }else {
+            return res.status(400).json({message: "Missing Inputs"});
+        }
+    } catch (error) {
+        return res.status(400).json({message: error});
+    }
+};
+
 const viewResgisteredFamilyMembers = async(req, res) => {
     try{
         const {patientID} = req.params;
@@ -294,6 +339,7 @@ module.exports = {
     viewDoctorsBasedOnSpecialtyAndSessionPrice,
     cancelAppointmentPatient,
     postponeAppointmentPatient,
-    uploadFile
+    uploadFile,
+    linkPatientAsFamilyMember
 }
 
