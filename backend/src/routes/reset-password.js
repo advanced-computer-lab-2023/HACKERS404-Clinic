@@ -35,56 +35,57 @@ router.post('/verify-otp', async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
-
 router.post('/reset-password', async (req, res) => {
-  const { email, password, resetToken } = req.body;
+  const { email, password } = req.body;
   const lowerCaseEmail = email.toLowerCase();
 
   try {
-    
-
     await OTP.deleteOne({ email: lowerCaseEmail });
 
-    // Try to find a corresponding Doctor, Patient, or Admin account
     const doctorAccount = await Doctor.findOne({ email: lowerCaseEmail });
     const patientAccount = await Patient.findOne({ email: lowerCaseEmail });
     const adminAccount = await Admin.findOne({ email: lowerCaseEmail });
     let userType;
     let userId;
 
-      if (adminAccount) {
-        await Admin.updateOne({ email: lowerCaseEmail }, { password: password });
-        userType = 'Admin';
-        userId = adminAccount._id;
-      } else if (doctorAccount || patientAccount) {
-        const roleAccount = doctorAccount || patientAccount;
-        const roleUpdate = roleAccount instanceof Doctor ? 
-          Doctor.updateOne({ email: lowerCaseEmail }, { password: password }) : 
-          Patient.updateOne({ email: lowerCaseEmail }, { password: password });
-        await roleUpdate;
-
-        await User.updateOne({ username: roleAccount.username }, { password: password });
-
-        userType = roleAccount instanceof Doctor ? 'Doctor' : 'Patient';
-        userId = roleAccount._id;
-      } else {
-        return res.status(400).json({ success: false, message: 'No corresponding account found' });
-      }
-
-      res.json({
-        success: true,
-        message: 'Password updated successfully',
-        userType: userType,
-        ID: userId
-      });
+    if (adminAccount) {
+      await Admin.updateOne({ email: lowerCaseEmail }, { password: password });
       
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ success: false, message: 'Server error' });
+      // Assuming 'userData' is the field in Admin model that refers to User model
+      await User.updateOne({ _id: adminAccount.userData }, { password: password });
+
+      userType = 'Admin';
+      userId = adminAccount._id;
+    } else if (doctorAccount || patientAccount) {
+      const roleAccount = doctorAccount || patientAccount;
+      const roleUpdate = roleAccount instanceof Doctor ? 
+        Doctor.updateOne({ email: lowerCaseEmail }, { password: password }) : 
+        Patient.updateOne({ email: lowerCaseEmail }, { password: password });
+      await roleUpdate;
+
+      await User.updateOne({ username: roleAccount.username }, { password: password });
+
+      userType = roleAccount instanceof Doctor ? 'Doctor' : 'Patient';
+      userId = roleAccount._id;
+    } else {
+      return res.status(400).json({ success: false, message: 'No corresponding account found' });
     }
-  });
 
-
+    res.json({
+      success: true,
+      message: 'Password updated successfully',
+      userType: userType,
+      ID: userId
+    });
+    
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
 
 
 module.exports = router;
+
+
+
