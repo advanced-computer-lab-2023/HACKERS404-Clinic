@@ -120,19 +120,25 @@ function ViewAppointmentsDoctor() {
                                 <TableCell>{appointment.location}</TableCell>
                                 <TableCell>{appointment.status}</TableCell>
                                 <TableCell>
+                                    {(appointment.status == "Cancelled" || appointment.status == "Completed") ? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
                                         Cancel Appointment
                                     </Button>
+                                    }
                                 </TableCell>
                                 <TableCell>
+                                    {(appointment.status == "Postponed" || appointment.status == "Cancelled" || appointment.status == "Completed") ? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
                                         Postpone Appointment
                                     </Button>
+                                    }
                                 </TableCell>
                                 <TableCell>
+                                    {(appointment.status == "Completed" || appointment.status == "Cancelled") ? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handleComplete(appointment._id)}>
                                         Mark As Complete
                                     </Button>
+                                    }
                                 </TableCell>
                             </TableRow>
                         ))}
