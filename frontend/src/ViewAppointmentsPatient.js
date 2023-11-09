@@ -112,14 +112,16 @@ function ViewAppointmentsPatient() {
                                 <TableCell>{appointment.location}</TableCell>
                                 <TableCell>{appointment.status}</TableCell>
                                 <TableCell>
+                                    {(appointment.status == "Cancelled")? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
                                         Cancel Appointment
-                                    </Button>
+                                    </Button>}
                                 </TableCell>
                                 <TableCell>
+                                    {(appointment.status == "Postponed" || appointment.status == "Cancelled")? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
                                         Postpone Appointment
-                                    </Button>
+                                    </Button>}
                                 </TableCell>
                             </TableRow>
                         ))}
