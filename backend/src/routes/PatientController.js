@@ -12,7 +12,6 @@ const uploadFile = async(req, res) => {
         Patient.documents.push(req.file.filename);
         Patient.save();
         res.status(200).json(Patient);
-        console.log(`uploaded the file ${req.file.filename}`);
     }catch(error){
         res.status(400).json({error: error});
     }
