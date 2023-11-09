@@ -1,18 +1,24 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Typography, Button, Toolbar, Container, MenuItem, Select, FormControl } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
-import {Link as RouterLink} from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 function LinkPatient() {
     const [email, setEmail] = useState('');
     const [mobilePhone, setMobilePhone] = useState('');
     const [relation, setRelation] = useState('');
     const [nationalID, setNationalID] = useState('');
+    const {patientID} = useParams();
 
     const handleLink = async (event) => {
-        //TODO
+        const form = new FormData();
+        form.append('email', email);
+        form.append('mobilePhone', mobilePhone);
+        form.append('relation', relation);
+        form.append('nationalID', nationalID);
+        await axios.post(`http://localhost:8000/linkPatient/${patientID}`, form)
+        .then(res => {})
+        .catch(error => console.error(error));
   };
   
 
