@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 // import { styled } from '@mui/material/styles';
 import { Button, TextField, Typography, Grid } from '@mui/material';
+import { useParams } from 'react-router-dom';
 // import { CloudUpload } from '@mui/icons-material';
 
 // const VisuallyHiddenInput = styled('input')({
@@ -29,6 +30,8 @@ function PatientEditInfo() {
     allergies: ''
   });
 
+  const { patientID } = useParams();
+
   const [file, setFile] = useState();
 
   const handleChange = (event) => {
@@ -42,6 +45,9 @@ function PatientEditInfo() {
   const uploadFiles = async(event) => {
     const form = new FormData();
     form.append('file', file);
+    await axios.post(`http://localhost:8000/uploadFile/${patientID}`, form)
+    .then(res => {})
+    .catch(error => console.error(error));
   }
 
   const handleSubmit = async (event) => {

@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
+const multer = require('multer');
 
 const { getDoctors,
   addHealthPackage,
@@ -18,7 +19,8 @@ const {addFamilyMember,
   selectPrescription,
   selectDoctor,
   cancelAppointmentPatient,
-    postponeAppointmentPatient} = require("./routes/PatientController");
+  postponeAppointmentPatient,
+  uploadFile} = require("./routes/PatientController");
   const {filterAppointmentsByDateOrStatusDoctor,
     createDoctor,
     selectPatient,
@@ -32,6 +34,16 @@ const {addFamilyMember,
     cancelAppointmentDoctor,
     completeAppointmentDoctor} = require("./routes/DoctorController");
 
+const storage = multer.diskStorage({
+    destination: async (req, file, cb) => {
+        return cb(null, "../uploads/patient_documents");
+    },
+    filename: async (req, file, cb) => {
+        return cb(null, `${Date.now()}_${file.originalname}`);
+    }
+});
+
+const upload = multer({storage});
     
 
 mongoose.set('strictQuery', false);
@@ -64,8 +76,6 @@ mongoose.connect(MongoURI)
   })
   .catch((err) => console.log(err));
 
-let clinicDB = mongoose.connection.useDb("Clinic").db;
-
 app.get("/home", async (req, res) => {
   res.status(200).send("Everything is Here");
 });
@@ -86,6 +96,7 @@ app.get("/patient/viewDoctorSpecialtySessionPrice/:patientID", viewDoctorsBasedO
 app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/getAppointments",filterappointment);
 app.post("/namefilter",filterbyname);
+app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
 app.put("/updateUser/:id", updateDoctorInfo);
 
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);

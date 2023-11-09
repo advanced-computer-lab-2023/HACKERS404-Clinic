@@ -5,6 +5,18 @@ const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
 const {default: mongoose} = require("mongoose");
 
+const uploadFile = async(req, res) => {
+    try{
+        const {patientID} = req.params;
+        const Patient = await PatientModel.findById(patientID);
+        Patient.documents.push(req.file.filename);
+        Patient.save();
+        res.status(200).json(Patient);
+        console.log(`uploaded the file ${req.file.filename}`);
+    }catch(error){
+        res.status(400).json({error: error});
+    }
+}
 
 const addFamilyMember = async(req, res) => {
     try{
@@ -282,6 +294,7 @@ module.exports = {
     selectPrescription,
     viewDoctorsBasedOnSpecialtyAndSessionPrice,
     cancelAppointmentPatient,
-    postponeAppointmentPatient
+    postponeAppointmentPatient,
+    uploadFile
 }
 
