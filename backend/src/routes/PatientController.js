@@ -15,7 +15,7 @@ const uploadFile = async(req, res) => {
     }catch(error){
         res.status(400).json({error: error});
     }
-}
+};
 
 const addFamilyMember = async(req, res) => {
     try{
