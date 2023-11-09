@@ -28,6 +28,7 @@ import PatientEditInfo from './PatientEditInfo';
 import ForgotPassword from './ForgotPassword';
 import Confirmation from './Confirmation'; 
 import ResetPassword from './ResetPassword';
+import LinkPatient from './LinkPatient';
 
 
 
@@ -98,6 +99,7 @@ function App() {
           <Route path='/patient-dashboard/:patientID/viewFamilyMembers' element={<FamilyMembersView/>}/>
           <Route path='/patient-dashboard/:patientID/viewDoctors' element={<ViewDoctors/>}/>
           <Route path='/patient-dashboard/:patientID/viewPrescriptions' element={<Prescriptions/>}/>
+          <Route path='/patient-dashboard/:patientID/linkPatient' element={<LinkPatient/>}/>
           <Route path='/patient-dashboard/:patientID/selectPrescription/:prescriptionID' element={<PrescriptionDetails/>}/>
           <Route path ='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
           <Route path ='/patient-dashboard/:patientID/viewAppointments' element={<ViewAppointmentsPatient/>}/>
