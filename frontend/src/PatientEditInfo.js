@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { styled } from '@mui/material/styles';
+// import { styled } from '@mui/material/styles';
 import { Button, TextField, Typography, Grid } from '@mui/material';
-import { CloudUpload } from '@mui/icons-material';
+// import { CloudUpload } from '@mui/icons-material';
 
-const VisuallyHiddenInput = styled('input')({
-    clip: 'rect(0 0 0 0)',
-    clipPath: 'inset(50%)',
-    height: 1,
-    overflow: 'hidden',
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    whiteSpace: 'nowrap',
-    width: 1,
-  });
+// const VisuallyHiddenInput = styled('input')({
+//     clip: 'rect(0 0 0 0)',
+//     clipPath: 'inset(50%)',
+//     height: 1,
+//     overflow: 'hidden',
+//     position: 'absolute',
+//     bottom: 0,
+//     left: 0,
+//     whiteSpace: 'nowrap',
+//     width: 1,
+//   });
 
 function PatientEditInfo() {
   const [formData, setFormData] = useState({
@@ -29,6 +29,8 @@ function PatientEditInfo() {
     allergies: ''
   });
 
+  const [file, setFile] = useState();
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData({
@@ -36,6 +38,11 @@ function PatientEditInfo() {
       [name]: value,
     });
   };
+
+  const uploadFiles = async(event) => {
+    const form = new FormData();
+    form.append('file', file);
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -79,10 +86,8 @@ function PatientEditInfo() {
           <TextField label="allergies" name="allergies" onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-            <Button variant="contained" startIcon={<CloudUpload/>}>
-                Upload Medical History Documents
-                <VisuallyHiddenInput type="file"/>
-            </Button>
+            <input type='file' onChange={(e) => setFile(e.target.files[0])}/>
+            <Button variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
         </Grid>
         <Grid item>
           <Button type="submit" variant="contained" color="primary">Save Changes</Button>

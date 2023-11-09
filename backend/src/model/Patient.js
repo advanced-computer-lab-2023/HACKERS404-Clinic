@@ -56,6 +56,10 @@ const patientSchema = new Schema({
         type: String,
         enum: ['Silver', 'Gold', 'Platinum'],
         default: 'Silver'
+    },
+    documents: {
+        type: [String],
+        required: false
     }
 
 });
