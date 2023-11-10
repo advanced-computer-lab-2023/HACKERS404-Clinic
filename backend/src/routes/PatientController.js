@@ -322,6 +322,21 @@ const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
     }
 }
 
+const viewHealthRecords = async(req,res) => {
+try{
+    const {patientID} = req.params;
+    const patient = await PatientModel.findById(patientID);
+    if(!patient){
+        return null;
+    }
+    const healthrecords = patient.medicalHistory;
+    res.status(200).json(healthrecords);
+}
+catch(error){
+    console.error(error);
+       res.status(500).json({ error: "Failed to find patient." });
+}
+}
 
 
 
@@ -343,6 +358,7 @@ module.exports = {
     cancelAppointmentPatient,
     postponeAppointmentPatient,
     uploadFile,
-    linkPatientAsFamilyMember
+    linkPatientAsFamilyMember,
+    viewHealthRecords
 }
 

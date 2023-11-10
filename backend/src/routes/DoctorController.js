@@ -3,7 +3,9 @@ const PatientModel = require("../model/Patient");
 const DoctorModel = require("../model/Doctor");
 const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
+const AvailableAppointmentsModel= require("../model/Available Appointments");
 const {default:mongoose} = require("mongoose");
+//const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
 
 const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
@@ -127,6 +129,37 @@ const completeAppointmentDoctor = async (req, res) =>{
    }
 };
 
+const changePassword = async (req, res) => {
+   try {
+      const userId = req.params.id;           // Access the first "id" parameter (assuming it's related to DoctorModel)
+      const secondUserId = req.params.secondId; // Access the second "id" parameter (assuming it's related to UserModel)
+      const { password } = req.body;         // Extract the updates from the request body
+
+      // Create an object to hold the fields to update
+      const updatedFields = {};
+
+      if (password) {
+         updatedFields.password = password;
+      }
+
+      // Update the user in DoctorModel
+      const doctorUser = await DoctorModel.findByIdAndUpdate(userId, updatedFields, { new: true });
+
+      // Update the user in UserModel
+      const regularUser = await UserModel.findByIdAndUpdate(secondUserId, updatedFields, { new: true });
+
+      if (!doctorUser || !regularUser) {
+         return res.status(404).json({ message: 'User(s) not found' });
+      }
+
+      // Return a response with both updated users
+      res.status(200).json({ doctorUser, regularUser });
+   } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Failed to update user(s)." });
+   }
+};
+
  const updateDoctorInfo = async (req, res) => {
     try {
        const userId = req.params.id; // Extract the user ID from the request parameters
@@ -216,6 +249,60 @@ const completeAppointmentDoctor = async (req, res) =>{
    }
  };
 
+ const addHealthRecords = async (req, res) => {
+   try {
+      const { patientID } = req.params;
+      const newHealthRecords = req.body.medicalHistory;
+
+      const updatedPatient = await PatientModel.findByIdAndUpdate(
+        patientID,
+        { $push: { medicalHistory: newHealthRecords } }, 
+        { new: true } // To get the updated document
+      );
+
+      if (!updatedPatient) {
+         return res.status(404).json({ message: 'Patient not found' });
+      }
+
+      res.status(200).json(updatedPatient);
+   } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Failed to add health records." });
+   }
+};
+
+const addAvailableAppointments = async (req, res) => {
+   try {
+      const { doctorID } = req.params;
+      const { date, time } = req.body;
+
+      
+      let doctor = await AvailableAppointmentsModel.findOne({ doctorID });
+
+      if (!doctor) {
+        
+         doctor = await AvailableAppointmentsModel.create({
+            doctorID,
+            date: [date],
+            time: [time],
+         });
+      } else {
+        
+         doctor.date.push(date);
+         doctor.time.push(time);
+         await doctor.save();
+      }
+
+      res.status(200).json(doctor);
+   } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Failed to add Available Appointments." });
+   }
+};
+
+
+
+
 module.exports = {
     filterAppointmentsByDateOrStatusDoctor,
     selectPatient,
@@ -228,5 +315,8 @@ module.exports = {
     getDoctorsPatients,
     cancelAppointmentDoctor,
     postponeAppointmentDoctor,
-    completeAppointmentDoctor
+    completeAppointmentDoctor,
+    changePassword,
+    addHealthRecords,
+    addAvailableAppointments
 }

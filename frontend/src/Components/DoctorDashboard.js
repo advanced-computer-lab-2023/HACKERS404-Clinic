@@ -4,11 +4,13 @@ import {Link as RouterLink, useParams} from 'react-router-dom';
 
 function DoctorDashboard() {
     const {doctorID} = useParams();
+    const{userID}=useParams();
     const UpdateDoctorInfo = `/doctor-dashboard/${doctorID}/UpdateDoctorInfo`;
     const Doctor_Patient_Lists = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists`;
     const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
     const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
     const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
+    const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/${userID}/ChangeDoctorPasswordForm`;
 
     
     return (
@@ -32,6 +34,9 @@ function DoctorDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
                         View Appointments
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ChangeDoctorPassword}>
+                        Change Password
                     </Button>
                 </Toolbar>
             </AppBar>

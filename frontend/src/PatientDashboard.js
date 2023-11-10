@@ -11,6 +11,7 @@ function PatientDashboard() {
     const pathToViewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
     const pathToEditInfo = `/patient-dashboard/${patientID}/editInfo`;
     const pathToLinkPatient = `/patient-dashboard/${patientID}/linkPatient`;
+    const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
     return (
         <div>
             <AppBar>
@@ -48,6 +49,9 @@ function PatientDashboard() {
                 &nbsp;&nbsp;&nbsp;
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToLinkPatient}>
                     Link Patient
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToHealthRecords}>
+                    View Health Records
                 </Button>
             </Container>
         </div>

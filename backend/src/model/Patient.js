@@ -44,10 +44,10 @@ const patientSchema = new Schema({
         type: String,
         required: true
     },
-    medicalHistory:{
+    medicalHistory:[{
         type: String,
         required: false
-    },
+    }],
     allergies:{
         type: String,
         required: false
