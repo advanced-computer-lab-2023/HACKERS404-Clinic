@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
+const multer = require('multer');
 
 const { getDoctors,
   addHealthPackage,
@@ -19,7 +20,9 @@ const {addFamilyMember,
   selectDoctor,
   cancelAppointmentPatient,
   postponeAppointmentPatient,
-  viewHealthRecords} = require("./routes/PatientController");
+  viewHealthRecords,
+  uploadFile,
+  linkPatientAsFamilyMember} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -39,6 +42,17 @@ const {filterAppointmentsByDateOrStatusDoctor,
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
+
+const storage = multer.diskStorage({
+  destination: async (req, file, cb) => {
+      return cb(null, "../uploads/patient_documents");
+  },
+  filename: async (req, file, cb) => {
+      return cb(null, `${Date.now()}_${file.originalname}`);
+  }
+});
+
+const upload = multer({storage});
 
 const MongoURI = process.env.MONGO_URI;
 
@@ -89,6 +103,8 @@ app.post("/doctor/makePrescription/:patientID/:doctorID", makePrescription);
 app.put("/doctor/ChangePassword/:id/:secondId",changePassword);
 app.get("/patient/selectPrescription/:prescriptionID", selectPrescription);
 app.get("/patient/selectDoctor/:doctorID", selectDoctor);
+app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
+app.post("/linkPatient/:patientID", linkPatientAsFamilyMember);
 app.post("/doctor/addAvailableAppointments/:doctorID",addAvailableAppointments);
 app.put("/doctor/addHealthRecords/:patientID",addHealthRecords);
 app.put("/patient/cancelAppointment/:appointmentID", cancelAppointmentPatient);
