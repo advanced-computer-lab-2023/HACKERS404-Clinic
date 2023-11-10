@@ -28,6 +28,7 @@ function BookAppointment({ myself }){
                                 <MenuItem value="No">No</MenuItem>
                             </Select>
                         </FormControl>
+                        <br/><br/><br/>
                         <Button color='primary' variant='contained'>
                             Pay With Wallet
                         </Button>
@@ -35,7 +36,24 @@ function BookAppointment({ myself }){
                             Pay With Credit Card
                         </Button>
                     </div>
-                ) : (<p>For Family</p>)}
+                ) : (
+                    <div>
+                        <FormControl>
+                            <label>On Site</label>
+                            <Select labelId="onSite" name="onSite" onChange={e => setOnSite(e.target.value)} displayEmpty value={onSite}>
+                                <MenuItem value="Yes"><em>Yes</em></MenuItem>
+                                <MenuItem value="No">No</MenuItem>
+                            </Select>
+                        </FormControl>
+                        <br/><br/><br/>
+                        <Button color='primary' variant='contained'>
+                            Pay With Wallet
+                        </Button>
+                        <Button color='primary' variant='contained'>
+                            Pay With Credit Card
+                        </Button>
+                    </div>
+                )}
             </Container>
         </div>
     );
