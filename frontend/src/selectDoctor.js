@@ -84,6 +84,37 @@ function DoctorDetails() {
                     ))}
                 </TableBody>
             </Table>
+            <br/><br/>
+            <Table>
+                <TableHead>
+                    <TableRow>
+                        <TableCell>
+                            Available Slots
+                        </TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {
+                        doctors[0].availableSlots.map((date) => (
+                            <TableRow>
+                                <TableCell>
+                                    {date}
+                                </TableCell>
+                                <TableCell>
+                                    <Button color='primary' variant='contained'>
+                                        Book For Myself
+                                    </Button>
+                                </TableCell>
+                                <TableCell>
+                                    <Button color='primary' variant='contained'>
+                                        Book For A Family Member
+                                    </Button>
+                                </TableCell>
+                            </TableRow>
+                        ))
+                    }
+                </TableBody>
+            </Table>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
                 <TextField
                     label="Date"
