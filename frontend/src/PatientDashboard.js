@@ -1,8 +1,11 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility, EditAttributes } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 function PatientDashboard() {
+    const [balance, setBalance] = useState(0);
     const {patientID} = useParams();
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
@@ -12,6 +15,15 @@ function PatientDashboard() {
     const pathToEditInfo = `/patient-dashboard/${patientID}/editInfo`;
     const pathToLinkPatient = `/patient-dashboard/${patientID}/linkPatient`;
     const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
+
+    useEffect(() => {
+        axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
+        .then((res) => {
+            setBalance(res.data);
+        })
+        .catch(error => console.error(error));
+    }, []);
+
     return (
         <div>
             <AppBar>
@@ -50,9 +62,12 @@ function PatientDashboard() {
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToLinkPatient}>
                     Link Patient
                 </Button>
+                &nbsp;&nbsp;&nbsp;
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToHealthRecords}>
                     View Health Records
                 </Button>
+                <br/><br/>
+                <label>Balance: {balance} EGP</label>
             </Container>
         </div>
     );
