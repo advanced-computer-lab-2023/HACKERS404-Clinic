@@ -85,7 +85,7 @@ function DoctorDetails() {
                 </TableBody>
             </Table>
             <br/><br/>
-            {doctors[0]?.availableSlots ? (
+            {(doctors[0]?.availableSlots && doctors[0]?.availableSlots.length != 0) ? (
                 <Table>
                     <TableHead>
                         <TableRow>
