@@ -108,14 +108,16 @@ const viewResgisteredFamilyMembers = async(req, res) => {
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
         const {patientID, doctorID} = req.params;
-        const {date, time, onSite, location} = req.body;
-        console.log(`${onSite} and ${location}`);
+        const Patient = await PatientModel.findById(patientID);
+        const Doctor = await DoctorModel.findById(doctorID);
+        const {date, onSite, location, sessionPrice} = req.query;
+        if(Patient.walletBalance < sessionPrice){
+            return res.status(400).json({message: "Not Enough Balance In The Wallet"});
+        }
+        console.log(`${onSite} and ${location} on ${date} Costing ${sessionPrice}`);
         const theDate = new Date(date);
-        theDate.setHours(parseInt(time.split(':')[0]));
-        theDate.setMinutes(parseInt(time.split(':')[1]));
         if(onSite && (!location || location === "")){
-            res.status(400).send("location with not entered");
-            return;
+            return res.status(400).json({message: "location was not entered"});
         }
         const appointment = await AppointmentModel.create({
             patientID,
@@ -124,9 +126,20 @@ const makeAppointmentWithDoctor = async(req, res) => {
             onSite: (onSite == "Yes")? true : false,
             location: location
         });
-        res.status(200).send(`Successfully Created the Appointment with ID ${appointment._id}.`);
+        let newAvailableSlots = [];
+        for(let i = 0; i < Doctor.availableSlots.length; i++){
+            if(Doctor.availableSlots[i].getTime() !== theDate.getTime()){
+                newAvailableSlots.push(Doctor.availableSlots[i]);
+            }
+        }
+        Patient.walletBalance -= parseInt(sessionPrice);
+        Doctor.walletBalance += parseInt(sessionPrice);
+        Doctor.availableSlots = newAvailableSlots;
+        Patient.save();
+        Doctor.save();
+        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id}.`});
     }catch(error){
-        res.status(400).send(error);
+        res.status(400).json({message: error.message});
     }
 };
 

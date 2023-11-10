@@ -9,7 +9,20 @@ function BookAppointment({ myself }){
     const {doctorID, patientID} = useParams();
     const [searchParams] = useSearchParams();
     const date = searchParams.get('date');
+    const sessionPrice = searchParams.get('sessionPrice');
+    const location = searchParams.get('location');
     const[onSite, setOnSite] = useState('');
+
+    const makeAppointmentWithWallet = async (event) => {
+        try{
+            console.log("Entered Here");
+            const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}`);
+            console.log(res);
+        }catch(error){
+            //
+        }
+    };
+
     //
     return (
         <div>
@@ -29,7 +42,7 @@ function BookAppointment({ myself }){
                             </Select>
                         </FormControl>
                         <br/><br/><br/>
-                        <Button color='primary' variant='contained'>
+                        <Button color='primary' variant='contained' onClick={makeAppointmentWithWallet}>
                             Pay With Wallet
                         </Button>
                         <Button color='primary' variant='contained'>
