@@ -3,6 +3,7 @@ const cors = require('cors');
 const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 const multer = require('multer');
+const path = require('path');
 
 const { getDoctors,
   addHealthPackage,
@@ -52,7 +53,16 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({storage});
+const upload = multer({
+  storage,
+  fileFilter: async (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    if(ext !== '.pdf' && ext !== '.jpeg' && ext !== '.jpg' && ext !== '.png'){
+      return cb(new Error('Only PDF, JPEG, JPG, and PNG files are allowed'));
+    }
+    cb(null, true);
+  }
+});
 
 const MongoURI = process.env.MONGO_URI;
 
