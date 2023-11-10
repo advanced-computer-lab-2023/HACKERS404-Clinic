@@ -23,7 +23,7 @@ function DoctorDetails() {
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/selectDoctor/${doctorID}`)
-            .then(response => {
+            .then((response) => {
                 setDoctors(response.data);
             })
             .catch(error => {
@@ -33,7 +33,7 @@ function DoctorDetails() {
 
     const makeAnAppointment = async (event) => {
         try{
-            formData.location = (formData.onSite == "Yes")? doctors[0].affiliation : "";
+            formData.location = (formData.onSite === "Yes")? doctors[0].affiliation : "";
             const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}`, formData);
             console.log(res);
         }catch(error){
@@ -85,36 +85,38 @@ function DoctorDetails() {
                 </TableBody>
             </Table>
             <br/><br/>
-            <Table>
-                <TableHead>
-                    <TableRow>
-                        <TableCell>
-                            Available Slots
-                        </TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {
-                        doctors[0].availableSlots.map((date) => (
-                            <TableRow>
-                                <TableCell>
-                                    {date}
-                                </TableCell>
-                                <TableCell>
-                                    <Button color='primary' variant='contained'>
-                                        Book For Myself
-                                    </Button>
-                                </TableCell>
-                                <TableCell>
-                                    <Button color='primary' variant='contained'>
-                                        Book For A Family Member
-                                    </Button>
-                                </TableCell>
-                            </TableRow>
-                        ))
-                    }
-                </TableBody>
-            </Table>
+            {doctors[0]?.availableSlots ? (
+                <Table>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>
+                                Available Slots
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {
+                            doctors[0].availableSlots.map((date) => (
+                                <TableRow key={date}>
+                                    <TableCell>
+                                        {date}
+                                    </TableCell>
+                                    <TableCell>
+                                        <Button color='primary' variant='contained'>
+                                            Book For Myself
+                                        </Button>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Button color='primary' variant='contained'>
+                                            Book For A Family Member
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                        }
+                    </TableBody>
+                </Table>
+            ) : (<p>No Available Time Slots</p>)}
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
                 <TextField
                     label="Date"
