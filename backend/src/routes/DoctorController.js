@@ -19,6 +19,16 @@ const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
     }
 };
 
+const getWalletBalanceDoctor = async(req, res) => {
+   try {
+      const {doctorID} = req.params;
+      const Doctor = await DoctorModel.findById(doctorID);
+      res.status(200).json(Doctor.walletBalance);
+   } catch (error) {
+      res.status(400).json(error)
+   }
+}
+
 const selectPatient = async(req, res) => {
     try{
         const {patientID} = req.params;
@@ -327,6 +337,7 @@ module.exports = {
     completeAppointmentDoctor,
     changePassword,
     addHealthRecords,
-    addAvailableAppointments
+    addAvailableAppointments,
+    getWalletBalanceDoctor
 }
 
