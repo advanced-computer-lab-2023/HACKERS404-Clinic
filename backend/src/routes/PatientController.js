@@ -17,6 +17,16 @@ const uploadFile = async(req, res) => {
     }
 };
 
+const getWalletBalance = async(req, res) => {
+    try {
+        const {patientID} = req.params;
+        const Patient = await PatientModel.findById(patientID);
+        res.status(200).json(Patient.walletBalance);
+    } catch (error) {
+        res.status(400).json(error);
+    }
+};
+
 const addFamilyMember = async(req, res) => {
     try{
         const {id} = req.params;
@@ -359,6 +369,7 @@ module.exports = {
     postponeAppointmentPatient,
     uploadFile,
     linkPatientAsFamilyMember,
-    viewHealthRecords
+    viewHealthRecords,
+    getWalletBalance
 }
 
