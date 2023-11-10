@@ -60,8 +60,12 @@ const patientSchema = new Schema({
     documents: {
         type: [String],
         required: false
+    },
+    walletBalance: {
+        type: Number,
+        required: false,
+        default: 0
     }
-
 });
 
 const PatientModel = mongoose.model('Patient', patientSchema);
