@@ -2,10 +2,13 @@ import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
 import { ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink,useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 function DoctorDashboard() {
     const {doctorID} = useParams();
     const{userID}=useParams();
+    const [balance, setBalance] = useState(0);
     const UpdateDoctorInfo = `/doctor-dashboard/${doctorID}/UpdateDoctorInfo`;
     const Doctor_Patient_Lists = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists`;
     const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
@@ -13,6 +16,14 @@ function DoctorDashboard() {
     const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/${userID}/ChangeDoctorPasswordForm`;
     const navigate = useNavigate();
+
+    useEffect(() => {
+        axios.get(`http://localhost:8000/doctor/getWalletBalance/${doctorID}`)
+        .then((res) => {
+            setBalance(res.data);
+        })
+        .catch(error => console.error(error));
+    }, []);
 
 
     const handleLogout = () => {
@@ -53,7 +64,7 @@ function DoctorDashboard() {
                 </Toolbar>
             </AppBar>
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                
+                <label>Wallet Balance: {balance} EGP</label>
             </Container>
         </div>
     );

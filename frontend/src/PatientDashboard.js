@@ -78,7 +78,7 @@ function PatientDashboard() {
                     View Health Records
                 </Button>
                 <br/><br/>
-                <label>Balance: {balance} EGP</label>
+                <label>Wallet Balance: {balance} EGP</label>
             </Container>
         </div>
     );
