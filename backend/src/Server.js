@@ -9,7 +9,8 @@ const { getDoctors,
   addHealthPackage,
   updateHealthPackage,
   deleteHealthPackage,
-  getHealthPackages } = require("./routes/Adminstrator");
+  getHealthPackages,
+  changePasswordforadmin } = require("./routes/Adminstrator");
 const {addFamilyMember,
   makeAppointmentWithDoctor,
   viewResgisteredFamilyMembers,
@@ -24,7 +25,7 @@ const {addFamilyMember,
   viewHealthRecords,
   uploadFile,
   linkPatientAsFamilyMember,
-  getWalletBalance} = require("./routes/PatientController");
+  getWalletBalance,changePasswordforpatient} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -111,7 +112,7 @@ app.post("/api/Doctor/register",createDoctor);
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
 app.get("/patient/viewHealthRecords/:patientID",viewHealthRecords);
 app.post("/doctor/makePrescription/:patientID/:doctorID", makePrescription);
-app.put("/doctor/ChangePassword/:id/:secondId",changePassword);
+app.put("/doctor/ChangePassword/:doctorID",changePassword);
 app.get("/patient/selectPrescription/:prescriptionID", selectPrescription);
 app.get("/patient/selectDoctor/:doctorID", selectDoctor);
 app.get("/patient/getWalletBalance/:patientID", getWalletBalance);
@@ -125,6 +126,9 @@ app.get("/doctor/viewAppointments/:doctorID", getPatientDoctorAppointments);
 app.put("/doctor/cancelAppointment/:appointmentID", cancelAppointmentDoctor);
 app.put("/doctor/postponeAppointment/:appointmentID", postponeAppointmentDoctor);
 app.put("/doctor/completeAppointment/:appointmentID", completeAppointmentDoctor);
+app.put("/patient/changePasswordforpatient/:patientID",changePasswordforpatient);
+app.put("/Admin/changePasswordforadmin/:id",changePasswordforadmin);
+
 
 
 const loginRoute = require('./routes/login');

@@ -1,7 +1,8 @@
 const Doctor = require('../model/Doctor');
 const mongoose = require('mongoose');
 const HealthPackage = require('../model/HealthPackage');
-
+const UserModel = require("../model/User.js");
+const AdminModel = require("../model/Admin.js");
 const getDoctors = async (req, res) => {
     try {
         const filter = {};
@@ -66,10 +67,41 @@ const getHealthPackages = async (req, res) => {
     }
 };
 
+const changePasswordforadmin = async (req, res) => {
+    try {
+       const { id } = req.params;       
+       const { password } = req.body;  
+       const updatedFields = {};
+ 
+       if (!password) {
+          return res.status(400).json({ message: 'Password is required' });
+       }
+
+       if (!/(?=.*[A-Z])(?=.*\d)/.test(password)) {
+          return res.status(400).json({ message: 'Password must contain at least one capital letter and one number' });
+       }
+
+       updatedFields.password = password;
+ 
+       const adminUser = await AdminModel.findByIdAndUpdate(id, updatedFields, { new: true });
+
+       if (!adminUser) {
+          return res.status(404).json({ message: 'User not found' });
+       }
+ 
+       res.status(200).json(adminUser);
+    } catch (error) {
+       console.error(error);
+       res.status(500).json({ error: "Failed to update user." });
+    }
+};
+
+
 module.exports = {
     getDoctors,
     addHealthPackage,
     updateHealthPackage,
     deleteHealthPackage,
-    getHealthPackages
+    getHealthPackages,
+    changePasswordforadmin
 };

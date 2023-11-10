@@ -3,6 +3,7 @@ const FamilyMemberModel = require("../model/FamilyMember.js");
 const AppointmentModel = require("../model/Appointment.js");
 const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
+const UserModel = require("../model/User.js");
 const {default: mongoose} = require("mongoose");
 
 const uploadFile = async(req, res) => {
@@ -348,6 +349,45 @@ catch(error){
 }
 }
 
+const changePasswordforpatient = async (req, res) => {
+    try {
+       const { patientID } = req.params;
+       const { password } = req.body;
+       const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+ 
+       if (!passwordRegex.test(password)) {
+          return res.status(400).json({ message: 'Password does not meet the required criteria' });
+       }
+ 
+       const patient = await PatientModel.findById(patientID);
+ 
+       if (!patient) {
+          return res.status(404).json({ message: 'Patient not found' });
+       }
+ 
+       const userID = patient.userData;
+ 
+       const updatedFields = {};
+ 
+       if (password) {
+          updatedFields.password = password;
+       }
+
+       const patientUser = await PatientModel.findByIdAndUpdate(patientID, updatedFields, { new: true });
+ 
+       
+       const regularUser = await UserModel.findByIdAndUpdate(userID, updatedFields, { new: true });
+ 
+       if (!patientUser || !regularUser) {
+          return res.status(404).json({ message: 'User(s) not found' });
+       }
+
+       res.status(200).json({ patientUser, regularUser });
+    } catch (error) {
+       console.error(error);
+       res.status(500).json({ error: "Failed to update user(s)." });
+    }
+ };
 
 
 
@@ -370,6 +410,7 @@ module.exports = {
     uploadFile,
     linkPatientAsFamilyMember,
     viewHealthRecords,
-    getWalletBalance
+    getWalletBalance,
+    changePasswordforpatient
 }
 

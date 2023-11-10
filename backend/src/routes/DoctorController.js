@@ -131,34 +131,43 @@ const completeAppointmentDoctor = async (req, res) =>{
 
 const changePassword = async (req, res) => {
    try {
-      const userId = req.params.id;           // Access the first "id" parameter (assuming it's related to DoctorModel)
-      const secondUserId = req.params.secondId; // Access the second "id" parameter (assuming it's related to UserModel)
-      const { password } = req.body;         // Extract the updates from the request body
-
-      // Create an object to hold the fields to update
-      const updatedFields = {};
-
-      if (password) {
-         updatedFields.password = password;
+      const { doctorID } = req.params;       
+      const { password } = req.body;  
+      const doctor = await DoctorModel.findById(doctorID);
+      
+      // Check if the doctor is found
+      if (!doctor) {
+         return res.status(404).json({ message: 'Doctor not found' });
       }
 
-      // Update the user in DoctorModel
-      const doctorUser = await DoctorModel.findByIdAndUpdate(userId, updatedFields, { new: true });
+      const userID = doctor.userData;     
+      const updatedFields = {};
 
-      // Update the user in UserModel
-      const regularUser = await UserModel.findByIdAndUpdate(secondUserId, updatedFields, { new: true });
+      if (!password) {
+         return res.status(400).json({ message: 'Password is required' });
+      }
+      
+      if (!/(?=.*[A-Z])(?=.*\d)/.test(password)) {
+         return res.status(400).json({ message: 'Password must contain at least one capital letter and one number' });
+      }
+
+      updatedFields.password = password;
+
+      const doctorUser = await DoctorModel.findByIdAndUpdate(doctorID, updatedFields, { new: true });
+
+      const regularUser = await UserModel.findByIdAndUpdate(userID, updatedFields, { new: true });
 
       if (!doctorUser || !regularUser) {
          return res.status(404).json({ message: 'User(s) not found' });
       }
 
-      // Return a response with both updated users
       res.status(200).json({ doctorUser, regularUser });
    } catch (error) {
       console.error(error);
       res.status(500).json({ error: "Failed to update user(s)." });
    }
 };
+
 
  const updateDoctorInfo = async (req, res) => {
     try {
