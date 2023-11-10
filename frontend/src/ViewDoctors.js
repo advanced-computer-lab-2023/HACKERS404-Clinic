@@ -122,7 +122,7 @@ function ViewDoctors() {
                                 <TableCell>{doctor.specialty}</TableCell>
                                 <TableCell>{doctor.sessionPrice}</TableCell>
                                 <TableCell>
-                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctor.doctorID}`}>
+                                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctor.doctorID}?sessionPrice=${doctor.sessionPrice}`}>
                                         Select Doctor
                                     </Button>
                                 </TableCell>
