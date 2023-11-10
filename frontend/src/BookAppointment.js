@@ -21,8 +21,8 @@ function BookAppointment({ myself }){
             <Container>
                 {(myself) ? (
                     <div>
+                        <label>On Site:&nbsp;</label>
                         <FormControl>
-                            <label>On Site</label>
                             <Select labelId="onSite" name="onSite" onChange={e => setOnSite(e.target.value)} displayEmpty value={onSite}>
                                 <MenuItem value="Yes"><em>Yes</em></MenuItem>
                                 <MenuItem value="No">No</MenuItem>
