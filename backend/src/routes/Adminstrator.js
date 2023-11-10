@@ -66,6 +66,43 @@ const getHealthPackages = async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 };
+    const getUnapprovedDoctors = async (req, res) => {
+        try {
+        const doctors = await Doctor.find({ status: 'pending' });
+        res.json(doctors);
+        } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        }
+    };
+    const approveDoctor = async (req, res) => {
+        try {
+          const doctor = await Doctor.findById(req.params.id);
+          if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+          }
+          doctor.status = 'approved';
+          await doctor.save();
+          res.json({ message: 'Doctor approved', doctor });
+        } catch (err) {
+          console.error(err);
+          res.status(500).json({ error: 'Internal Server Error' });
+        }
+      };
+      const rejectDoctor = async (req, res) => {
+        try {
+          const doctor = await Doctor.findById(req.params.id);
+          if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+          }
+          doctor.status = 'rejected';
+          await doctor.save();
+          res.json({ message: 'Doctor rejected', doctor });
+        } catch (err) {
+          console.error(err);
+          res.status(500).json({ error: 'Internal Server Error' });
+        }
+      };
 
 const changePasswordforadmin = async (req, res) => {
     try {
@@ -103,5 +140,8 @@ module.exports = {
     updateHealthPackage,
     deleteHealthPackage,
     getHealthPackages,
-    changePasswordforadmin
+    changePasswordforadmin,
+    getUnapprovedDoctors, 
+    approveDoctor,
+    rejectDoctor
 };

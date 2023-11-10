@@ -58,7 +58,12 @@
       type: [Date],
       required: false,
       default: []
-   }
+   },
+   status: {
+    type: String,
+    enum: ['pending', 'approved', 'rejected'],
+    default: 'pending',
+  }
   }, { timestamps: true });
 
   const doctors = mongoose.model('doctors', userSchema);

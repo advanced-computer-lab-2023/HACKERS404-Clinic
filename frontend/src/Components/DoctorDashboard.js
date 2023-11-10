@@ -1,6 +1,7 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
-import {Link as RouterLink, useParams} from 'react-router-dom';
+import { ExitToApp } from '@mui/icons-material';
+import { Link as RouterLink,useParams, useNavigate } from 'react-router-dom';
 
 function DoctorDashboard() {
     const {doctorID} = useParams();
@@ -11,7 +12,15 @@ function DoctorDashboard() {
     const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
     const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/${userID}/ChangeDoctorPasswordForm`;
+    const navigate = useNavigate();
 
+
+    const handleLogout = () => {
+        // Clear user session or token
+        localStorage.removeItem('userSession');
+        // Redirect to login page
+        navigate('/');
+    };
     
     return (
         <div>
@@ -37,6 +46,9 @@ function DoctorDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ChangeDoctorPassword}>
                         Change Password
+                    </Button>
+                    <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
+                        Logout
                     </Button>
                 </Toolbar>
             </AppBar>

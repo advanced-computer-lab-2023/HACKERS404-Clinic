@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Doctors from './Doctors';
-import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Paper, Tabs, Tab, Box } from '@mui/material';
+import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Tabs, Tab, Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
-import {Link as RouterLink} from 'react-router-dom';
+import { ExitToApp } from '@mui/icons-material';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 
 function AdminDashboard() {
@@ -13,7 +14,49 @@ function AdminDashboard() {
     const [removeUsername, setRemoveUsername] = useState('');
     const [value, setValue] = useState(0);
     const healthpackges = `/AdminDashboard/healthpackges`;
+    const navigate = useNavigate();
+    const [doctors, setDoctors] = useState([]);
+    
+    useEffect(() => {
+        const fetchUnapprovedDoctors = async () => {
+            try {
+                const response = await axios.get('http://localhost:8000/api/adminstrator/unapproved-doctors');
+                console.log('Unapproved Doctors:', response.data);
+                setDoctors(response.data);
+            } catch (error) {
+                console.error('Error fetching unapproved doctors:', error);
+            }
+        };
 
+        fetchUnapprovedDoctors();
+    }, []);
+
+    const handleApprove = (id) => {
+        axios.put(`http://localhost:8000/api/adminstrator/approve-doctor/${id}`)
+            .then(res => {
+                setDoctors(doctors.filter(doctor => doctor._id !== id));
+            })
+            .catch(error => {
+                console.error('Error approving doctor:', error);
+            });
+    };
+    const handleReject = async (id) => {
+        try {
+          await axios.put(`http://localhost:8000/api/adminstrator/reject-doctor/${id}`);
+          console.log('Doctor rejected successfully');
+          // Remove the rejected doctor from the doctors array
+          setDoctors(doctors.filter(doctor => doctor._id !== id));
+        } catch (error) {
+          console.error('Error rejecting doctor:', error);
+        }
+      };
+
+    const handleLogout = () => {
+        // Clear user session or token
+        localStorage.removeItem('userSession');
+        // Redirect to login page
+        navigate('/');
+    };
 
     const handleAddAdmin = async () => {
         try {
@@ -50,6 +93,9 @@ function AdminDashboard() {
                 <Typography variant="h6" style={{ flexGrow: 1 }}>
                     Welcome to the Admin Dashboard
                 </Typography>
+                <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
+                    Logout
+                </Button>
             </Toolbar>
         </AppBar>
         <Container style={{ marginTop: '2em', padding: '2em' }}>
@@ -59,6 +105,7 @@ function AdminDashboard() {
                     <Tab label="Add Administrator" />
                     <Tab label="Remove User" />
                     <Tab label="Doctors" />
+                    <Tab label="Doctors Registrations" />
                 </Tabs>
             </AppBar>
             <TabPanel value={value} index={0}>
@@ -114,6 +161,41 @@ function AdminDashboard() {
             <TabPanel value={value} index={2}>
                  <Doctors />
             </TabPanel>
+            <TabPanel value={value} index={3}>
+            <Box p={3}>
+                <h2>Doctor Registrations</h2>
+                <TableContainer component={Paper}>
+                    <Table>
+                        <TableHead>
+                            <TableRow>
+                                <TableCell>Name</TableCell>
+                                <TableCell>Email</TableCell>
+                                <TableCell>Specialty</TableCell>
+                                <TableCell>Actions</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {doctors.map(doctor => (
+                                <TableRow key={doctor._id}>
+                                    <TableCell>{doctor.name}</TableCell>
+                                    <TableCell>{doctor.email}</TableCell>
+                                    <TableCell>{doctor.specialty}</TableCell>
+                                    <TableCell>
+                                        <Button variant="contained" color="primary" onClick={() => handleApprove(doctor._id)} style={{ width: '50%' }}>
+                                            Approve
+                                        </Button>
+                                        <Button variant="contained" color="secondary" onClick={() => handleReject(doctor._id)} style={{ width: '50%' }}>
+                                            Reject
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </Box>
+        </TabPanel>
+
         </Container>
     </div>
 );

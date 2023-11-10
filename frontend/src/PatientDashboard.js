@@ -1,8 +1,10 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility, EditAttributes } from '@mui/icons-material';
-import {Link as RouterLink, useParams} from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { ExitToApp } from '@mui/icons-material';
+import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
+
 
 function PatientDashboard() {
     const [balance, setBalance] = useState(0);
@@ -24,6 +26,15 @@ function PatientDashboard() {
         .catch(error => console.error(error));
     }, []);
 
+
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        // Clear user session or token
+        localStorage.removeItem('userSession');
+        // Redirect to login page
+        navigate('/');
+    };
     return (
         <div>
             <AppBar>
@@ -34,8 +45,8 @@ function PatientDashboard() {
                     <Button color="inherit" startIcon={<EditAttributes />} component={RouterLink} to={pathToEditInfo}>
                         Edit Patient Info
                     </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to="">
-                        Logout
+                    <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
+                    Logout
                     </Button>
                 </Toolbar>
             </AppBar>

@@ -5,12 +5,17 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 
+
 const { getDoctors,
   addHealthPackage,
   updateHealthPackage,
   deleteHealthPackage,
   getHealthPackages,
+  getUnapprovedDoctors, 
+  approveDoctor,
+  rejectDoctor,
   changePasswordforadmin } = require("./routes/Adminstrator");
+
 const {addFamilyMember,
   makeAppointmentWithDoctor,
   viewResgisteredFamilyMembers,
@@ -41,7 +46,7 @@ const {filterAppointmentsByDateOrStatusDoctor,
   changePassword,
   addHealthRecords,
   addAvailableAppointments} = require("./routes/DoctorController");
-
+  
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -136,7 +141,15 @@ const adminDashboardRoute = require('./routes/Admindashboard');
 const patientRoute = require('./routes/patientRoutes');
 const doctorRoute = require('./routes/doctorRoutes');
 
+
 app.use('/login', loginRoute);
 app.use('/Admindashboard', adminDashboardRoute); 
 app.use('/api/patient', patientRoute);
 app.use('/api/doctor', doctorRoute);
+
+app.use('/routes/request-otp', otpRoutes);
+
+app.get('/api/adminstrator/unapproved-doctors', getUnapprovedDoctors);
+app.put('/api/adminstrator/approve-doctor/:id', approveDoctor);
+app.put('/api/adminstrator/reject-doctor/:id', rejectDoctor);
+
