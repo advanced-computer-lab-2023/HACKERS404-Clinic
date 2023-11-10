@@ -17,7 +17,8 @@ function PatientDashboard() {
     const pathToEditInfo = `/patient-dashboard/${patientID}/editInfo`;
     const pathToLinkPatient = `/patient-dashboard/${patientID}/linkPatient`;
     const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
-
+    const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
+    
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
         .then((res) => {
@@ -76,6 +77,9 @@ function PatientDashboard() {
                 &nbsp;&nbsp;&nbsp;
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToHealthRecords}>
                     View Health Records
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToChangePatientPassword}>
+                    Change Password
                 </Button>
                 <br/><br/>
                 <label>Wallet Balance: {balance} EGP</label>

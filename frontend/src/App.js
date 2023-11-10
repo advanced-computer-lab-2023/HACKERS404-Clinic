@@ -30,7 +30,9 @@ import Confirmation from './Confirmation';
 import ResetPassword from './ResetPassword';
 import LinkPatient from './LinkPatient';
 import BookAppointment from './BookAppointment';
-
+import ChangeDoctorPasswordForm from './Components/Doctor_Change_Password';
+import ChangepatientPasswordForm from './Patient_Change_Password';
+import AddHealthRecords from './AddHealthRecords';
 
 
 // function Navigation() {
@@ -112,8 +114,9 @@ function App() {
           <Route path="/confirmation" element={<Confirmation/>}/> 
           <Route path="/forgotpassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
-
-
+          <Route path="/doctor-dashboard/:doctorID/ChangeDoctorPasswordForm" element={<ChangeDoctorPasswordForm />} />
+          <Route path="/patient-dashboard/:patientID/ChangePatientPassword" element={<ChangepatientPasswordForm />} />
+          <Route path="/doctor/addHealthRecords/:patientID" element={<AddHealthRecords />} />
         </Routes>
       </Container>
     </Router>

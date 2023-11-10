@@ -1,9 +1,8 @@
-
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell, Button} from '@mui/material';
-import { Link as RouterLink, useParams } from 'react-router-dom';
-import { AddCircleOutline } from '@mui/icons-material';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import AddHealthRecords from '../AddHealthRecords';
 
 function SelectPatient() {
     const [doctorPatientsData, setDoctorPatientsData] = useState([]);
@@ -21,7 +20,7 @@ function SelectPatient() {
     }, []);
 
     const filteredData = doctorPatientsData.filter((data) => {
-        if(data._id === patientID){
+        if (data._id === patientID) {
             return true;
         }
         return false;
@@ -29,51 +28,31 @@ function SelectPatient() {
 
     return (
         <div>
-          <h1>Patient Details</h1>
+            <h1>Patient Details</h1>
             <div style={{ overflowX: 'auto' }}>
                 <Table>
                     <TableHead>
                         <TableRow>
-                            <TableCell>
-                                <b>Name</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Email</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Mobile Number</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Date Of Birth</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Gender</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Medical History</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Allergies</b>
-                            </TableCell>
+                            {/* Include table headers here */}
+                            <TableCell>Name</TableCell>
+                            <TableCell>Email</TableCell>
+                            {/* Add more headers as needed */}
                         </TableRow>
                     </TableHead>
                     <TableBody>
                         {filteredData.map((patient) => (
                             <TableRow key={patient._id}>
+                                {/* Include table cells with patient details here */}
                                 <TableCell>{patient.name}</TableCell>
                                 <TableCell>{patient.email}</TableCell>
-                                <TableCell>{patient.mobileNumber}</TableCell>
-                                <TableCell>{patient.dateOfBirth}</TableCell>
-                                <TableCell>{patient.gender}</TableCell>
-                                <TableCell>{patient.medicalHistory}</TableCell>
-                                <TableCell>{patient.allergies}</TableCell>
+                                {/* Add more cells as needed */}
                             </TableRow>
                         ))}
                     </TableBody>
                 </Table>
             </div>
+            <AddHealthRecords patientID={patientID} />
         </div>
-        
     );
 }
 
