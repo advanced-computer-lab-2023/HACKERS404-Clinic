@@ -14,8 +14,8 @@ function DoctorDashboard() {
     const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
     const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
     const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
-    const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/${userID}/ChangeDoctorPasswordForm`;
     const navigate = useNavigate();
+    const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/doctor/getWalletBalance/${doctorID}`)
