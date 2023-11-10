@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams, Link as RouterLink } from 'react-router-dom';
 
 function DoctorDetails() {
     const [doctors, setDoctors] = useState([]);
@@ -102,12 +102,12 @@ function DoctorDetails() {
                                         {date}
                                     </TableCell>
                                     <TableCell>
-                                        <Button color='primary' variant='contained'>
+                                        <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment?date=${date}`}>
                                             Book For Myself
                                         </Button>
                                     </TableCell>
                                     <TableCell>
-                                        <Button color='primary' variant='contained'>
+                                        <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment?date=${date}`}>
                                             Book For A Family Member
                                         </Button>
                                     </TableCell>

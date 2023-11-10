@@ -29,6 +29,7 @@ import ForgotPassword from './ForgotPassword';
 import Confirmation from './Confirmation'; 
 import ResetPassword from './ResetPassword';
 import LinkPatient from './LinkPatient';
+import BookAppointment from './BookAppointment';
 
 
 
@@ -101,7 +102,9 @@ function App() {
           <Route path='/patient-dashboard/:patientID/viewPrescriptions' element={<Prescriptions/>}/>
           <Route path='/patient-dashboard/:patientID/linkPatient' element={<LinkPatient/>}/>
           <Route path='/patient-dashboard/:patientID/selectPrescription/:prescriptionID' element={<PrescriptionDetails/>}/>
-          <Route path ='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
+          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
+          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment' element={<BookAppointment myself={true}/>}/>
+          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookFamilyAppointment' element={<BookAppointment myself={false}/>}/>
           <Route path ='/patient-dashboard/:patientID/viewAppointments' element={<ViewAppointmentsPatient/>}/>
           <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID" element={<SelectPatient/>}/>
           <Route path="/doctor-dashboard/:doctorID/viewAppointments" element={<ViewAppointmentsDoctor/>}/>
