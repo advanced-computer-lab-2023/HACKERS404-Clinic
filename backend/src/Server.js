@@ -140,7 +140,7 @@ const loginRoute = require('./routes/login');
 const adminDashboardRoute = require('./routes/Admindashboard'); 
 const patientRoute = require('./routes/patientRoutes');
 const doctorRoute = require('./routes/doctorRoutes');
-
+const otpRoutes = require('./routes/request-otp');
 
 app.use('/login', loginRoute);
 app.use('/Admindashboard', adminDashboardRoute); 
