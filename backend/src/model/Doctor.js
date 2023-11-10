@@ -54,6 +54,11 @@
       type: String,
       required: true,
    },
+   availableSlots: {
+      type: [Date],
+      required: false,
+      default: []
+   }
   }, { timestamps: true });
 
   const doctors = mongoose.model('doctors', userSchema);
