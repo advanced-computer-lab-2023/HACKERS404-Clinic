@@ -24,6 +24,11 @@ const familyMemberSchema = new Schema({
         type: String,
         required: true
     },
+    healthPackage: {
+        type: String,
+        enum: ['None','Silver', 'Gold', 'Platinum'],
+        default: 'None'
+    },
     patientID: {
         type: mongoose.Types.ObjectId,
         required: true,

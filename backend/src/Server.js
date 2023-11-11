@@ -49,7 +49,10 @@ const {filterAppointmentsByDateOrStatusDoctor,
   addHealthRecords,
   addAvailableAppointments,
   getWalletBalanceDoctor} = require("./routes/DoctorController");
-  
+const { createSubscription,
+  getSubscription,
+  updateSubscription,
+  deleteSubscription } = require('./routes/Subcriptions-API');
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -158,3 +161,8 @@ app.get('/api/adminstrator/unapproved-doctors', getUnapprovedDoctors);
 app.put('/api/adminstrator/approve-doctor/:id', approveDoctor);
 app.put('/api/adminstrator/reject-doctor/:id', rejectDoctor);
 
+
+app.post('/api/subscriptions', createSubscription);
+app.get('/api/subscriptions/:id', getSubscription);
+app.put('/api/subscriptions/:id', updateSubscription);
+app.delete('/api/subscriptions/:id', deleteSubscription);

@@ -54,8 +54,8 @@ const patientSchema = new Schema({
     },
     healthPackage: {
         type: String,
-        enum: ['Silver', 'Gold', 'Platinum'],
-        default: 'Silver'
+        enum: ['None','Silver', 'Gold', 'Platinum'],
+        default: 'None'
     },
     documents: {
         type: [String],
