@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 
 
-function SelfAppointmentSuccess() {
+function AppointmentSuccess({myself}) {
     const {patientID, doctorID} = useParams();
     const [searchParams] = useSearchParams();
     const date = searchParams.get('date');
@@ -14,13 +14,19 @@ function SelfAppointmentSuccess() {
 
     const navigate = useNavigate();
 
-    window.onload = async() => {
-        await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}&&credit=true`)
-        .then(() => {
-            navigate(`/patient-dashboard/${patientID}`);
-        })
-        .catch(error => console.error(error));
-    };
+    if(myself){
+        window.onload = async() => {
+            await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}&&credit=true`)
+            .then(() => {
+                navigate(`/patient-dashboard/${patientID}`);
+            })
+            .catch(error => console.error(error));
+        };
+    }else {
+        window.onload = async() => {
+            //
+        };
+    }
     return (
         <div>
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px', flexWrap:'wrap',}}>
@@ -30,6 +36,6 @@ function SelfAppointmentSuccess() {
     );
 }
 
-export default SelfAppointmentSuccess;
+export default AppointmentSuccess;
 
 

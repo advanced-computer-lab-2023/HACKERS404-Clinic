@@ -12,6 +12,7 @@ function BookAppointment({ myself }){
     const sessionPrice = searchParams.get('sessionPrice');
     const location = searchParams.get('location');
     const[onSite, setOnSite] = useState('');
+    const navigate = useNavigate();
 
     const createCheckoutSession = async(event) => {
         const data = {
@@ -35,6 +36,7 @@ function BookAppointment({ myself }){
             console.log("Entered Here");
             const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}`);
             console.log(res);
+            navigate(`/patient-dashboard/${patientID}`);
         }catch(error){
             //
         }

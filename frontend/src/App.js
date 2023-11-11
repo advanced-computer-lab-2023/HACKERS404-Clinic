@@ -33,7 +33,7 @@ import BookAppointment from './BookAppointment';
 import ChangeDoctorPasswordForm from './Components/Doctor_Change_Password';
 import ChangepatientPasswordForm from './Patient_Change_Password';
 import AddHealthRecords from './AddHealthRecords';
-import SelfAppointmentSuccess from './SelfAppointmentSuccess';
+import AppointmentSuccess from './SelfAppointmentSuccess';
 import ContractPage from './Components/ViewContract';
 import AddAvailableAppointments from './Components/AddAvailableTimeSlots';
 
@@ -108,7 +108,7 @@ function App() {
           <Route path='/patient-dashboard/:patientID/selectPrescription/:prescriptionID' element={<PrescriptionDetails/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment' element={<BookAppointment myself={true}/>}/>
-          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment/success' element={<SelfAppointmentSuccess/>}/>
+          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment/success' element={<AppointmentSuccess myself={true}/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookFamilyAppointment' element={<BookAppointment myself={false}/>}/>
           <Route path ='/patient-dashboard/:patientID/viewAppointments' element={<ViewAppointmentsPatient/>}/>
           <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID" element={<SelectPatient/>}/>
