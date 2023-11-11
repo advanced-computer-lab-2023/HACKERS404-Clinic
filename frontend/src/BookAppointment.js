@@ -13,6 +13,23 @@ function BookAppointment({ myself }){
     const location = searchParams.get('location');
     const[onSite, setOnSite] = useState('');
 
+    const createCheckoutSession = async(event) => {
+        const data = {
+            patientID,
+            doctorID,
+            date,
+            sessionPrice,
+            location,
+            onSite
+        };
+        axios.post(`http://localhost:8000/patient/create-checkout-session`, data)
+        .then((res) => {
+            window.location = res.data.url
+            console.log(res.data.url);
+        })
+        .catch(error => {console.error(error); console.log("Error Here")});
+    };
+
     const makeAppointmentWithWallet = async (event) => {
         try{
             console.log("Entered Here");
@@ -45,7 +62,7 @@ function BookAppointment({ myself }){
                         <Button color='primary' variant='contained' onClick={makeAppointmentWithWallet}>
                             Pay With Wallet
                         </Button>
-                        <Button color='primary' variant='contained'>
+                        <Button color='primary' variant='contained' onClick={createCheckoutSession}>
                             Pay With Credit Card
                         </Button>
                     </div>

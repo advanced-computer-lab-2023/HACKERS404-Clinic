@@ -5,6 +5,9 @@ const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
 const UserModel = require("../model/User.js");
 const {default: mongoose} = require("mongoose");
+const { default: Stripe } = require("stripe");
+require('dotenv').config();
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const uploadFile = async(req, res) => {
     try{
@@ -15,6 +18,33 @@ const uploadFile = async(req, res) => {
         res.status(200).json(Patient);
     }catch(error){
         res.status(400).json({error: error});
+    }
+};
+
+const createCheckoutSession = async (req, res) => {
+    try {
+        const {patientID, doctorID, date, sessionPrice, location, onSite} = req.body;
+        const Doctor = await DoctorModel.findById(doctorID);
+        const session = await stripe.checkout.sessions.create({
+            payment_method_types: ['card'],
+            mode: 'payment',
+            line_items: [{
+                price_data: {
+                    currency: 'egp',
+                    product_data: {
+                        name: `Appointment With Doctor ${Doctor.name} On ${date}`
+                    },
+                    unit_amount: sessionPrice * 100
+                },
+                quantity: 1
+            }],
+            success_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}`,
+            cancel_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment?location=${location}&&sessionPrice=${sessionPrice}&&date=${date}`,
+        });
+        res.status(200).json({url: session.url});
+    } catch (error) {
+        console.log(error.message);
+        res.status(400).json(error);
     }
 };
 
@@ -424,6 +454,7 @@ module.exports = {
     linkPatientAsFamilyMember,
     viewHealthRecords,
     getWalletBalance,
-    changePasswordforpatient
+    changePasswordforpatient,
+    createCheckoutSession
 }
 
