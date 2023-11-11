@@ -6,6 +6,7 @@ const multer = require('multer');
 const path = require('path');
 
 
+
 const { getDoctors,
   addHealthPackage,
   updateHealthPackage,
@@ -144,7 +145,7 @@ app.put("/doctor/cancelAppointment/:appointmentID", cancelAppointmentDoctor);
 app.put("/doctor/postponeAppointment/:appointmentID", postponeAppointmentDoctor);
 app.put("/doctor/completeAppointment/:appointmentID", completeAppointmentDoctor);
 app.put("/patient/changePasswordforpatient/:patientID",changePasswordforpatient);
-app.put("/Admin/changePasswordforadmin/:id",changePasswordforadmin);
+app.put("/Admin/changePasswordforadmin",changePasswordforadmin);
 
 
 

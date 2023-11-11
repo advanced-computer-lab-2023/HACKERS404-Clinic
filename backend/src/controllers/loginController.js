@@ -8,29 +8,35 @@ const checkLogin = async (req, res) => {
 
     try {
         let userType = null;
-        let user = await Admin.findOne({ username });
+        let user = await UserModel.findOne({ username });
 
         if (user) {
-            userType = 'Admin';
-        } else {
-            user = await UserModel.findOne({username});
             userType = user.userType;
+
+            // Assuming userType for Admin is 'Admin'
+            if (userType === "Admin") {
+                const admin = await Admin.findOne({ userData: user._id });
+                if (admin) {
+                    user = admin;
+                }
+            } else if (userType === "Patient") {
+                const patient = await PatientModel.findOne({ userData: user._id });
+                if (patient) {
+                    user = patient;
+                }
+            } else if (userType === "Doctor") {
+                const doctor = await Doctor.findOne({ userData: user._id });
+                if (doctor) {
+                    user = doctor;
+                }
+            }
         }
 
-        if (user) {
-            var id;
-            if(userType === "Patient"){
-                const patient = await PatientModel.findOne({userData: user._id});
-                id = patient._id;
-            }else if(userType === "Doctor"){
-                const doctor = await Doctor.findOne({userData: user._id});
-                id = doctor._id;
-            }
-            if (password === user.password) { 
-                res.status(200).json({ message: 'Login successful', userType: userType, ID: id });
-            } else {
-                res.status(401).json({ message: 'Invalid credentials' });
-            }
+        if (user && password === user.password) { 
+        //    req.session.user = { id: user._id, userType: userType };
+            res.status(200).json({ message: 'Login successful', userType: userType, ID: user._id });
+        } else if (user) {
+            res.status(401).json({ message: 'Invalid credentials' });
         } else {
             res.status(404).json({ message: 'User not found' });
         }

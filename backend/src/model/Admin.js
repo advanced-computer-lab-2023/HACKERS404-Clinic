@@ -15,7 +15,12 @@ const adminSchema = new Schema({
         required: true,
         unique: true,
         match: [/.+@.+\..+/, "Please enter a valid email address"], 
-    }
+    },
+    userData: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "User"
+      }
 });
 
 const Admin = mongoose.model('Admin', adminSchema);

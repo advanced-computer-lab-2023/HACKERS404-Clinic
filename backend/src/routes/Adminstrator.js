@@ -1,8 +1,8 @@
 const Doctor = require('../model/Doctor');
 const mongoose = require('mongoose');
 const HealthPackage = require('../model/HealthPackage');
-const UserModel = require("../model/User.js");
-const AdminModel = require("../model/Admin.js");
+const User = require("../model/User.js");
+const Admin = require("../model/Admin.js");
 const getDoctors = async (req, res) => {
     try {
         const filter = {};
@@ -105,31 +105,42 @@ const getHealthPackages = async (req, res) => {
       };
 
 const changePasswordforadmin = async (req, res) => {
+    const { email, password } = req.body;
+    const lowerCaseEmail = email.toLowerCase();
+
     try {
-       const { id } = req.params;       
-       const { password } = req.body;  
-       const updatedFields = {};
- 
-       if (!password) {
-          return res.status(400).json({ message: 'Password is required' });
-       }
+        // Update password in Admin model
+        const updatedAdmin = await Admin.findOneAndUpdate(
+            { email: lowerCaseEmail }, 
+            { password: password },
+            { new: true }
+        );
 
-       if (!/(?=.*[A-Z])(?=.*\d)/.test(password)) {
-          return res.status(400).json({ message: 'Password must contain at least one capital letter and one number' });
-       }
+        if (!updatedAdmin) {
+            return res.status(404).json({ success: false, message: 'Admin not found' });
+        }
 
-       updatedFields.password = password;
- 
-       const adminUser = await AdminModel.findByIdAndUpdate(id, updatedFields, { new: true });
+        // Assuming 'userData' is the field in Admin model that refers to User model
+        // Update password in User model
+        const updatedUser = await User.findOneAndUpdate(
+            { _id: updatedAdmin.userData },
+            { password: password },
+            { new: true }
+        );
 
-       if (!adminUser) {
-          return res.status(404).json({ message: 'User not found' });
-       }
- 
-       res.status(200).json(adminUser);
+        if (!updatedUser) {
+            return res.status(404).json({ success: false, message: 'Associated user account not found' });
+        }
+
+        res.json({
+            success: true,
+            message: 'Admin password updated successfully',
+            adminID: updatedAdmin._id,
+            userID: updatedUser._id
+        });
     } catch (error) {
-       console.error(error);
-       res.status(500).json({ error: "Failed to update user." });
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error' });
     }
 };
 

@@ -57,6 +57,10 @@ function AdminDashboard() {
         // Redirect to login page
         navigate('/');
     };
+    const handleChangePassword=()=>{
+        localStorage.removeItem('passwordChanged');
+        navigate('/AdminDashboard/ChangePasswordforadmin');
+    }
 
     const handleAddAdmin = async () => {
         try {
@@ -93,6 +97,9 @@ function AdminDashboard() {
                 <Typography variant="h6" style={{ flexGrow: 1 }}>
                     Welcome to the Admin Dashboard
                 </Typography>
+                <Button color="inherit" startIcon={<ExitToApp />} onClick={handleChangePassword}>
+                    Change Password
+                </Button>
                 <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                     Logout
                 </Button>

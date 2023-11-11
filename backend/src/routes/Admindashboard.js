@@ -3,10 +3,11 @@ const router = express.Router();
 const Admin = require('../model/Admin'); 
 const Doctor = require('../model/Doctor'); 
 const PatientModel = require('../model/Patient');
+const User = require('../model/User');
 
 router.post('/add-admin', async (req, res) => {
     try {
-        const { username, password, email } = req.body;  // Extract email from request body
+        const { username, password, email } = req.body;
 
         // Check for existing username or email
         const existingAdmin = await Admin.findOne({ $or: [{ username }, { email }] });
@@ -18,13 +19,22 @@ router.post('/add-admin', async (req, res) => {
             }
         }
 
-        const newAdmin = new Admin({
+        // Create a new user with userType set to 'Admin'
+        const newUser = await UserModel.create({
             username,
             password,
-            email   // Add email to the new admin creation
+            email,
+            userType: "Admin"
         });
 
-        await newAdmin.save();
+        // Create a new admin with the user's ID and other data
+        const admin = await Admin.create({
+            userData: newUser._id,
+            email,
+            ...req.body,
+        });
+
+        // Now you can use the newly created user and admin as needed
 
         res.status(201).json({ message: 'Admin added' });
     } catch (error) {
@@ -32,6 +42,9 @@ router.post('/add-admin', async (req, res) => {
         res.status(500).json({ message: 'Try a different username or email!' });
     }
 });
+
+module.exports = router;
+
 
 router.post('/remove-user', async (req, res) => {
   try {
