@@ -24,12 +24,30 @@ function BookAppointment({ myself }){
             location,
             onSite
         };
-        axios.post(`http://localhost:8000/patient/create-checkout-session`, data)
+        await axios.post(`http://localhost:8000/patient/create-checkout-session`, data)
         .then((res) => {
             window.location = res.data.url
             console.log(res.data.url);
         })
         .catch(error => {console.error(error); console.log("Error Here")});
+    };
+
+    const createCheckoutSessionForFamily = async(event) => {
+        const data = {
+            patientID,
+            doctorID,
+            date,
+            sessionPrice,
+            location,
+            onSite,
+            nationalID
+        };
+        await axios.post(`http://localhost:8000/patient/create-checkout-session-for-family`, data)
+        .then((res) => {
+            window.location = res.data.url;
+            console.log(res.data.url);
+        })
+        .catch(error => console.error(error));
     };
 
     const makeAppointmentWithWallet = async (event) => {
@@ -107,7 +125,7 @@ function BookAppointment({ myself }){
                         <Button color='primary' variant='contained' onClick={makeAppointmentForFamilyWithWallet}>
                             Pay With Wallet
                         </Button>
-                        <Button color='primary' variant='contained'>
+                        <Button color='primary' variant='contained' onClick={createCheckoutSessionForFamily}>
                             Pay With Credit Card
                         </Button>
                     </div>

@@ -22,6 +22,34 @@ const uploadFile = async(req, res) => {
     }
 };
 
+const createCheckoutSessionForFamily = async (req, res) => {
+    try {
+        const {patientID, doctorID, date, sessionPrice, location, onSite, nationalID} = req.body;
+        const Doctor = await DoctorModel.findById(doctorID);
+        const FamilyMember = await FamilyMemberModel.findOne({nationalID, patientID});
+        const session = await stripe.checkout.sessions.create({
+            payment_method_types: ['card'],
+            mode: 'payment',
+            line_items: [{
+                price_data: {
+                    currency: 'egp',
+                    product_data: {
+                        name: `Appointment With Doctor ${Doctor.username} on ${date} For ${FamilyMember.name}`
+                    },
+                    unit_amount: sessionPrice * 100
+                },
+                quantity: 1
+            }],
+            success_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment/success?location=${location}&&sessionPrice=${sessionPrice}&&date=${date}&&onSite=${onSite}&&nationalID=${nationalID}`,
+            cancel_url: `http://localhost:3000/patient-dashboard/${patientID}`
+        });
+        res.status(200).json({url: session.url});
+    } catch (error) {
+        console.log(error.message);
+        res.status(400).json(error);
+    }
+};
+
 const createCheckoutSession = async (req, res) => {
     try {
         const {patientID, doctorID, date, sessionPrice, location, onSite} = req.body;
@@ -502,6 +530,7 @@ module.exports = {
     getWalletBalance,
     changePasswordforpatient,
     createCheckoutSession,
-    makeAppointmentForFamilyWithWallet
+    makeAppointmentForFamilyWithWallet,
+    createCheckoutSessionForFamily
 }
 

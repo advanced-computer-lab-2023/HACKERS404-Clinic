@@ -109,6 +109,7 @@ function App() {
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID' element={<DoctorDetails/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment' element={<BookAppointment myself={true}/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookSelfAppointment/success' element={<AppointmentSuccess myself={true}/>}/>
+          <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookFamilyAppointment/success' element={<AppointmentSuccess myself={false}/>}/>
           <Route path='/patient-dashboard/:patientID/selectDoctor/:doctorID/bookFamilyAppointment' element={<BookAppointment myself={false}/>}/>
           <Route path ='/patient-dashboard/:patientID/viewAppointments' element={<ViewAppointmentsPatient/>}/>
           <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID" element={<SelectPatient/>}/>

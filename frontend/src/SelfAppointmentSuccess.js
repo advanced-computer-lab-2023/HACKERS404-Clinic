@@ -11,6 +11,7 @@ function AppointmentSuccess({myself}) {
     const sessionPrice = searchParams.get('sessionPrice');
     const location = searchParams.get('location');
     const onSite = searchParams.get('onSite');
+    const nationalID = searchParams.get('nationalID');
 
     const navigate = useNavigate();
 
@@ -24,7 +25,11 @@ function AppointmentSuccess({myself}) {
         };
     }else {
         window.onload = async() => {
-            //
+            await axios.post(`http://localhost:8000/patient/makeAppointmentForFamily/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}&&nationalID=${nationalID}&&credit=true`)
+            .then(() => {
+                navigate(`/patient-dashboard/${patientID}`);
+            })
+            .catch(error => console.error(error));
         };
     }
     return (
