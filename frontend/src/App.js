@@ -34,7 +34,8 @@ import ChangeDoctorPasswordForm from './Components/Doctor_Change_Password';
 import ChangepatientPasswordForm from './Patient_Change_Password';
 import AddHealthRecords from './AddHealthRecords';
 import SelfAppointmentSuccess from './SelfAppointmentSuccess';
-
+import ContractPage from './Components/ViewContract';
+import AddAvailableAppointments from './Components/AddAvailableTimeSlots';
 
 // function Navigation() {
 //   const location = useLocation();
@@ -119,6 +120,8 @@ function App() {
           <Route path="/doctor-dashboard/:doctorID/ChangeDoctorPasswordForm" element={<ChangeDoctorPasswordForm />} />
           <Route path="/patient-dashboard/:patientID/ChangePatientPassword" element={<ChangepatientPasswordForm />} />
           <Route path="/doctor/addHealthRecords/:patientID" element={<AddHealthRecords />} />
+          <Route path="/ViewContract" element={<ContractPage />} />
+          <Route path ="/doctor-dashboard/:doctorID/AddAvailableAppointments" element={<AddAvailableAppointments/>} />
         </Routes>
       </Container>
     </Router>

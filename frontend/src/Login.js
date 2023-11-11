@@ -58,7 +58,7 @@ function Login() {
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Login
                     </Typography>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewContract">
                         Register Doctor
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">

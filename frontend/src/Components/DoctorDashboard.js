@@ -16,6 +16,7 @@ function DoctorDashboard() {
     const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
     const navigate = useNavigate();
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
+    const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/doctor/getWalletBalance/${doctorID}`)
@@ -54,6 +55,9 @@ function DoctorDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
                         View Appointments
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={AddAvailableAppointments}>
+                        Add Available Appointments
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ChangeDoctorPassword}>
                         Change Password

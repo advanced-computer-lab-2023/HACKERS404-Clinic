@@ -54,11 +54,11 @@
       type: String,
       required: true,
    },
-   availableSlots: {
-      type: [Date],
+   availableSlots: [{
+      type: String,
       required: false,
       default: []
-   },
+   }],
    status: {
     type: String,
     enum: ['pending', 'approved', 'rejected'],

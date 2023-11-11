@@ -3,7 +3,6 @@ const PatientModel = require("../model/Patient");
 const DoctorModel = require("../model/Doctor");
 const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
-const AvailableAppointmentsModel= require("../model/Available Appointments");
 const {default:mongoose} = require("mongoose");
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
@@ -181,10 +180,9 @@ const changePassword = async (req, res) => {
 
  const updateDoctorInfo = async (req, res) => {
     try {
-       const userId = req.params.id; // Extract the user ID from the request parameters
-       const { email, hourlyRate, affiliation } = req.body; // Extract the updates from the request body
+       const userId = req.params.id; 
+       const { email, hourlyRate, affiliation } = req.body;
  
-       // Create an object to hold the fields to update
        const updatedFields = {};
  
        if (email) {
@@ -192,14 +190,13 @@ const changePassword = async (req, res) => {
        }
  
        if (hourlyRate) {
-          updatedFields.hourlyRate = hourlyRate; // Corrected variable name
+          updatedFields.hourlyRate = hourlyRate;  
        }
  
        if (affiliation) {
           updatedFields.affiliation = affiliation;
        }
- 
-       // Find the user by ID and update the specified fields
+
        const user = await DoctorModel.findByIdAndUpdate(userId, updatedFields, { new: true });
  
        if (!user) {
@@ -241,7 +238,7 @@ const changePassword = async (req, res) => {
 
        res.status(200).json(doctor);
    } catch (error) {
-      console.error("Error:", error); // Detailed error message
+      console.error("Error:", error);  
       res.status(500).json({ error: 'Internal Server Error' });
   }
   
@@ -293,31 +290,26 @@ const changePassword = async (req, res) => {
 const addAvailableAppointments = async (req, res) => {
    try {
       const { doctorID } = req.params;
-      const { date, time } = req.body;
+      const timeslots = req.body.availableSlots;
 
-      
-      let doctor = await AvailableAppointmentsModel.findOne({ doctorID });
+      const updatedPatient = await DoctorModel.findByIdAndUpdate(
+        doctorID,
+        { $push: { availableSlots: timeslots } }, 
+        { new: true } // To get the updated document
+      );
 
-      if (!doctor) {
-        
-         doctor = await AvailableAppointmentsModel.create({
-            doctorID,
-            date: [date],
-            time: [time],
-         });
-      } else {
-        
-         doctor.date.push(date);
-         doctor.time.push(time);
-         await doctor.save();
+      if (!updatedPatient) {
+         return res.status(404).json({ message: 'Doctor not found' });
       }
 
-      res.status(200).json(doctor);
+      res.status(200).json(updatedPatient);
    } catch (error) {
       console.error(error);
-      res.status(500).json({ error: "Failed to add Available Appointments." });
+      res.status(500).json({ error: "Failed to add Time slots." });
    }
 };
+
+
 
 
 

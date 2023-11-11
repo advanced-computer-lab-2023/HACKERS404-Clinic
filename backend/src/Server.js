@@ -127,7 +127,7 @@ app.get("/patient/selectDoctor/:doctorID", selectDoctor);
 app.get("/patient/getWalletBalance/:patientID", getWalletBalance);
 app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
 app.post("/linkPatient/:patientID", linkPatientAsFamilyMember);
-app.post("/doctor/addAvailableAppointments/:doctorID",addAvailableAppointments);
+app.put("/doctor/addAvailableAppointments/:doctorID",addAvailableAppointments);
 app.put("/doctor/addHealthRecords/:patientID",addHealthRecords);
 app.put("/patient/cancelAppointment/:appointmentID", cancelAppointmentPatient);
 app.put("/patient/postponeAppointment/:appointmentID", postponeAppointmentPatient);
