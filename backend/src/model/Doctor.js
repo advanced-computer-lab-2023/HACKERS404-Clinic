@@ -55,7 +55,7 @@
       required: true,
    },
    availableSlots: [{
-      type: String,
+      type: Date,
       required: false,
       default: []
    }],

@@ -106,7 +106,7 @@ app.get("/api/adminstrator/doctors", getDoctors);
 app.post("/api/administrator/health-packages", addHealthPackage);
 app.put("/api/administrator/health-packages/:id", updateHealthPackage);
 app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
-app.get('/api/view-health-packages', getHealthPackages);
+app.get("/api/view-health-packages", getHealthPackages);
 app.post("/patient/addFamilyMember/:id", addFamilyMember);
 app.post("/patient/makeAppointment/:patientID/:doctorID", makeAppointmentWithDoctor);
 app.get("/patient/viewRegisteredFamilyMembers/:patientID", viewResgisteredFamilyMembers);
