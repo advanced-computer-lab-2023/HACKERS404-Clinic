@@ -28,7 +28,7 @@ function Login() {
           if (response.data.message === 'Login successful') {
               switch(response.data.userType) {
                   case 'Admin':
-                      navigate('/AdminDashboard');
+                      navigate(`/AdminDashboard`);
                       break;
                   case 'Doctor':
                       navigate(`/doctor-dashboard/${response.data.ID}`);
