@@ -15,7 +15,7 @@ function SelfAppointmentSuccess() {
     const navigate = useNavigate();
 
     window.onload = async() => {
-        await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}`)
+        await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}&&credit=true`)
         .then(() => {
             navigate(`/patient-dashboard/${patientID}`);
         })

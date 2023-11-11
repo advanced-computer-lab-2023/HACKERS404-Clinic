@@ -141,7 +141,7 @@ const makeAppointmentWithDoctor = async(req, res) => {
         const {patientID, doctorID} = req.params;
         const Patient = await PatientModel.findById(patientID);
         const Doctor = await DoctorModel.findById(doctorID);
-        const {date, onSite, location, sessionPrice} = req.query;
+        const {date, onSite, location, sessionPrice, credit} = req.query;
         if(Patient.walletBalance < sessionPrice){
             return res.status(400).json({message: "Not Enough Balance In The Wallet"});
         }
@@ -163,7 +163,8 @@ const makeAppointmentWithDoctor = async(req, res) => {
                 newAvailableSlots.push(Doctor.availableSlots[i]);
             }
         }
-        Patient.walletBalance -= parseInt(sessionPrice);
+        if(!credit)
+            Patient.walletBalance -= parseInt(sessionPrice);
         Doctor.walletBalance += parseInt(sessionPrice);
         Doctor.availableSlots = newAvailableSlots;
         Patient.save();
