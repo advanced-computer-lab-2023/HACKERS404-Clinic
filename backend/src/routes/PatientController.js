@@ -4,6 +4,7 @@ const AppointmentModel = require("../model/Appointment.js");
 const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
 const UserModel = require("../model/User.js");
+const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 require('dotenv').config();
@@ -135,6 +136,47 @@ const viewResgisteredFamilyMembers = async(req, res) => {
     }
 };
 
+const makeAppointmentForFamilyWithWallet = async(req, res) => {
+    try{
+        const {patientID, doctorID} = req.params;
+        const {nationalID, location, date, onSite, sessionPrice, credit} = req.query;
+        const Patient = await PatientModel.findById(patientID);
+        const Doctor = await DoctorModel.findById(doctorID);
+        const FamilyMember = await FamilyMemberModel.find({nationalID, patientID});
+        if(Patient.walletBalance < sessionPrice && !credit){
+            return res.status(400).json({message: "Not Enough Balance In The Wallet"});
+        }
+        console.log(`${onSite} and ${location} on ${date} Costing ${sessionPrice}`);
+        const theDate = new Date(date);
+        if(onSite && (!location || location === "")){
+            return res.status(400).json({message: "location was not entered"});
+        }
+        const FamilyAppointment = await FamilyAppointmentModel.create({
+            familyMemberID: FamilyMember._id,
+            doctorID,
+            date,
+            onSite: (onSite == "Yes") ? true : false,
+            location: (onSite == "Yes") ? location : ""
+        });
+        let newAvailableSlots = [];
+        for(let i = 0; i < Doctor.availableSlots.length; i++){
+            if(Doctor.availableSlots[i].getTime() !== theDate.getTime()){
+                newAvailableSlots.push(Doctor.availableSlots[i]);
+            }
+        }
+        if(!credit){
+            Patient.walletBalance -= parseInt(sessionPrice);
+        }
+        Doctor.walletBalance += parseInt(sessionPrice);
+        Doctor.availableSlots = newAvailableSlots;
+        Patient.save();
+        Doctor.save();
+        res.status(200).json({message: `Successfully Created the Appointment with ID ${FamilyAppointment._id}.`});
+    }catch(error){
+        res.status(400).json({message: error.message});
+    }
+};
+
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
         console.log("Entered");
@@ -142,7 +184,7 @@ const makeAppointmentWithDoctor = async(req, res) => {
         const Patient = await PatientModel.findById(patientID);
         const Doctor = await DoctorModel.findById(doctorID);
         const {date, onSite, location, sessionPrice, credit} = req.query;
-        if(Patient.walletBalance < sessionPrice){
+        if(Patient.walletBalance < sessionPrice && !credit){
             return res.status(400).json({message: "Not Enough Balance In The Wallet"});
         }
         console.log(`${onSite} and ${location} on ${date} Costing ${sessionPrice}`);

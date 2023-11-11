@@ -11,7 +11,8 @@ function BookAppointment({ myself }){
     const date = searchParams.get('date');
     const sessionPrice = searchParams.get('sessionPrice');
     const location = searchParams.get('location');
-    const[onSite, setOnSite] = useState('');
+    const [onSite, setOnSite] = useState('');
+    const [nationalID, setNationalID] = useState('');
     const navigate = useNavigate();
 
     const createCheckoutSession = async(event) => {
@@ -40,6 +41,10 @@ function BookAppointment({ myself }){
         }catch(error){
             //
         }
+    };
+
+    const makeAppointmentForFamilyWithWallet = async(event) => {
+        //
     };
 
     //
@@ -79,6 +84,7 @@ function BookAppointment({ myself }){
                         variant='outlined'
                         size='small'
                         type='text'
+                        onChange={e => setNationalID(e.target.value)}
                         />
                         <br/><br/><br/>
                         <label>On Site:&nbsp;</label>
@@ -89,7 +95,7 @@ function BookAppointment({ myself }){
                             </Select>
                         </FormControl>
                         <br/><br/><br/>
-                        <Button color='primary' variant='contained'>
+                        <Button color='primary' variant='contained' onClick={makeAppointmentForFamilyWithWallet}>
                             Pay With Wallet
                         </Button>
                         <Button color='primary' variant='contained'>
