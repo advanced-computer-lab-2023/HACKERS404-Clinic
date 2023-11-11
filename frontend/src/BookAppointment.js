@@ -44,11 +44,13 @@ function BookAppointment({ myself }){
     return (
         <div>
             <AppBar>
-                <Typography variant='h6' style={{ flexGrow: 1 }}>
-                    Book Appointment
-                </Typography>
+                <Toolbar>
+                    <Typography variant='h6' style={{ flexGrow: 1 }}>
+                        Book Appointment
+                    </Typography>
+                </Toolbar>
             </AppBar>
-            <Container>
+            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px', flexWrap:'wrap',}}>
                 {(myself) ? (
                     <div>
                         <label>On Site:&nbsp;</label>

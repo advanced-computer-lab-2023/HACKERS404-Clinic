@@ -38,8 +38,8 @@ const createCheckoutSession = async (req, res) => {
                 },
                 quantity: 1
             }],
-            success_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}`,
-            cancel_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment?location=${location}&&sessionPrice=${sessionPrice}&&date=${date}`,
+            success_url: `http://localhost:3000/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment/success?location=${location}&&sessionPrice=${sessionPrice}&&date=${date}&&onSite=${onSite}`,
+            cancel_url: `http://localhost:3000/patient-dashboard/${patientID}`,
         });
         res.status(200).json({url: session.url});
     } catch (error) {
@@ -137,6 +137,7 @@ const viewResgisteredFamilyMembers = async(req, res) => {
 
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
+        console.log("Entered");
         const {patientID, doctorID} = req.params;
         const Patient = await PatientModel.findById(patientID);
         const Doctor = await DoctorModel.findById(doctorID);
@@ -154,7 +155,7 @@ const makeAppointmentWithDoctor = async(req, res) => {
             doctorID,
             date: theDate,
             onSite: (onSite == "Yes")? true : false,
-            location: location
+            location: (onSite == "Yes") ? location : ""
         });
         let newAvailableSlots = [];
         for(let i = 0; i < Doctor.availableSlots.length; i++){
