@@ -85,7 +85,7 @@ function DoctorDetails() {
                                         </Button>
                                     </TableCell>
                                     <TableCell>
-                                        <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment?sessionPrice=${sessionPrice}&&date=${date}`}>
+                                        <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment?location=${doctors[0].affiliation}&&sessionPrice=${sessionPrice}&&date=${date}`}>
                                             Book For A Family Member
                                         </Button>
                                     </TableCell>
