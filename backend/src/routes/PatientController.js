@@ -163,8 +163,9 @@ const makeAppointmentWithDoctor = async(req, res) => {
                 newAvailableSlots.push(Doctor.availableSlots[i]);
             }
         }
-        if(!credit)
+        if(!credit){
             Patient.walletBalance -= parseInt(sessionPrice);
+        }
         Doctor.walletBalance += parseInt(sessionPrice);
         Doctor.availableSlots = newAvailableSlots;
         Patient.save();
