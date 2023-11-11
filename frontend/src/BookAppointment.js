@@ -35,16 +35,25 @@ function BookAppointment({ myself }){
     const makeAppointmentWithWallet = async (event) => {
         try{
             console.log("Entered Here");
-            const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}`);
+            const res = await axios.post(`http://localhost:8000/patient/makeAppointment/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}`)
+            .then((res) => {
+                navigate(`/patient-dashboard/${patientID}`);
+            })
+            .catch(error => console.error(error));
             console.log(res);
-            navigate(`/patient-dashboard/${patientID}`);
         }catch(error){
             //
         }
     };
 
     const makeAppointmentForFamilyWithWallet = async(event) => {
-        //
+        console.log("Entered Here For Family");
+        const res = await axios.post(`http://localhost:8000/patient/makeAppointmentForFamily/${patientID}/${doctorID}?date=${date}&&sessionPrice=${sessionPrice}&&location=${location}&&onSite=${onSite}&&nationalID=${nationalID}`)
+        .then((res) => {
+            navigate(`/patient-dashboard/${patientID}`);
+        })
+        .catch(error => console.error(error));
+        console.log(res);
     };
 
     //

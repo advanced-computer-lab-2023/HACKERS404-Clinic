@@ -500,6 +500,7 @@ module.exports = {
     viewHealthRecords,
     getWalletBalance,
     changePasswordforpatient,
-    createCheckoutSession
+    createCheckoutSession,
+    makeAppointmentForFamilyWithWallet
 }
 
