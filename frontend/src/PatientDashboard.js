@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
-
+import HealthPackagesList from './HealthPackagesList';
 
 function PatientDashboard() {
     const [balance, setBalance] = useState(0);
@@ -84,7 +84,11 @@ function PatientDashboard() {
                 <br/><br/>
                 <label>Wallet Balance: {balance} EGP</label>
             </Container>
-        </div>
+            <div>
+                <HealthPackagesList />
+                </div>
+            </div>
+        
     );
 }
 
