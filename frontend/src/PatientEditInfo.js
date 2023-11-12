@@ -34,7 +34,6 @@ function PatientEditInfo() {
 
   const [file, setFile] = useState();
   const [uploadedFiles, setUploadedFiles] = useState([]);
-  let t = "";
 
   useEffect(() => {
     axios.get(`http://localhost:8000/patient/getUploadedFiles/${patientID}`)
@@ -56,6 +55,12 @@ function PatientEditInfo() {
     const form = new FormData();
     form.append('file', file);
     await axios.post(`http://localhost:8000/uploadFile/${patientID}`, form)
+    .then(res => {})
+    .catch(error => console.error(error));
+  };
+
+  const deleteFile = async(fileName) => {
+    await axios.post(`http://localhost:8000/patient/deleteFile/${patientID}/${fileName}`)
     .then(res => {})
     .catch(error => console.error(error));
   }
@@ -106,7 +111,7 @@ function PatientEditInfo() {
           <Button variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
         </Grid>
         <Grid>
-          {(uploadedFiles && uploadedFiles == []) ? (<p>No Documents Uploaded</p>) : (
+          {(uploadedFiles && uploadedFiles.length === 0) ? (<p>No Documents Uploaded</p>) : (
             <Table>
             <TableHead>
               <TableRow>
@@ -122,7 +127,7 @@ function PatientEditInfo() {
                     {fileName.substring(fileName.indexOf("_") + 1)}
                   </TableCell>
                   <TableCell>
-                    <Button color='primary' variant='contained'>
+                    <Button color='primary' variant='contained' value={fileName} onClick={e => deleteFile(e.target.value)}>
                       Remove
                     </Button>
                   </TableCell>

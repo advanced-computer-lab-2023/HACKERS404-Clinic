@@ -7,6 +7,7 @@ const UserModel = require("../model/User.js");
 const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
+const fs = require('fs');
 require('dotenv').config();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -19,6 +20,28 @@ const uploadFile = async(req, res) => {
         res.status(200).json(Patient);
     }catch(error){
         res.status(400).json({error: error});
+    }
+};
+
+const deleteUploadedFile = async(req, res) => {
+    try {
+        const {patientID, fileName} = req.params;
+        const Patient = await PatientModel.findById(patientID);
+        let newDocuments = [];
+        for(let i = 0; i < Patient.documents.length; i++){
+            if(Patient.documents[i] != fileName){
+                newDocuments.push(Patient.documents[i]);
+            }
+        }
+        Patient.documents = newDocuments;
+        Patient.save();
+        fs.unlink(`../uploads/patient_documents/${fileName}`, (error) => {
+            console.log(error);
+        });
+        res.status(200).json({message: "File Deleted Successfully"});
+    } catch (error) {
+        console.log(error.message);
+        res.status(400).json(error);
     }
 };
 
@@ -542,6 +565,7 @@ module.exports = {
     createCheckoutSession,
     makeAppointmentForFamilyWithWallet,
     createCheckoutSessionForFamily,
-    getUploadedFiles
+    getUploadedFiles,
+    deleteUploadedFile
 }
 
