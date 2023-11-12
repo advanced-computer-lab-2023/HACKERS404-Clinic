@@ -309,6 +309,30 @@ const addAvailableAppointments = async (req, res) => {
    }
 };
 
+const followupappointment = async (req, res) => {
+   try {
+       const { appointmentID } = req.params;
+       const { date } = req.body;
+
+       if (!date || isNaN(new Date(date))) {
+           return res.status(400).json({ error: "Invalid date format" });
+       }
+
+       const appointment = await AppointmentModel.findById(appointmentID);
+
+       if (!appointment) {
+           return res.status(404).json({ error: "Appointment not found" });
+       }
+       appointment.date = new Date(date);
+       await appointment.save();
+
+       res.status(200).json(appointment);
+   } catch (error) {
+       console.error(error);
+       res.status(500).json({ error: "Failed to follow up appointment" });
+   }
+};
+
 
 
 
@@ -330,6 +354,7 @@ module.exports = {
     changePassword,
     addHealthRecords,
     addAvailableAppointments,
-    getWalletBalanceDoctor
+    getWalletBalanceDoctor,
+    followupappointment
 }
 

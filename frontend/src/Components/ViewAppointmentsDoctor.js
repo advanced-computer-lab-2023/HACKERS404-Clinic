@@ -1,13 +1,14 @@
-
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField } from '@mui/material';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
 function ViewAppointmentsDoctor() {
     const [appointments, setAppointments] = useState([]);
     const [statusFilter, setStatusFilter] = useState('');
     const [dateFilter, setDateFilter] = useState('');
+    const [followUpDate, setFollowUpDate] = useState('');
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
     const { doctorID } = useParams();
 
     useEffect(() => {
@@ -30,35 +31,60 @@ function ViewAppointmentsDoctor() {
     };
 
     const handleCancel = async (id) => {
-        try{
-            await axios.put(`http://localhost:8000/doctor/cancelAppointment/${id}`).catch(error => console.log(error));
-        }catch(error){
-            //
+        try {
+            await axios.put(`http://localhost:8000/doctor/cancelAppointment/${id}`);
+        } catch (error) {
+            console.log('Error cancelling appointment:', error);
         }
-    }
+    };
 
     const handlePostpone = async (id) => {
-        try{
-            await axios.put(`http://localhost:8000/doctor/postponeAppointment/${id}`).catch(error => console.log(error));
-        }catch(error){
-            //
+        try {
+            await axios.put(`http://localhost:8000/doctor/postponeAppointment/${id}`);
+        } catch (error) {
+            console.log('Error postponing appointment:', error);
         }
-    }
+    };
 
     const handleComplete = async (id) => {
-        try{
-            await axios.put(`http://localhost:8000/doctor/completeAppointment/${id}`).catch(error => console.log(error));
-        }catch(error){
-            //
+        try {
+            await axios.put(`http://localhost:8000/doctor/completeAppointment/${id}`);
+        } catch (error) {
+            console.log('Error completing appointment:', error);
         }
-    }
+    };
+
+    const handleFollowUp = (appointment) => {
+        setSelectedAppointment(appointment);
+    };
+
+    const handleCloseFollowUp = () => {
+        setSelectedAppointment(null);
+        setFollowUpDate('');
+    };
+
+    const handleFollowUpDateChange = (event) => {
+        setFollowUpDate(event.target.value);
+    };
+
+    const handleSaveFollowUp = async () => {
+        try {
+            await axios.put(`http://localhost:8000/doctor/followupappointment/${selectedAppointment._id}`, {
+                date: followUpDate,
+            });
+            setSelectedAppointment(null);
+            setFollowUpDate('');
+        } catch (error) {
+            console.log('Error saving follow-up:', error);
+        }
+    };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
         if (statusFilter && !appointment.status.includes(statusFilter)) {
             return false;
         }
 
-        if (dateFilter && !(appointment.date.includes(dateFilter))) {
+        if (dateFilter && !appointment.date.includes(dateFilter)) {
             return false;
         }
 
@@ -108,6 +134,9 @@ function ViewAppointmentsDoctor() {
                             <TableCell>
                                 <b>Status</b>
                             </TableCell>
+                            <TableCell>
+                                <b>Actions</b>
+                            </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -116,37 +145,64 @@ function ViewAppointmentsDoctor() {
                                 <TableCell>{appointment.patientName}</TableCell>
                                 <TableCell>{appointment.doctorName}</TableCell>
                                 <TableCell>{appointment.date}</TableCell>
-                                <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
+                                <TableCell>{appointment.onSite ? 'Yes' : 'No'}</TableCell>
                                 <TableCell>{appointment.location}</TableCell>
                                 <TableCell>{appointment.status}</TableCell>
                                 <TableCell>
-                                    {(appointment.status == "Cancelled" || appointment.status == "Completed") ? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
-                                        Cancel Appointment
-                                    </Button>
-                                    }
-                                </TableCell>
-                                <TableCell>
-                                    {(appointment.status == "Postponed" || appointment.status == "Cancelled" || appointment.status == "Completed") ? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
-                                        Postpone Appointment
-                                    </Button>
-                                    }
-                                </TableCell>
-                                <TableCell>
-                                    {(appointment.status == "Completed" || appointment.status == "Cancelled") ? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handleComplete(appointment._id)}>
-                                        Mark As Complete
-                                    </Button>
-                                    }
-                                </TableCell>
+    {appointment.status === 'Cancelled' || appointment.status === 'Completed' ? (
+        '-'
+    ) : (
+        <>
+            <div>
+                <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
+                    Cancel Appointment
+                </Button>
+            </div>
+            <div>
+                <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
+                    Postpone Appointment
+                </Button>
+            </div>
+            <div>
+                <Button color="primary" component={RouterLink} onClick={() => handleComplete(appointment._id)}>
+                    Mark As Complete
+                </Button>
+            </div>
+            <div>
+                <Button color="primary" onClick={() => handleFollowUp(appointment)}>
+                    Follow-Up
+                </Button>
+            </div>
+        </>
+    )}
+</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
                 </Table>
             </div>
+
+            <Dialog open={!!selectedAppointment} onClose={handleCloseFollowUp}>
+                <DialogTitle>Follow-Up Date</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="Follow-Up Date"
+                        variant="outlined"
+                        type="datetime-local"
+                        value={followUpDate}
+                        onChange={handleFollowUpDateChange}
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleCloseFollowUp} color="primary">
+                        Cancel
+                    </Button>
+                    <Button onClick={handleSaveFollowUp} color="primary">
+                        Save
+                    </Button>
+                </DialogActions>
+            </Dialog>
         </div>
-        
     );
 }
 
