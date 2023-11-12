@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 // import { styled } from '@mui/material/styles';
-import { Button, TextField, Typography, Grid } from '@mui/material';
+import { Button, TextField, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
 import { useParams } from 'react-router-dom';
 // import { CloudUpload } from '@mui/icons-material';
 
@@ -33,6 +33,16 @@ function PatientEditInfo() {
   const { patientID } = useParams();
 
   const [file, setFile] = useState();
+  const [uploadedFiles, setUploadedFiles] = useState([]);
+  let t = "";
+
+  useEffect(() => {
+    axios.get(`http://localhost:8000/patient/getUploadedFiles/${patientID}`)
+    .then((res) => {
+      setUploadedFiles(res.data);
+    })
+    .catch(error => console.error(error));
+  });
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -92,8 +102,35 @@ function PatientEditInfo() {
           <TextField label="allergies" name="allergies" onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-            <input type='file' onChange={(e) => setFile(e.target.files[0])}/>
-            <Button variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
+          <input type='file' onChange={(e) => setFile(e.target.files[0])}/>
+          <Button variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
+        </Grid>
+        <Grid>
+          {(uploadedFiles && uploadedFiles == []) ? (<p>No Documents Uploaded</p>) : (
+            <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>
+                  Uploaded Documents
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {uploadedFiles?.map((fileName) => (
+                <TableRow key={fileName.split("_")[0]}>
+                  <TableCell>
+                    {fileName.substring(fileName.indexOf("_") + 1)}
+                  </TableCell>
+                  <TableCell>
+                    <Button color='primary' variant='contained'>
+                      Remove
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          )}
         </Grid>
         <Grid item>
           <Button type="submit" variant="contained" color="primary">Save Changes</Button>

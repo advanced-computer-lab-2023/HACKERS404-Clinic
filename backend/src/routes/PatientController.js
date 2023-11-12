@@ -22,6 +22,16 @@ const uploadFile = async(req, res) => {
     }
 };
 
+const getUploadedFiles = async(req, res) => {
+    try {
+        const {patientID} = req.params;
+        const Patient = await PatientModel.findById(patientID);
+        res.status(200).json(Patient.documents);
+    } catch (error) {
+        res.status(400).json(error);
+    }
+};
+
 const createCheckoutSessionForFamily = async (req, res) => {
     try {
         const {patientID, doctorID, date, sessionPrice, location, onSite, nationalID} = req.body;
@@ -531,6 +541,7 @@ module.exports = {
     changePasswordforpatient,
     createCheckoutSession,
     makeAppointmentForFamilyWithWallet,
-    createCheckoutSessionForFamily
+    createCheckoutSessionForFamily,
+    getUploadedFiles
 }
 

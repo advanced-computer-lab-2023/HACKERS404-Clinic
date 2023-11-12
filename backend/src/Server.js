@@ -35,7 +35,8 @@ const {addFamilyMember,
   changePasswordforpatient,
   createCheckoutSession,
   makeAppointmentForFamilyWithWallet,
-  createCheckoutSessionForFamily} = require("./routes/PatientController");
+  createCheckoutSessionForFamily,
+  getUploadedFiles} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -118,6 +119,7 @@ app.get("/patient/viewAppointments/:patientID", getAppointmentsPatient);
 app.get("/doctor/filterAppointments/:doctorID", filterAppointmentsByDateOrStatusDoctor);
 app.get("/doctor/selectPatient/:patientID", selectPatient);
 app.get("/patient/searchDoctor", searchDoctorByNameSpecialty);
+app.get("/patient/getUploadedFiles/:patientID", getUploadedFiles);
 app.get("/patient/viewDoctorSpecialtySessionPrice/:patientID", viewDoctorsBasedOnSpecialtyAndSessionPrice);
 app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/getAppointments",filterappointment);
