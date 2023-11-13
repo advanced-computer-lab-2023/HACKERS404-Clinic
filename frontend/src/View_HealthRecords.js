@@ -1,52 +1,51 @@
-import React, { useState, useEffect } from 'react';
+// frontend/src/components/ViewUploadedDocuments.js
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link as RouterLink, useParams } from 'react-router-dom';
-function HealthRecords() {
-  //const [patientID, setPatientID] = useState(''); // State to store patient ID
-  const [healthRecords, setHealthRecords] = useState(''); // State to store health records
-  const [error, setError] = useState(''); // State to handle errors
+import { useParams } from 'react-router-dom';
+const ViewUploadedDocuments = () => {
+  const [files, setFiles] = useState([]);
+  const [error, setError] = useState(null);
   const { patientID } = useParams();
-  const pathToPatientDashboard = `/patient-dashboard/${patientID}`;   
-    useEffect(() => {
-        axios
-            .get(`http://localhost:8000/patient/viewHealthRecords/${patientID}`)
-            .then((response) => {
-                setDoctorPatientsData(response.data);
-            })
-            .catch((error) => {
-                console.error('Error fetching doctor data:', error);
-            });
-    }, []);
 
-    return (
+  useEffect(() => {
+    const fetchUploadedFiles = async () => {
+      
+      try {
+        const response = await axios.get(`http://localhost:8000/patient/getUploadedFiles/${patientID}`);
+
+        if (response.status === 200) {
+          setFiles(response.data);
+        } else {
+          setError(response.data.error);
+        }
+      } catch (error) {
+        setError('Failed to fetch uploaded files');
+      }
+    };
+    fetchUploadedFiles();
+  }, [patientID]);
+  return (
+    <div>
+      <h1>Uploaded Files</h1>
+      {error ? (
+        <p>Error: {error}</p>
+      ) : (
         <div>
-          <h1>My Health Records</h1>
-            <div style={{ overflowX: 'auto' }}>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>
-                                <b>Health Records</b>
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {doctorPatientsData.map((patient) => (
-                            <TableRow key={patient._id}>
-                                <TableCell>{patient.medicalHistory}</TableCell>
-
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </div>
-            <Button color="primary" component={RouterLink} to={pathToPatientDashboard}>
-            Back
-        </Button>
+          <h2>Files:</h2>
+          <ul>
+            {console.log(files)}
+            {files.map((file, index) => (
+              <li key={index}>
+                <a href={`http://localhost:8000/uploads/patient_documents/${file}`} target="_blank" rel="noopener noreferrer">
+                  {file}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        
-    );
-}
+      )}
+    </div>
+  );
+};
 
-
-export default HealthRecords;
+export default ViewUploadedDocuments;

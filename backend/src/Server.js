@@ -40,7 +40,8 @@ const {addFamilyMember,
   makeAppointmentForFamilyWithWallet,
   createCheckoutSessionForFamily,
   getUploadedFiles,
-  deleteUploadedFile} = require("./routes/PatientController");
+  deleteUploadedFile,
+  viewuploadeddocuments} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -155,6 +156,7 @@ app.put("/doctor/completeAppointment/:appointmentID", completeAppointmentDoctor)
 app.put("/patient/changePasswordforpatient/:patientID",changePasswordforpatient);
 app.put("/Admin/changePasswordforadmin",changePasswordforadmin);
 app.put("/doctor/followupappointment/:appointmentID",followupappointment);
+app.get("/patient/viewuploadeddocuments/:patientID",viewuploadeddocuments);
 
 app.use(session({
   secret: 'none',   
@@ -175,6 +177,7 @@ app.use('/Admindashboard', adminDashboardRoute);
 app.use('/api/patient', patientRoute);
 app.use('/api/doctor', doctorRoute);
 app.use('/routes/request-otp', otpRoutes);
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 app.get('/api/adminstrator/unapproved-doctors', getUnapprovedDoctors);
 app.put('/api/adminstrator/approve-doctor/:id', approveDoctor);

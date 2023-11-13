@@ -8,6 +8,8 @@ const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 const fs = require('fs');
+const path = require('path');
+
 require('dotenv').config();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -538,6 +540,30 @@ const changePasswordforpatient = async (req, res) => {
        res.status(500).json({ error: "Failed to update user(s)." });
     }
  };
+ 
+ const viewuploadeddocuments = async (req, res) => {
+    try {
+        const { patientID } = req.params;
+        const patientDocumentsFolder = path.join(__dirname, '../../uploads/patient_documents');
+    
+        fs.readdir(patientDocumentsFolder, (err, files) => {
+          if (err) {
+            console.error('Error reading patient_documents folder:', err);
+            return res.status(500).json({ error: 'Failed to get documents' });
+          }
+    
+          const documents = files.map((filename) => {
+            const filePath = path.join(patientDocumentsFolder, filename);
+            return `/uploads/patient_documents/${filename}`;
+          });
+    
+          res.status(200).json({ documents });
+        });
+      } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Failed to get documents' });
+      }
+};
 
 
 
@@ -566,6 +592,6 @@ module.exports = {
     makeAppointmentForFamilyWithWallet,
     createCheckoutSessionForFamily,
     getUploadedFiles,
-    deleteUploadedFile
+    deleteUploadedFile,
+    viewuploadeddocuments
 }
-

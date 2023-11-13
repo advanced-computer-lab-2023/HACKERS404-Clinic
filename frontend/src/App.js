@@ -40,6 +40,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import ContractPage from './Components/ViewContract';
   import AddAvailableAppointments from './Components/AddAvailableTimeSlots';
   import ChangePasswordforadmin from './ChangePasswordforadmin';
+  import ViewUploadedDocuments from './View_HealthRecords';
+  
 
   export const AuthContext = createContext();
   export const AuthProvider = ({ children }) => {
@@ -72,50 +74,6 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
 }
 
 
-  // function Navigation() {
-  //   const location = useLocation();
-
-  //   const showAppBar = !location.pathname.includes('/AdminDashboard');
-
-  //   return (
-  //     showAppBar && (
-  //       <AppBar>
-  //         <Toolbar>
-  //           <Typography variant="h6" style={{ flexGrow: 1 }}>
-  //             Virtual Clinc
-  //           </Typography>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-doctor">
-  //             Register Doctor
-  //           </Button>
-  //           <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
-  //             Register Patient 
-  //           </Button>
-  //           <Button color="inherit" component={RouterLink} to="/login">
-  //             Login
-  //           </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/healthpackges">
-  //             Health packages
-  //           </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/AdminDashboard">
-  //             Admin Dashboard
-  //             </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/UpdateDoctorInfo">
-  //           Update Doctor Info
-  //           </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewPatient">
-  //           View Patients_List
-  //           </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/filterbyname">
-  //           SearchPatientByName
-  //           </Button>
-  //           <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/FilterAppointments">
-  //           FilterAppointments
-  //           </Button>
-  //         </Toolbar>
-  //       </AppBar>
-  //     )
-  //   );
-  // }
 
   function App() {
     return (
@@ -160,6 +118,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
             <Route path="/doctor/addHealthRecords/:patientID" element={<AddHealthRecords />} />
             <Route path="/ViewContract" element={<ContractPage />} />
             <Route path ="/doctor-dashboard/:doctorID/AddAvailableAppointments" element={<AddAvailableAppointments/>} />
+            <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/AdminDashboard/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
             
           </Routes>
