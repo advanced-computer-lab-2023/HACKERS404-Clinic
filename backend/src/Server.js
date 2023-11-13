@@ -5,6 +5,9 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 
+const session = require('express-session');
+
+
 
 
 const { getDoctors,
@@ -153,6 +156,12 @@ app.put("/patient/changePasswordforpatient/:patientID",changePasswordforpatient)
 app.put("/Admin/changePasswordforadmin",changePasswordforadmin);
 app.put("/doctor/followupappointment/:appointmentID",followupappointment);
 
+app.use(session({
+  secret: 'none',   
+  resave: false,
+  saveUninitialized: true,
+  cookie: { secure: true } 
+}));
 
 
 const loginRoute = require('./routes/login');
@@ -165,15 +174,25 @@ app.use('/login', loginRoute);
 app.use('/Admindashboard', adminDashboardRoute); 
 app.use('/api/patient', patientRoute);
 app.use('/api/doctor', doctorRoute);
-
 app.use('/routes/request-otp', otpRoutes);
 
 app.get('/api/adminstrator/unapproved-doctors', getUnapprovedDoctors);
 app.put('/api/adminstrator/approve-doctor/:id', approveDoctor);
 app.put('/api/adminstrator/reject-doctor/:id', rejectDoctor);
 
-
 app.post('/api/subscriptions', createSubscription);
 app.get('/api/subscriptions/:id', getSubscription);
 app.put('/api/subscriptions/:id', updateSubscription);
 app.delete('/api/subscriptions/:id', deleteSubscription);
+app.get('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) {
+      // If there's an error destroying the session, send a failure response
+      res.status(500).json({ success: false, message: 'Could not log out.' });
+    } else {
+      // Send a success response
+      res.status(200).json({ success: true, message: 'Logged out successfully.' });
+    }
+  });
+});
+

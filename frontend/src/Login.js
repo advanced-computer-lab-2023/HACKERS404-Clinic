@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState,useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
-import {Link as RouterLink} from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 
+import { AuthContext } from './App';
 function Login() {
+    const { setIsAuthenticated } = useContext(AuthContext);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
@@ -14,42 +16,55 @@ function Login() {
 
     const handleLogin = async (event) => {
         event.preventDefault(); 
-
+        
         if (!username || !password) {
             setError('Username and password are required');
             return;
         }
-
+        
         setLoading(true);
         setError(null);
-
+        
         try {
-          const response = await axios.post('http://localhost:8000/login', { username, password });
-          if (response.data.message === 'Login successful') {
-              switch(response.data.userType) {
-                  case 'Admin':
-                      navigate(`/AdminDashboard`);
-                      break;
-                  case 'Doctor':
-                      navigate(`/doctor-dashboard/${response.data.ID}`);
-                      break;
-                  case 'Patient':
-                      navigate(`/patient-dashboard/${response.data.ID}`);
-                      break;
-                  default:
-                      console.error('Unknown user type');
-              }
-          } else {
-              setError('Login failed');
-          }
-      } catch (error) {
-          console.error('Login error', error);
-          setError('An error occurred during login. Please try again.');
-      } finally {
-          setLoading(false);
-      }
-  };
-  
+            const response = await axios.post('http://localhost:8000/login', { username, password });
+            if (response.data.message === 'Login successful') {
+                // Store user session information in local storage
+                setIsAuthenticated(true);
+                const userSessionData = {
+                    userType: response.data.userType,
+                    userID: response.data.ID
+                };
+                localStorage.setItem('userSession', JSON.stringify(userSessionData));
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    const value = localStorage.getItem(key);
+                    console.log(`${key}: ${value}`);
+                  }
+                  
+                // Navigate based on user type
+                switch(response.data.userType) {
+                    case 'Admin':
+                        navigate(`/AdminDashboard`);
+                        break;
+                    case 'Doctor':
+                        navigate(`/doctor-dashboard/${response.data.ID}`);
+                        break;
+                    case 'Patient':
+                        navigate(`/patient-dashboard/${response.data.ID}`);
+                        break;
+                    default:
+                        setError('Unknown user type');
+                }
+            } else {
+                setError('Login failed: ' + response.data.message);
+            }
+        } catch (error) {
+            setError('An error occurred during login. Please try again.');
+            console.error('Login error', error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div>
@@ -62,7 +77,7 @@ function Login() {
                         Register Doctor
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
-                        Register Patient 
+                        Register Patient
                     </Button>
                 </Toolbar>
             </AppBar>
@@ -89,15 +104,12 @@ function Login() {
                     <button type="submit" disabled={loading}>
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
-                    </form>
-                     <p style={{ marginTop: '10px' }}>  {/* You can adjust the style as you see fit */}
-                     <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
-                     </p>
-                
-               
-               </Container>
-            
-            {error && <p>{error}</p>}
+                </form>
+                {error && <p style={{ color: 'red' }}>{error}</p>}
+                <p style={{ marginTop: '10px' }}>
+                    <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
+                </p>
+            </Container>
         </div>
     );
 }

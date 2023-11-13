@@ -2,10 +2,12 @@ import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
 import { ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink,useParams, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 
+import { AuthContext } from '../App';
 function DoctorDashboard() {
+    const { setIsAuthenticated } = useContext(AuthContext);
     const {doctorID} = useParams();
     const{userID}=useParams();
     const [balance, setBalance] = useState(0);
@@ -22,17 +24,34 @@ function DoctorDashboard() {
         axios.get(`http://localhost:8000/doctor/getWalletBalance/${doctorID}`)
         .then((res) => {
             setBalance(res.data);
+         
         })
         .catch(error => console.error(error));
     }, []);
 
-
     const handleLogout = () => {
-        // Clear user session or token
-        localStorage.removeItem('userSession');
-        // Redirect to login page
-        navigate('/');
-    };
+        axios.get('http://localhost:8000/logout')
+        .then((response) => {
+          if (response.data.success) {
+            localStorage.removeItem('userSession');
+            setIsAuthenticated(false); 
+            navigate('/');
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+                console.log(`${key}: ${value}`);
+              }
+          } else {
+            console.error('Logout failed:', response.data.message);
+          }
+        })
+        .catch((error) => {
+          console.error('Logout failed:', error);
+        });
+      };
+  
+      
+    
     
     return (
         <div>
