@@ -40,6 +40,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import ContractPage from './Components/ViewContract';
   import AddAvailableAppointments from './Components/AddAvailableTimeSlots';
   import ChangePasswordforadmin from './ChangePasswordforadmin';
+  import PackageSuccess from './SelfPackageSuccess';
+  import ViewUploadedDocuments from './View_HealthRecords';
 
   export const AuthContext = createContext();
   export const AuthProvider = ({ children }) => {
@@ -161,7 +163,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
             <Route path="/ViewContract" element={<ContractPage />} />
             <Route path ="/doctor-dashboard/:doctorID/AddAvailableAppointments" element={<AddAvailableAppointments/>} />
             <Route path="/AdminDashboard/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
-            
+            <Route path="/patient-dashboard/:patientID/success" element={<PackageSuccess />} />
+            <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
           </Routes>
 
           </AuthProvider>

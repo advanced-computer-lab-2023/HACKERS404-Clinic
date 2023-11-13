@@ -40,7 +40,10 @@ const {addFamilyMember,
   makeAppointmentForFamilyWithWallet,
   createCheckoutSessionForFamily,
   getUploadedFiles,
-  deleteUploadedFile} = require("./routes/PatientController");
+  deleteUploadedFile,
+  purchasePackageWithWallet,
+  createCheckoutSessionForPackage} = require("./routes/PatientController");
+  
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -196,3 +199,6 @@ app.get('/logout', (req, res) => {
   });
 });
 
+
+app.post('/patient/purchasePackage/:patientID/:packageID', purchasePackageWithWallet);
+app.post('/patient/create-checkout-session-for-package', createCheckoutSessionForPackage);
