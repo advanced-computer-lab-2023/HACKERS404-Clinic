@@ -23,6 +23,7 @@ function PatientDashboard() {
     const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
     const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
     const [latestPackage, setLatestPackage] = useState(null);
+    const [message, setMessage] = useState(null);
 
 
     useEffect(() => {
@@ -58,6 +59,17 @@ function PatientDashboard() {
             console.error('Logout failed:', error);
         });
     };
+    const cancelSubscription = async (healthPackageID) => {
+        try {
+          await axios.post('http://localhost:8000/patient/cancelSubscription', {
+            patientID,
+            healthPackageID
+          });
+          setMessage({ text: 'Subscription Cancelled', color: 'green' });
+        } catch (error) {
+          console.error('Error cancelling subscription:', error);
+        }
+      };
 
     return (
         <div>
@@ -120,6 +132,7 @@ function PatientDashboard() {
           ) : (
             <p>No subscribed health package found</p>
           )}
+          <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
         </div>
       </div>
         </div>

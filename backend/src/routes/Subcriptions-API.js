@@ -98,10 +98,45 @@ const createSubscription = async (req, res) => {
       res.status(500).json({ error: 'Failed to delete subscription' });
     }
   };
+
+    // Cancel a subscription
+    const cancelSubscription = async (req, res) => {
+      try {
+        const { patientID, healthPackageID } = req.body;
+        console.log('Cancel Subscription Request:', { patientID });
+
+        const result = await Subscription.deleteMany({ patientID });
+        if (result.deletedCount === 0) {
+          console.log('No subscriptions found');
+          return res.status(404).json({ error: 'No subscriptions found' });
+        }
+    
+        // Set healthPackage to "None" for the patient
+        const patient = await PatientModel.findById(patientID);
+        if (patient) {
+          patient.healthPackage = 'None';
+          await patient.save();
+        }
+    
+        // Set healthPackage to "None" for the family members
+        const familyMembers = await FamilyMemberModel.find({ patientID });
+        for (let familyMember of familyMembers) {
+          familyMember.healthPackage = 'None';
+          await familyMember.save();
+        }
+    
+        console.log('Subscriptions and health packages cancelled successfully');
+        res.json({ message: 'Subscriptions and health packages cancelled successfully' });
+      } catch (error) {
+        console.error('Failed to cancel subscriptions and health packages:', error);
+        res.status(500).json({ error: 'Failed to cancel subscriptions and health packages' });
+      }
+    };
   
   module.exports = {
     createSubscription,
     getSubscription,
     updateSubscription,
-    deleteSubscription
+    deleteSubscription,
+    cancelSubscription
   };

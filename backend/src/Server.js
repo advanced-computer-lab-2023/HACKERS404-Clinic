@@ -66,7 +66,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
 const { createSubscription,
   getSubscription,
   updateSubscription,
-  deleteSubscription } = require('./routes/Subcriptions-API');
+  deleteSubscription,
+  cancelSubscription } = require('./routes/Subcriptions-API');
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -208,3 +209,5 @@ app.post('/patient/purchasePackage/:patientID/:packageID', purchasePackageWithWa
 app.post('/patient/create-checkout-session-for-package', createCheckoutSessionForPackage);
 
 app.get('/patient/viewSubscribedPackages/:patientID', viewSubscribedPackages);
+
+app.post('/patient/cancelSubscription', cancelSubscription);
