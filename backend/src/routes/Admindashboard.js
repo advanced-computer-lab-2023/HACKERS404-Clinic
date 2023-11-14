@@ -19,7 +19,7 @@ const createUser = async (username, password, email, userType) => {
 };
 
 const createAdmin = async (username, password, email, userDataId) => {
-    const salt = await bcrypt.genSalt();
+  const salt = await bcrypt.genSalt();
   const hashedPassword = await bcrypt.hash(password, salt);
   return Admin.create({
     username: username,

@@ -4,15 +4,10 @@ const PatientModel = require('../model/Patient');
 const UserModel = require("../model/User");
 const bcrypt = require('bcrypt');
 
-
 router.post('/register', async (req, res) => {
   try {
-
-
-    
     const salt = await bcrypt.genSalt();
     const hashedPassword = await bcrypt.hash(req.body.password, salt);
-   
     const newUser = await UserModel.create({
       username: req.body.username,
       password: hashedPassword,

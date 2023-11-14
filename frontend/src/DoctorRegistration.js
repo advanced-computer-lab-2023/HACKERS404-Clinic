@@ -38,7 +38,6 @@ function DoctorRegistration() {
             console.log(key, value);
         }
         try {
-            console.log(data);
             const response = await axios.post('http://localhost:8000/api/Doctor/register', data);
             console.log('Data saved:', response.data);
         } catch (error) {

@@ -114,9 +114,6 @@ let clinicDB = mongoose.connection.useDb("Clinic").db;
 app.get("/home", async (req, res) => {
   res.status(200).send("Everything is Here");
 });
-const doctorRoute = require('./routes/doctorRoutes');
-app.use('/api/doctor', doctorRoute);
-
 
 app.get("/api/adminstrator/doctors", getDoctors);
 app.post("/api/administrator/health-packages", addHealthPackage);
@@ -174,11 +171,13 @@ app.use(session({
 const loginRoute = require('./routes/login');
 const adminDashboardRoute = require('./routes/Admindashboard'); 
 const patientRoute = require('./routes/patientRoutes');
+const doctorRoute = require('./routes/doctorRoutes');
 const otpRoutes = require('./routes/request-otp');
 
 app.use('/login', loginRoute);
 app.use('/Admindashboard', adminDashboardRoute); 
 app.use('/api/patient', patientRoute);
+app.use('/api/doctor', doctorRoute);
 app.use('/routes/request-otp', otpRoutes);
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
@@ -209,3 +208,10 @@ app.get('/logout', (req, res) => {
   });
 });
 
+
+app.post('/patient/purchasePackage/:patientID/:packageID', purchasePackageWithWallet);
+app.post('/patient/create-checkout-session-for-package', createCheckoutSessionForPackage);
+
+app.get('/patient/viewSubscribedPackages/:patientID', viewSubscribedPackages);
+
+app.post('/patient/cancelSubscription', cancelSubscription);

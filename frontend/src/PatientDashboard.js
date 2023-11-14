@@ -1,5 +1,6 @@
 import { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
+import { format, addYears } from 'date-fns'; // Import format and addYears from date-fns
 import { ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 import HealthPackagesList from './HealthPackagesList';
@@ -24,24 +25,31 @@ function PatientDashboard() {
     const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
     const [latestPackage, setLatestPackage] = useState(null);
     const [message, setMessage] = useState(null);
+    const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
+
 
 
     useEffect(() => {
-        axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
+      axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
           .then((res) => {
-            setBalance(res.data);
+              setBalance(res.data);
           })
           .catch((error) => {
-            console.error(error);
+              console.error(error);
           });
-    
-          axios.get(`http://localhost:8000/patient/viewSubscribedPackages/${patientID}`)
-      .then((res) => {
-        setLatestPackage(res.data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+
+      axios.get(`http://localhost:8000/patient/viewSubscribedPackages/${patientID}`)
+          .then((res) => {
+              setLatestPackage(res.data);
+
+              // Calculate subscription end date (1 year from current date)
+              const currentDate = new Date();
+              const endDate = addYears(currentDate, 1);
+              setSubscriptionEndDate(endDate);
+          })
+          .catch((error) => {
+              console.error(error);
+          });
   }, [patientID]);
 
     const handleLogout = () => {
@@ -60,16 +68,19 @@ function PatientDashboard() {
         });
     };
     const cancelSubscription = async (healthPackageID) => {
-        try {
+      try {
           await axios.post('http://localhost:8000/patient/cancelSubscription', {
-            patientID,
-            healthPackageID
+              patientID,
+              healthPackageID,
           });
           setMessage({ text: 'Subscription Cancelled', color: 'green' });
-        } catch (error) {
+
+          // Reset subscription end date to null
+          setSubscriptionEndDate(null);
+      } catch (error) {
           console.error('Error cancelling subscription:', error);
-        }
-      };
+      }
+  };
 
     return (
         <div>
@@ -124,17 +135,22 @@ function PatientDashboard() {
                 <HealthPackagesList />
             </div>
             <div style={{ textAlign: 'center' }}>
-        <hr />
-        <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
-        <div>
-          {latestPackage ? (
-            <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
-          ) : (
-            <p>No subscribed health package found</p>
-          )}
-          <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
-        </div>
-      </div>
+                <hr />
+                <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
+                <div>
+                    {latestPackage ? (
+                        <>
+                            <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
+                            {subscriptionEndDate && (
+                                <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
+                            )}
+                            <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
+                        </>
+                    ) : (
+                        <p>No subscribed health package found</p>
+                    )}
+                </div>
+            </div>
         </div>
     );
 }

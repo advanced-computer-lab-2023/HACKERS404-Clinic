@@ -63,8 +63,6 @@
     type: String,
     enum: ['pending', 'approved', 'rejected'],
     default: 'pending',
-    required: false,
-
   },
   walletBalance: {
     type: Number,

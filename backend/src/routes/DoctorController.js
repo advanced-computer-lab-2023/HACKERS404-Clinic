@@ -5,7 +5,6 @@ const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
 const {default:mongoose} = require("mongoose");
 const bcrypt = require('bcrypt');
-
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
 
@@ -215,10 +214,12 @@ const changePassword = async (req, res) => {
 
  const createDoctor = async (req, res) => {
    try {
+      if (!req.body.username || !req.body.password) {
+         return res.status(400).json({ error: 'Username and password are required' });
+     }
      
-      const salt = await bcrypt.genSalt();
-      const hashedPassword = await bcrypt.hash(req.body.password, salt);
-     
+     const salt = await bcrypt.genSalt();
+     const hashedPassword = await bcrypt.hash(req.body.password, salt);
        const existingEntity = await DoctorModel.findOne({ username: req.body.username });
        if (existingEntity) {
            return res.status(409).json({ error: 'Username already exists' });
