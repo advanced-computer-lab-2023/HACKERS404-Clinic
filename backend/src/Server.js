@@ -1,10 +1,8 @@
 const express = require('express');
 const cors = require('cors');
-const Doctor = require('./model/Doctor');
 const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
-
 const session = require('express-session');
 
 
@@ -43,7 +41,6 @@ const {addFamilyMember,
   deleteUploadedFile,
   viewuploadeddocuments} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
-  createDoctor,
   selectPatient,
   updateDoctorInfo,
   filterbyname,
