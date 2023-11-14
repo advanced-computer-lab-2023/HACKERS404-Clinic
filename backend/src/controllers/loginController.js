@@ -15,12 +15,9 @@ const checkLogin = async (req, res) => {
         if (user) {
             userType = user.userType;
             console.log();
-            const isPasswordCorrect = await bcrypt.compare(password, user.password);
+           
 
-            if (!isPasswordCorrect) {
-                return res.status(401).json({ message: 'Invalid credentials' });
-            }
-
+           
             if (userType === "Admin") {
                 const admin = await Admin.findOne({ userData: user._id });
                 if (admin) {
@@ -44,7 +41,7 @@ const checkLogin = async (req, res) => {
             }
         }
 
-        if (user && password === user.password) { 
+        if (await bcrypt.compare(password, user.password)) { 
            req.session.user = { id: user._id, userType: userType };
             res.status(200).json({ message: 'Login successful', userType: userType, ID: user._id });
         } else if (user) {
