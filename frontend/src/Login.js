@@ -18,7 +18,7 @@ function Login() {
         event.preventDefault(); 
         
         if (!username || !password) {
-            setError('Username and password are required');
+            setError({ message: 'Username and password are required', color: 'red' });
             return;
         }
         
@@ -39,7 +39,7 @@ function Login() {
                     const key = localStorage.key(i);
                     const value = localStorage.getItem(key);
                     console.log(`${key}: ${value}`);
-                  }
+                }
                   
                 // Navigate based on user type
                 switch(response.data.userType) {
@@ -53,13 +53,29 @@ function Login() {
                         navigate(`/patient-dashboard/${response.data.ID}`);
                         break;
                     default:
-                        setError('Unknown user type');
+                        setError({ message: 'Unknown user type', color: 'red' });
                 }
             } else {
-                setError('Login failed: ' + response.data.message);
+                let color = '';
+                if (response.data.message === 'Your application to join the platform is pending') {
+                    color = 'orange';
+                } else if (response.data.message === 'Your application to join the platform has been rejected') {
+                    color = 'red';
+                }
+                setError({ message: 'Login failed: ' + response.data.message, color: color });
             }
         } catch (error) {
-            setError('An error occurred during login. Please try again.');
+            let errorMessage = 'An error occurred during login. Please try again.';
+            let color = 'red';
+            if (error.response && error.response.data.message) {
+                errorMessage = error.response.data.message;
+                if (errorMessage === 'Your application to join the platform is pending') {
+                    color = 'orange';
+                } else if (errorMessage === 'Your application to join the platform has been rejected') {
+                    color = 'red';
+                }
+            }
+            setError({ message: errorMessage, color: color });
             console.error('Login error', error);
         } finally {
             setLoading(false);
@@ -105,7 +121,7 @@ function Login() {
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
                 </form>
-                {error && <p style={{ color: 'red' }}>{error}</p>}
+                {error && <p style={{ color: error.color }}>{error.message}</p>}
                 <p style={{ marginTop: '10px' }}>
                     <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
                 </p>

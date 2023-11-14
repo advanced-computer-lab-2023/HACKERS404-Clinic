@@ -26,6 +26,11 @@ console.log();
             } else if (userType === "Doctor") {
                 const doctor = await Doctor.findOne({ userData: user._id });
                 if (doctor) {
+                    if (doctor.status === 'pending') {
+                        return res.status(401).json({ message: 'Your application to join the platform is pending' });
+                    } else if (doctor.status === 'rejected') {
+                        return res.status(401).json({ message: 'Your application to join the platform has been rejected' });
+                    }
                     user = doctor;
                 }
             }
