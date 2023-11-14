@@ -4,56 +4,62 @@ import { Table, TableHead, TableBody, TableRow, TableCell, Button } from '@mui/m
 import { useParams } from 'react-router-dom';
 import AddHealthRecords from '../AddHealthRecords';
 
-function SelectPatient() {
-    const [doctorPatientsData, setDoctorPatientsData] = useState([]);
-    const { doctorID, patientID } = useParams();
+const SelectPatient = () => {
+  const [files, setFiles] = useState([]);
+  const [medicalHistory, setMedicalHistory] = useState([]);
+  const [error, setError] = useState(null);
+  const { doctorID, patientID } = useParams();
 
-    useEffect(() => {
-        axios
-            .get(`http://localhost:8000/ViewMyPatients/${doctorID}`)
-            .then((response) => {
-                setDoctorPatientsData(response.data);
-            })
-            .catch((error) => {
-                console.error('Error fetching doctor data:', error);
-            });
-    }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // Fetch uploaded files for the selected patient
+        const filesResponse = await axios.get(`http://localhost:8000/patient/getUploadedFiles/${patientID}`);
+        setFiles(filesResponse.data);
 
-    const filteredData = doctorPatientsData.filter((data) => {
-        if (data._id === patientID) {
-            return true;
-        }
-        return false;
-    });
+        // Fetch medical history for the selected patient
+        const historyResponse = await axios.get(`http://localhost:8000/patient/viewHealthRecords/${patientID}`);
+        setMedicalHistory(historyResponse.data);
+      } catch (error) {
+        setError('Failed to fetch data');
+      }
+    };
 
-    return (
+    fetchData();
+  }, [patientID]);
+
+  return (
+    <div>
+      <h1>Patient Details</h1>
+      {error ? (
+        <p>Error: {error}</p>
+      ) : (
         <div>
-            <h1>Patient Details</h1>
-            <div style={{ overflowX: 'auto' }}>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            {/* Include table headers here */}
-                            <TableCell>Name</TableCell>
-                            <TableCell>Email</TableCell>
-                            {/* Add more headers as needed */}
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {filteredData.map((patient) => (
-                            <TableRow key={patient._id}>
-                                {/* Include table cells with patient details here */}
-                                <TableCell>{patient.name}</TableCell>
-                                <TableCell>{patient.email}</TableCell>
-                                {/* Add more cells as needed */}
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </div>
-            <AddHealthRecords patientID={patientID} />
+          <h2>Uploaded Files:</h2>
+          <ul>
+            {files.map((file, index) => (
+              <li key={index}>
+                <a href={`http://localhost:8000/uploads/patient_documents/${file}`} target="_blank" rel="noopener noreferrer">
+                  {file}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2>Medical History:</h2>
+          <ul>
+            {medicalHistory.map((historyItem, index) => (
+              <li key={index}>
+                {historyItem}
+              </li>
+            ))}
+          </ul>
         </div>
-    );
-}
+      )}
+
+      <AddHealthRecords patientID={patientID} />
+    </div>
+  );
+};
 
 export default SelectPatient;
