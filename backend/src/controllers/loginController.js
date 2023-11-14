@@ -2,6 +2,8 @@ const Admin = require('../model/Admin');
 const Doctor = require('../model/Doctor');
 const PatientModel = require('../model/Patient'); 
 const UserModel = require('../model/User');
+const bcrypt = require('bcrypt');
+
 
 const checkLogin = async (req, res) => {
     const { username, password } = req.body;
@@ -12,7 +14,13 @@ const checkLogin = async (req, res) => {
 
         if (user) {
             userType = user.userType;
-console.log();
+            console.log();
+            const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+            if (!isPasswordCorrect) {
+                return res.status(401).json({ message: 'Invalid credentials' });
+            }
+
             if (userType === "Admin") {
                 const admin = await Admin.findOne({ userData: user._id });
                 if (admin) {

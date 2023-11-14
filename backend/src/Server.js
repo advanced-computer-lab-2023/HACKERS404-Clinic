@@ -41,11 +41,7 @@ const {addFamilyMember,
   createCheckoutSessionForFamily,
   getUploadedFiles,
   deleteUploadedFile,
-  purchasePackageWithWallet,
-  createCheckoutSessionForPackage,
-  viewuploadeddocuments,
-  viewSubscribedPackages} = require("./routes/PatientController");
-  
+  viewuploadeddocuments} = require("./routes/PatientController");
 const {filterAppointmentsByDateOrStatusDoctor,
   createDoctor,
   selectPatient,
@@ -66,8 +62,7 @@ const {filterAppointmentsByDateOrStatusDoctor,
 const { createSubscription,
   getSubscription,
   updateSubscription,
-  deleteSubscription,
-  cancelSubscription } = require('./routes/Subcriptions-API');
+  deleteSubscription } = require('./routes/Subcriptions-API');
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -116,6 +111,9 @@ let clinicDB = mongoose.connection.useDb("Clinic").db;
 app.get("/home", async (req, res) => {
   res.status(200).send("Everything is Here");
 });
+const doctorRoute = require('./routes/doctorRoutes');
+app.use('/api/doctor', doctorRoute);
+
 
 app.get("/api/adminstrator/doctors", getDoctors);
 app.post("/api/administrator/health-packages", addHealthPackage);
@@ -139,7 +137,6 @@ app.post("/patient/create-checkout-session", createCheckoutSession);
 app.post("/patient/create-checkout-session-for-family", createCheckoutSessionForFamily);
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
-app.post("/api/Doctor/register",createDoctor);
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
 app.get("/patient/viewHealthRecords/:patientID",viewHealthRecords);
 app.post("/doctor/makePrescription/:patientID/:doctorID", makePrescription);
@@ -174,13 +171,11 @@ app.use(session({
 const loginRoute = require('./routes/login');
 const adminDashboardRoute = require('./routes/Admindashboard'); 
 const patientRoute = require('./routes/patientRoutes');
-const doctorRoute = require('./routes/doctorRoutes');
 const otpRoutes = require('./routes/request-otp');
 
 app.use('/login', loginRoute);
 app.use('/Admindashboard', adminDashboardRoute); 
 app.use('/api/patient', patientRoute);
-app.use('/api/doctor', doctorRoute);
 app.use('/routes/request-otp', otpRoutes);
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
@@ -204,10 +199,3 @@ app.get('/logout', (req, res) => {
   });
 });
 
-
-app.post('/patient/purchasePackage/:patientID/:packageID', purchasePackageWithWallet);
-app.post('/patient/create-checkout-session-for-package', createCheckoutSessionForPackage);
-
-app.get('/patient/viewSubscribedPackages/:patientID', viewSubscribedPackages);
-
-app.post('/patient/cancelSubscription', cancelSubscription);

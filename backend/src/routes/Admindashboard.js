@@ -4,10 +4,15 @@ const Admin = require('../model/Admin');
 const Doctor = require('../model/Doctor'); 
 const PatientModel = require('../model/Patient');
 const User = require('../model/User');
+const bcrypt = require('bcrypt');
+
 
 router.post('/add-admin', async (req, res) => {
     try {
         const { username, password, email } = req.body;
+        const salt = await bcrypt.genSalt();
+        const hashedPassword = await bcrypt.hash(password, salt);
+   
 
         // Check for existing username or email
         const existingAdmin = await Admin.findOne({ $or: [{ username }, { email }] });
@@ -21,17 +26,19 @@ router.post('/add-admin', async (req, res) => {
 
         // Create a new user with userType set to 'Admin'
         const newUser = await UserModel.create({
-            username,
-            password,
-            email,
+            username: username,
+            password: hashedPassword,
+            email: email,
             userType: "Admin"
         });
 
         // Create a new admin with the user's ID and other data
         const admin = await Admin.create({
-            userData: newUser._id,
-            email,
-            ...req.body,
+            username: username,
+            password: hashedPassword,
+            email: email,
+            userData: newUser._id
+            
         });
 
         // Now you can use the newly created user and admin as needed

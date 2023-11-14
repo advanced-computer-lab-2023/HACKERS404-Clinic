@@ -4,6 +4,8 @@ const DoctorModel = require("../model/Doctor");
 const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
 const {default:mongoose} = require("mongoose");
+const bcrypt = require('bcrypt');
+
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
 
@@ -213,9 +215,9 @@ const changePassword = async (req, res) => {
 
  const createDoctor = async (req, res) => {
    try {
-      if (!req.body.username || !req.body.password) {
-         return res.status(400).json({ error: 'Username and password are required' });
-     }
+     
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(req.body.password, salt);
      
        const existingEntity = await DoctorModel.findOne({ username: req.body.username });
        if (existingEntity) {
@@ -224,13 +226,21 @@ const changePassword = async (req, res) => {
 
        const newUser = await UserModel.create({
            username: req.body.username,
-           password: req.body.password,
+           password: hashedPassword,
            userType: "Doctor"
        });
 
        const doctor = await DoctorModel.create({
            userData: newUser._id,
-           ...req.body,
+           username: req.body.username,
+           name: req.body.name,
+           email: req.body.email,
+           password: hashedPassword,
+           dateOfBirth: req.body.dateOfBirth,
+           hourlyRate: req.body.hourlyRate,
+           specialty: req.body.specialty,
+           affiliation: req.body.affiliation,
+           educationBackground: req.body.educationBackground,
            idDocument: req.files.idDocument[0].path,
            medicalLicense: req.files.medicalLicense[0].path,
            medicalDegree: req.files.medicalDegree[0].path
