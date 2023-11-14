@@ -5,6 +5,7 @@ const DoctorModel = require("../model/Doctor.js");
 const PrescritptionModel = require("../model/Prescription.js");
 const UserModel = require("../model/User.js");
 const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
+const HealthPackage = require('../model/HealthPackage');
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 const fs = require('fs');
@@ -499,7 +500,7 @@ catch(error){
     console.error(error);
        res.status(500).json({ error: "Failed to find patient." });
 }
-}
+};
 
 const changePasswordforpatient = async (req, res) => {
     try {
@@ -540,8 +541,50 @@ const changePasswordforpatient = async (req, res) => {
        res.status(500).json({ error: "Failed to update user(s)." });
     }
  };
- 
- const viewuploadeddocuments = async (req, res) => {
+ const purchasePackageWithWallet = async(req, res) => {
+    try{
+        const {patientID, packageID} = req.params;
+        const Patient = await PatientModel.findById(patientID);
+        const healthPackage = await HealthPackage.findById(packageID); // renamed variable
+        if(Patient.walletBalance < healthPackage.price){ // use renamed variable
+            return res.status(400).json({message: "Not Enough Balance In The Wallet"});
+        }
+        Patient.walletBalance -= parseInt(healthPackage.price); // use renamed variable
+        Patient.save();
+        res.status(200).json({message: `Successfully Purchased the Health Package with ID ${healthPackage._id}.`}); // use renamed variable
+    }catch(error){
+        console.log(error.message);
+        res.status(400).json({message: error.message});
+    }
+}
+
+const createCheckoutSessionForPackage = async (req, res) => {
+  try {
+    const {patientID, packageID} = req.body;
+    const healthPackage = await HealthPackage.findById(packageID);
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      mode: 'payment',
+      line_items: [{
+        price_data: {
+          currency: 'egp',
+          product_data: {
+            name: `Health Package ${healthPackage.name}`
+          },
+          unit_amount: healthPackage.price * 100
+        },
+        quantity: 1
+      }],
+      success_url: `http://localhost:3000/patient-dashboard/${patientID}/success?healthPackageID=${packageID}`,
+      cancel_url: `http://localhost:3000/patient-dashboard/${patientID}`,
+    });
+    res.status(200).json({url: session.url});
+  } catch (error) {
+    console.log(error.message);
+    res.status(400).json(error);
+  }
+};
+const viewuploadeddocuments = async (req, res) => {
     try {
         const { patientID } = req.params;
         const patientDocumentsFolder = path.join(__dirname, '../../uploads/patient_documents');
@@ -593,5 +636,7 @@ module.exports = {
     createCheckoutSessionForFamily,
     getUploadedFiles,
     deleteUploadedFile,
+    purchasePackageWithWallet,
+    createCheckoutSessionForPackage,
     viewuploadeddocuments
 }

@@ -16,7 +16,7 @@ function HealthPackges() {
 
   const fetchHealthPackges = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/administrator/health-packages');
+      const response = await axios.get('http://localhost:8000/api/view-health-packages');
       setHealthPackges(response.data);
     } catch (err) {
       setError('Error fetching HealthPackges data');

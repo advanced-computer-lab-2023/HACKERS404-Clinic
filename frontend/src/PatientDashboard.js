@@ -99,13 +99,6 @@
                     <br/><br/>
                     <label>Wallet Balance: {balance} EGP</label>
                 </Container>
-               
-        <Typography variant="h6" style={{ flexGrow: 1 }}>
-            Welcome to the Admin Dashboard
-        </Typography>
-        <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
-            Logout
-        </Button>
 
                 <div>
                     <HealthPackagesList />
