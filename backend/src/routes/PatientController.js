@@ -1,4 +1,5 @@
 const PatientModel = require("../model/Patient.js");
+const SubscriptionModel = require('../model/Subscription.js');
 const FamilyMemberModel = require("../model/FamilyMember.js");
 const AppointmentModel = require("../model/Appointment.js");
 const DoctorModel = require("../model/Doctor.js");
@@ -608,6 +609,29 @@ const viewuploadeddocuments = async (req, res) => {
       }
 };
 
+    
+    const viewSubscribedPackages = async (req, res) => {
+        try {
+            const { patientID } = req.params;
+            const subscriptions = await SubscriptionModel.find({ patientID });
+            
+            const healthPackages = await Promise.all(subscriptions.map(async (subscription) => {
+                const healthPackage = await HealthPackage.findById(subscription.healthPackageID);
+                return healthPackage;
+            }));
+
+            const filteredPackages = healthPackages.filter((package) => package !== null);
+
+            // Get the last (latest) health package
+            const latestPackage = filteredPackages[filteredPackages.length - 1];
+
+            res.status(200).json(latestPackage);
+        } catch (error) {
+            res.status(400).json({ message: error.message });
+        }
+    };
+
+
 
 
 
@@ -638,5 +662,6 @@ module.exports = {
     deleteUploadedFile,
     purchasePackageWithWallet,
     createCheckoutSessionForPackage,
-    viewuploadeddocuments
+    viewuploadeddocuments,
+    viewSubscribedPackages
 }
