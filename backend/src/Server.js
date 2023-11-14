@@ -38,8 +38,13 @@ const {addFamilyMember,
   makeAppointmentForFamilyWithWallet,
   createCheckoutSessionForFamily,
   getUploadedFiles,
-  deleteUploadedFile,
-  viewuploadeddocuments} = require("./routes/PatientController");
+  deleteUploadedFile, 
+  purchasePackageWithWallet,
+  createCheckoutSessionForPackage,
+  viewuploadeddocuments,
+  viewSubscribedPackages
+} = require("./routes/PatientController");
+  
 const {filterAppointmentsByDateOrStatusDoctor,
   selectPatient,
   updateDoctorInfo,
@@ -59,7 +64,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
 const { createSubscription,
   getSubscription,
   updateSubscription,
-  deleteSubscription } = require('./routes/Subcriptions-API');
+  deleteSubscription,
+  cancelSubscription } = require('./routes/Subcriptions-API');
 
 mongoose.set('strictQuery', false);
 require("dotenv").config();
@@ -184,6 +190,13 @@ app.post('/api/subscriptions', createSubscription);
 app.get('/api/subscriptions/:id', getSubscription);
 app.put('/api/subscriptions/:id', updateSubscription);
 app.delete('/api/subscriptions/:id', deleteSubscription);
+
+
+app.post('/patient/purchasePackage/:patientID/:packageID', purchasePackageWithWallet);
+app.post('/patient/create-checkout-session-for-package', createCheckoutSessionForPackage);
+app.get('/patient/viewSubscribedPackages/:patientID', viewSubscribedPackages);
+app.post('/patient/cancelSubscription', cancelSubscription);
+
 app.get('/logout', (req, res) => {
   req.session.destroy(err => {
     if (err) {
