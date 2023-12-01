@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const HealthPackage = require('../model/HealthPackage');
 const User = require("../model/User.js");
 const Admin = require("../model/Admin.js");
+const bcrypt = require('bcrypt');
 const getDoctors = async (req, res) => {
     try {
         const filter = {};
@@ -107,12 +108,14 @@ const getHealthPackages = async (req, res) => {
 const changePasswordforadmin = async (req, res) => {
     const { email, password } = req.body;
     const lowerCaseEmail = email.toLowerCase();
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(password, salt);
 
     try {
         // Update password in Admin model
         const updatedAdmin = await Admin.findOneAndUpdate(
             { email: lowerCaseEmail }, 
-            { password: password },
+            { password: hashedPassword },
             { new: true }
         );
 
@@ -124,7 +127,7 @@ const changePasswordforadmin = async (req, res) => {
         // Update password in User model
         const updatedUser = await User.findOneAndUpdate(
             { _id: updatedAdmin.userData },
-            { password: password },
+            { password: hashedPassword },
             { new: true }
         );
 

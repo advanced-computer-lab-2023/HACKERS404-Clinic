@@ -15,7 +15,7 @@ function ResetPassword() {
   const verifyOtp = async (event) => {
     event.preventDefault(); // Prevent default form submission
     try {
-      const response = await axios.post('http://localhost:8000/reset-password/verify-otp', { email, otp });
+      const response = await axios.post('http://localhost:8000/api/resetpassword/verify-otp', { email, otp });
       if (response.data.success) {
         setOtpVerified(true);
         setError('');
@@ -36,7 +36,7 @@ function ResetPassword() {
     }
     
     try {
-      const response = await axios.post('http://localhost:8000/reset-password/reset-password', {
+      const response = await axios.post('http://localhost:8000/api/resetpassword/reset-password', {
         email,
         password: newPassword,
         resetToken: tempToken,

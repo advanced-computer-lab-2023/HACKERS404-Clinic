@@ -169,15 +169,16 @@ app.use(session({
 
 
 const loginRoute = require('./routes/login');
-const adminDashboardRoute = require('./routes/Admindashboard'); 
 const patientRoute = require('./routes/patientRoutes');
 const doctorRoute = require('./routes/doctorRoutes');
 const otpRoutes = require('./routes/request-otp');
+const resetpassword = require('./routes/reset-password');
 
 app.use('/login', loginRoute);
-app.use('/Admindashboard', adminDashboardRoute); 
 app.use('/api/patient', patientRoute);
 app.use('/api/doctor', doctorRoute);
+app.use('/api/resetpassword', resetpassword);
+
 app.use('/routes/request-otp', otpRoutes);
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 

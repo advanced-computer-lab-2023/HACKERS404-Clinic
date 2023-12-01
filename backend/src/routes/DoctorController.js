@@ -144,7 +144,8 @@ const changePassword = async (req, res) => {
       const { doctorID } = req.params;       
       const { password } = req.body;  
       const doctor = await DoctorModel.findById(doctorID);
-      
+      const salt = await bcrypt.genSalt();
+
       // Check if the doctor is found
       if (!doctor) {
          return res.status(404).json({ message: 'Doctor not found' });
@@ -160,8 +161,9 @@ const changePassword = async (req, res) => {
       if (!/(?=.*[A-Z])(?=.*\d)/.test(password)) {
          return res.status(400).json({ message: 'Password must contain at least one capital letter and one number' });
       }
+      const hashedPassword = await bcrypt.hash(password, salt);
 
-      updatedFields.password = password;
+      updatedFields.password = hashedPassword;
 
       const doctorUser = await DoctorModel.findByIdAndUpdate(doctorID, updatedFields, { new: true });
 
@@ -368,4 +370,3 @@ module.exports = {
     getWalletBalanceDoctor,
     followupappointment
 }
-

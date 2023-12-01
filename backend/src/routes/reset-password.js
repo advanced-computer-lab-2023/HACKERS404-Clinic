@@ -5,6 +5,8 @@ const router = express.Router();
 const Doctor = require('../model/Doctor');
 const Patient = require('../model/Patient');
 const Admin = require('../model/Admin');
+const bcrypt = require('bcrypt');
+
 
 const generateInsecureToken = () => {
   const crypto = require('crypto');
@@ -48,22 +50,26 @@ router.post('/reset-password', async (req, res) => {
     let userType;
     let userId;
 
+    
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(password, salt);
+
     if (adminAccount) {
-      await Admin.updateOne({ email: lowerCaseEmail }, { password: password });
+      await Admin.updateOne({ email: lowerCaseEmail }, { password: hashedPassword });
       
       // Assuming 'userData' is the field in Admin model that refers to User model
-      await User.updateOne({ _id: adminAccount.userData }, { password: password });
+      await User.updateOne({ _id: adminAccount.userData }, { password: hashedPassword });
 
       userType = 'Admin';
       userId = adminAccount._id;
     } else if (doctorAccount || patientAccount) {
       const roleAccount = doctorAccount || patientAccount;
       const roleUpdate = roleAccount instanceof Doctor ? 
-        Doctor.updateOne({ email: lowerCaseEmail }, { password: password }) : 
-        Patient.updateOne({ email: lowerCaseEmail }, { password: password });
+        Doctor.updateOne({ email: lowerCaseEmail }, { password: hashedPassword }) : 
+        Patient.updateOne({ email: lowerCaseEmail }, { password: hashedPassword });
       await roleUpdate;
 
-      await User.updateOne({ username: roleAccount.username }, { password: password });
+      await User.updateOne({ username: roleAccount.username }, { password: hashedPassword });
 
       userType = roleAccount instanceof Doctor ? 'Doctor' : 'Patient';
       userId = roleAccount._id;
