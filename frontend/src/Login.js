@@ -47,10 +47,10 @@ function Login() {
                         navigate(`/AdminDashboard`);
                         break;
                     case 'Doctor':
-                        navigate(`/doctor-dashboard/${response.data.ID}`);
+                        navigate(`/doctor-dashboard/${response.data.id2}`);
                         break;
                     case 'Patient':
-                        navigate(`/patient-dashboard/${response.data.ID}`);
+                        navigate(`/patient-dashboard/${response.data.id2}`);
                         break;
                     default:
                         setError({ message: 'Unknown user type', color: 'red' });

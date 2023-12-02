@@ -42,6 +42,10 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import ChangePasswordforadmin from './ChangePasswordforadmin';
   import PackageSuccess from './SelfPackageSuccess';
   import ViewUploadedDocuments from './View_HealthRecords';
+  import VideoCall from './Components/VideoCall';
+  import VideoCall2 from './Components/VideoCall2';
+
+
 
   export const AuthContext = createContext();
   export const AuthProvider = ({ children }) => {
@@ -86,6 +90,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
             <Route path="/register-doctor" element={<DoctorRegistration />} />
             <Route path="/register-patient-doctor" element={<PatientDoctorRegistration />} />
             <Route path="/" element={<Login />} />
+            <Route path="/patient-dashboard/:patientId/video" element={<VideoCall />} />
+            <Route path="/doctor-dashboard/:doctorId/video" element={<VideoCall2 />} />
             <Route path="/AdminDashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
             <Route path="/AdminDashboard/healthpackges" element={<HealthPackges />} />
             <Route path="/AdminDashboard/healthpackges/edit/:healthpackgesID" element={<HealthPackgesEdit />} />

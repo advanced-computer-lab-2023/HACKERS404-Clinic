@@ -23,6 +23,7 @@ function PatientDashboard() {
     const pathToLinkPatient = `/patient-dashboard/${patientID}/linkPatient`;
     const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
     const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
+    const VideioCall = `/patient-dashboard/${patientID}/video`;
     const [latestPackage, setLatestPackage] = useState(null);
     const [message, setMessage] = useState(null);
     const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
@@ -126,6 +127,9 @@ function PatientDashboard() {
                 </Button>
                 <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToChangePatientPassword}>
                     Change Password
+                </Button>
+                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={VideioCall}>
+                    Video Call
                 </Button>
                 <br/><br/>
                 <label>Wallet Balance: {balance} EGP</label>

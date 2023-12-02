@@ -1,10 +1,74 @@
+process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = 1;
+require("dotenv").config();
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 const session = require('express-session');
+const app = express(); // Initialize the Express app here
+const fetch = require("node-fetch");
 
+const logger = require("morgan");
+
+app.use(logger("dev"));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cors());
+
+const API_KEY = process.env.daily_API_KEY;
+
+const headers = {
+  Accept: "application/json",
+  "Content-Type": "application/json",
+  Authorization: "Bearer " + API_KEY,
+};
+
+const getRoom = (room) => {
+  return fetch(`https://api.daily.co/v1/rooms/${room}`, {
+    method: "GET",
+    headers,
+  })
+    .then((res) => res.json())
+    .then((json) => {
+      return json;
+    })
+    .catch((err) => console.error("error:" + err));
+};
+
+const createRoom = (room) => {
+  return fetch("https://api.daily.co/v1/rooms", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      name: room,
+      properties: {
+        enable_screenshare: true,
+        enable_chat: true,
+        start_video_off: true,
+        start_audio_off: false,
+        lang: "en",
+      },
+    }),
+  })
+    .then((res) => res.json())
+    .then((json) => {
+      return json;
+    })
+    .catch((err) => console.log("error:" + err));
+};
+
+app.get("/video-call/:id", async function (req, res) {
+  const roomId = req.params.id;
+
+  const room = await getRoom(roomId);
+  if (room.error) {
+    const newRoom = await createRoom(roomId);
+    res.status(200).send(newRoom);
+  } else {
+    res.status(200).send(room);
+  }
+});
 
 
 
@@ -68,7 +132,7 @@ const { createSubscription,
   cancelSubscription } = require('./routes/Subcriptions-API');
 
 mongoose.set('strictQuery', false);
-require("dotenv").config();
+
 
 const storage = multer.diskStorage({
   destination: async (req, file, cb) => {
@@ -92,11 +156,8 @@ const upload = multer({
 
 const MongoURI = process.env.MONGO_URI;
 
-const app = express(); // Initialize the Express app here
 const PORT = process.env.PORT || "8000";
 
-app.use(cors());
-app.use(express.json()); 
 
 mongoose.connect(MongoURI)
   .then(() => {

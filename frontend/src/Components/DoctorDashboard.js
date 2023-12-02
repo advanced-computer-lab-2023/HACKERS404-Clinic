@@ -19,6 +19,8 @@ function DoctorDashboard() {
     const navigate = useNavigate();
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
     const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
+    const VideioCall = `/doctor-dashboard/${doctorID}/video`;
+
 
     useEffect(() => {
         axios.get(`http://localhost:8000/doctor/getWalletBalance/${doctorID}`)
@@ -83,6 +85,9 @@ function DoctorDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                         Logout
+                    </Button>
+                    <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={VideioCall}>
+                    Video Call
                     </Button>
                 </Toolbar>
             </AppBar>

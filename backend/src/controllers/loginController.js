@@ -14,16 +14,20 @@ const checkLogin = async (req, res) => {
     }
 
     let specificUser = null;
+    let id2;
 
     switch (user.userType) {
       case 'Admin':
         specificUser = await Admin.findOne({ userData: user._id });
+        id2= specificUser._id;
         break;
       case 'Patient':
         specificUser = await PatientModel.findOne({ userData: user._id });
+        id2= specificUser._id;
         break;
       case 'Doctor':
         specificUser = await Doctor.findOne({ userData: user._id });
+        id2= specificUser._id;
         if (specificUser && specificUser.status === 'pending') {
           return res.status(401).json({ message: 'Your application to join the platform is pending' });
         } else if (specificUser && specificUser.status === 'rejected') {
@@ -35,8 +39,8 @@ const checkLogin = async (req, res) => {
     }
 
     if (specificUser && (await bcrypt.compare(password, user.password))) {
-      req.session.user = { id: user._id, userType: user.userType };
-      res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id });
+      req.session.user = { id: user._id, userType: user.userType, id2: id2};
+      res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id, id2: id2 });
     } else {
       res.status(401).json({ message: 'Invalid credentials' });
     }
