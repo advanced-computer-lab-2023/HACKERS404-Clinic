@@ -322,6 +322,36 @@ const addAvailableAppointments = async (req, res) => {
    }
 };
 
+const addPrescription = async(req,res)=>{
+   try {
+      const { patientID, doctorID } = req.params;
+      const { date, diagnosis, medication, filled } = req.body;
+        let existingPrescription = await PrescritptionModel.findOne({
+      patientID: patientID,
+        doctorID: doctorID,
+        diagnosis: diagnosis,
+      });
+  
+      if (existingPrescription) {
+        existingPrescription.medication.push(medication);
+      } else {
+        existingPrescription = await PrescritptionModel.create({
+          patientID: patientID,
+          doctorID: doctorID,
+          date: date,
+          diagnosis: diagnosis,
+          medication: medication, 
+          filled: filled,
+        });
+      }
+      const updatedPrescription = await existingPrescription.save();
+      res.status(201).json(updatedPrescription);
+    } catch (error) {
+      console.error(error);
+       res.status(500).json({ error: "Failed to add prescription" });
+    }
+}
+
 const followupappointment = async (req, res) => {
    try {
        const { appointmentID } = req.params;
@@ -368,5 +398,6 @@ module.exports = {
     addHealthRecords,
     addAvailableAppointments,
     getWalletBalanceDoctor,
-    followupappointment
+    followupappointment,
+    addPrescription
 }

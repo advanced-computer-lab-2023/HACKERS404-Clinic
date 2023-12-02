@@ -124,7 +124,9 @@ const {filterAppointmentsByDateOrStatusDoctor,
   addHealthRecords,
   addAvailableAppointments,
   getWalletBalanceDoctor,
-  followupappointment} = require("./routes/DoctorController");
+  followupappointment,
+  addPrescription} = require("./routes/DoctorController");
+
 const { createSubscription,
   getSubscription,
   updateSubscription,
@@ -220,6 +222,7 @@ app.put("/patient/changePasswordforpatient/:patientID",changePasswordforpatient)
 app.put("/Admin/changePasswordforadmin",changePasswordforadmin);
 app.put("/doctor/followupappointment/:appointmentID",followupappointment);
 app.get("/patient/viewuploadeddocuments/:patientID",viewuploadeddocuments);
+app.post("/doctor/addPrescription/:patientID/:doctorID",addPrescription);
 
 app.use(session({
   secret: 'none',   

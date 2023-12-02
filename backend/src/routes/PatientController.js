@@ -11,6 +11,8 @@ const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 const fs = require('fs');
 const path = require('path');
+const bcrypt = require('bcrypt');
+
 
 require('dotenv').config();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -507,6 +509,8 @@ const changePasswordforpatient = async (req, res) => {
     try {
        const { patientID } = req.params;
        const { password } = req.body;
+       const salt = await bcrypt.genSalt();
+
        const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
  
        if (!passwordRegex.test(password)) {
@@ -522,9 +526,11 @@ const changePasswordforpatient = async (req, res) => {
        const userID = patient.userData;
  
        const updatedFields = {};
- 
+       
        if (password) {
-          updatedFields.password = password;
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+          updatedFields.password = hashedPassword;
        }
 
        const patientUser = await PatientModel.findByIdAndUpdate(patientID, updatedFields, { new: true });

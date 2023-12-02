@@ -9,6 +9,29 @@ const SelectPatient = () => {
   const [medicalHistory, setMedicalHistory] = useState([]);
   const [error, setError] = useState(null);
   const { doctorID, patientID } = useParams();
+  const [formData, setFormData] = useState({
+    date: '',
+    diagnosis: '',
+    medication: '',
+    filled: true,
+  });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await axios.post(`http://localhost:8000/doctor/addPrescription/${patientID}/${doctorID}`, 
+        formData
+      );  
+      console.log('Prescription created:', data);
+      
+    } catch (error) {
+      console.error('Error creating prescription:', error);
+     
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -58,6 +81,56 @@ const SelectPatient = () => {
       )}
 
       <AddHealthRecords patientID={patientID} />
+      <form onSubmit={handleSubmit}>
+      <h2>Add Prescription</h2>
+      <label>
+        Date:
+        <input
+          type="date"
+          name="date"
+          value={formData.date}
+          onChange={handleChange}
+          required
+        />
+      </label>
+      <br />
+      <label>
+        Diagnosis:
+        <input
+          type="text"
+          name="diagnosis"
+          value={formData.diagnosis}
+          onChange={handleChange}
+          required
+        />
+      </label>
+      <br />
+      <label>
+        Medication:
+        <input
+          type="text"
+          name="medication"
+          value={formData.medication}
+          onChange={handleChange}
+          required
+        />
+      </label>
+      <br />
+      <label>
+        Filled:
+        <select
+          name="filled"
+          value={formData.filled}
+          onChange={handleChange}
+          required
+        >
+          <option value={true}>True</option>
+          <option value={false}>False</option>
+        </select>
+      </label>
+      <br />
+      <button type="submit">Submit Prescription</button>
+    </form>
     </div>
   );
 };

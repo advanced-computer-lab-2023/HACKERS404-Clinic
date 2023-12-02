@@ -67,7 +67,7 @@
   walletBalance: {
     type: Number,
     required: false,
-    default: 0
+    default: 10000
   }
   }, { timestamps: true });
 

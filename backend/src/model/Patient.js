@@ -64,7 +64,7 @@ const patientSchema = new Schema({
     walletBalance: {
         type: Number,
         required: false,
-        default: 0
+        default: 10000
     }
 });
 

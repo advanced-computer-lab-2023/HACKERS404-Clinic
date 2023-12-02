@@ -78,6 +78,30 @@ function ViewAppointmentsDoctor() {
             console.log('Error saving follow-up:', error);
         }
     };
+    const handleReschedule = (appointment) => {
+        setSelectedAppointment(appointment);
+    };
+
+    const handleCloseReschedule = () => {
+        setSelectedAppointment(null);
+        setFollowUpDate('');
+    };
+
+    const handleReschuleDateChange = (event) => {
+        setFollowUpDate(event.target.value);
+    };
+
+    const handleSavereschedule = async () => {
+        try {
+            await axios.put(`http://localhost:8000/doctor/followupappointment/${selectedAppointment._id}`, {
+                date: followUpDate,
+            });
+            setSelectedAppointment(null);
+            setFollowUpDate('');
+        } catch (error) {
+            console.log('Error saving follow-up:', error);
+        }
+    };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
         if (statusFilter && !appointment.status.includes(statusFilter)) {
@@ -159,8 +183,8 @@ function ViewAppointmentsDoctor() {
                 </Button>
             </div>
             <div>
-                <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
-                    Postpone Appointment
+                <Button color="primary" component={RouterLink} onClick={() => handleFollowUp(appointment)}>
+                    Reschedule Appointment
                 </Button>
             </div>
             <div>
@@ -198,6 +222,26 @@ function ViewAppointmentsDoctor() {
                         Cancel
                     </Button>
                     <Button onClick={handleSaveFollowUp} color="primary">
+                        Save
+                    </Button>
+                </DialogActions>
+            </Dialog>
+            <Dialog open={!!selectedAppointment} onClose={handleCloseReschedule}>
+                <DialogTitle>Reschedule Date</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="Reschedule Date"
+                        variant="outlined"
+                        type="datetime-local"
+                        value={followUpDate}
+                        onChange={handleReschuleDateChange}
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleCloseReschedule} color="primary">
+                        Cancel
+                    </Button>
+                    <Button onClick={handleSavereschedule} color="primary">
                         Save
                     </Button>
                 </DialogActions>
