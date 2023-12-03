@@ -475,6 +475,9 @@ const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
             }else if(patient.healthPackage === "Platinum"){
                 sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.8;
             }
+            else{
+                sessionPrice=340;
+            }
             const doctorDetails = {
                 name: allDoctors[i].name,
                 specialty: allDoctors[i].specialty,
