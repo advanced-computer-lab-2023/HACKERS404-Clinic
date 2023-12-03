@@ -103,17 +103,48 @@ const getPatientDoctorAppointments = async (req, res) => {
     }
 };
 
-const cancelAppointmentDoctor = async (req, res) =>{
-   try{
-       const {appointmentID} = req.params;
+const cancelAppointmentDoctor = async (req, res) => {
+   try {
+       const { appointmentID } = req.params;
        const appointment = await AppointmentModel.findById(appointmentID);
-       appointment.status = "Cancelled";
-       appointment.save();
+
+       if (!appointment) {
+           return res.status(404).json({ error: "Appointment not found" });
+       }
+
+       const patientID = appointment.patientID;
+       const doctorID = appointment.doctorID;
+       const findpatient = await PatientModel.findById(patientID);
+       const finddoctor = await DoctorModel.findById(doctorID);
+
+       if (!findpatient || !finddoctor) {
+           return res.status(404).json({ error: "Patient or Doctor not found" });
+       }
+       if (findpatient.healthPackage === "Silver") {
+         findpatient.walletBalance += parseInt((finddoctor.hourlyRate * 1.1) - (finddoctor.hourlyRate * 1.1 * 0.4));
+     } else if (findpatient.healthPackage === "Gold") {
+         findpatient.walletBalance += parseInt((finddoctor.hourlyRate * 1.1) - (finddoctor.hourlyRate * 1.1 * 0.6));
+     } else if (findpatient.healthPackage === "Platinum") {
+         findpatient.walletBalance += parseInt((finddoctor.hourlyRate * 1.1) - (finddoctor.hourlyRate * 1.1 * 0.8));
+     } else {
+         findpatient.walletBalance += 340;
+     }
+    
+     await findpatient.save();
+     appointment.status = "Cancelled";
+     await appointment.save();
+
+       console.log("Updated patient:", findpatient);
+       console.log("Updated doctor:", finddoctor);
+
        res.status(200).json(appointment);
-   }catch(error){
-       res.status(400).send(error);
+   } catch (error) {
+       console.error(error);
+       res.status(500).send("Internal Server Error");
    }
 };
+
+
 
 const postponeAppointmentDoctor = async (req, res) =>{
    try{
