@@ -295,13 +295,14 @@ const getAppointmentsPatient = async(req, res) => {
             const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
             const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
             const appoin = {
-                _id: allAppointments[i]._id,
+                _id: allAppointments[i]._id,    
                 patientName: PatientName,
                 doctorName: DoctorName,
                 date: allAppointments[i].date,
                 onSite: allAppointments[i].onSite,
                 location: allAppointments[i].location,
-                status: allAppointments[i].status
+                status: allAppointments[i].status,
+                type: allAppointments[i].type // Add the type field here
             };
             result.push(appoin);
         }
@@ -640,7 +641,34 @@ const viewuploadeddocuments = async (req, res) => {
         }
     };
 
-
+    const requestFollowUpAppointment = async (req, res) => {
+        try {
+            const { appointmentID } = req.params;
+            const { date } = req.body;
+    
+            const originalAppointment = await AppointmentModel.findById(appointmentID);
+    
+            if (!originalAppointment) {
+                console.error('Appointment not found');
+                return res.status(404).json({ error: "Appointment not found" });
+            }
+    
+            const followUpAppointment = new AppointmentModel({
+                doctorID: originalAppointment.doctorID,
+                patientID: originalAppointment.patientID,
+                date: new Date(date),
+                location: "Same Location (Follow-Up Appointment)",
+                type: 'Follow Up'
+            });
+    
+            await followUpAppointment.save();
+    
+            res.status(200).json(followUpAppointment);
+        } catch (error) {
+            console.error(`Error: ${error}`);
+            res.status(500).json({ error: "Failed to request follow-up appointment" });
+        }
+    };
 
 
 
@@ -672,5 +700,6 @@ module.exports = {
     purchasePackageWithWallet,
     createCheckoutSessionForPackage,
     viewuploadeddocuments,
-    viewSubscribedPackages
+    viewSubscribedPackages,
+    requestFollowUpAppointment
 }

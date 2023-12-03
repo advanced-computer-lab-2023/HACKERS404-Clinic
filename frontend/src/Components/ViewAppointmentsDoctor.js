@@ -15,7 +15,8 @@ function ViewAppointmentsDoctor() {
         axios
             .get(`http://localhost:8000/doctor/viewAppointments/${doctorID}`)
             .then((response) => {
-                setAppointments(response.data);
+                const regularAppointments = response.data.filter(appointment => appointment.type === 'Appointment');
+                setAppointments(regularAppointments);
             })
             .catch((error) => {
                 console.error('Error fetching doctor data:', error);

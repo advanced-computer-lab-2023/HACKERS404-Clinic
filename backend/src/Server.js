@@ -107,7 +107,8 @@ const {addFamilyMember,
   purchasePackageWithWallet,
   createCheckoutSessionForPackage,
   viewuploadeddocuments,
-  viewSubscribedPackages
+  viewSubscribedPackages,
+  requestFollowUpAppointment
 } = require("./routes/PatientController");
   
 const {filterAppointmentsByDateOrStatusDoctor,
@@ -126,7 +127,9 @@ const {filterAppointmentsByDateOrStatusDoctor,
   addAvailableAppointments,
   getWalletBalanceDoctor,
   followupappointment,
-  addPrescription} = require("./routes/DoctorController");
+  addPrescription,
+  acceptFollowUp,
+  revokeFollowUp} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
@@ -282,3 +285,8 @@ app.post('/patient/create-checkout-session-for-package', createCheckoutSessionFo
 app.get('/patient/viewSubscribedPackages/:patientID', viewSubscribedPackages);
 
 app.post('/patient/cancelSubscription', cancelSubscription);
+
+app.put('/patient/requestFollowUpAppointment/:appointmentID', requestFollowUpAppointment);
+
+app.put("/doctor/acceptFollowUp/:appointmentID", acceptFollowUp);
+app.put("/doctor/revokeFollowUp/:appointmentID", revokeFollowUp);

@@ -1,7 +1,6 @@
-
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField } from '@mui/material';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
 function ViewAppointmentsPatient() {
@@ -9,12 +8,15 @@ function ViewAppointmentsPatient() {
     const [statusFilter, setStatusFilter] = useState('');
     const [dateFilter, setDateFilter] = useState('');
     const { patientID } = useParams();
+    const [followUpDate, setFollowUpDate] = useState('');
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
 
     useEffect(() => {
         axios
             .get(`http://localhost:8000/patient/viewAppointments/${patientID}`)
             .then((response) => {
                 setAppointments(response.data);
+                console.log(response.data); // Log the data here
             })
             .catch((error) => {
                 console.error('Error fetching doctor data:', error);
@@ -44,6 +46,26 @@ function ViewAppointmentsPatient() {
             //
         }
     }
+
+    const handleFollowUp = (appointment) => {
+        setSelectedAppointment(appointment);
+    };
+
+    const handleFollowUpDateChange = (event) => {
+        setFollowUpDate(event.target.value);
+    };
+
+    const handleSaveFollowUp = async () => {
+        try {
+            await axios.put(`http://localhost:8000/patient/requestFollowUpAppointment/${selectedAppointment._id}`, {
+                date: followUpDate,
+            });
+            setSelectedAppointment(null);
+            setFollowUpDate('');
+        } catch (error) {
+            console.log('Error requesting follow-up:', error);
+        }
+    };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
         if (statusFilter && !appointment.status.includes(statusFilter)) {
@@ -100,6 +122,12 @@ function ViewAppointmentsPatient() {
                             <TableCell>
                                 <b>Status</b>
                             </TableCell>
+                            <TableCell>
+                                <b>Type</b>
+                            </TableCell>
+                            <TableCell colSpan={3} align="center">
+                                <b>Actions</b>
+                            </TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -111,6 +139,7 @@ function ViewAppointmentsPatient() {
                                 <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
                                 <TableCell>{appointment.location}</TableCell>
                                 <TableCell>{appointment.status}</TableCell>
+                                <TableCell>{appointment.type}</TableCell>
                                 <TableCell>
                                     {(appointment.status == "Cancelled")? "-" :
                                     <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
@@ -119,18 +148,44 @@ function ViewAppointmentsPatient() {
                                 </TableCell>
                                 <TableCell>
                                     {(appointment.status == "Postponed" || appointment.status == "Cancelled")? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
+                                        <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
                                         Postpone Appointment
                                     </Button>}
+                                </TableCell>
+                                <TableCell>
+                                {appointment.status === 'Completed' && (
+                                    <Button onClick={() => handleFollowUp(appointment)}>
+                                        Request Follow Up
+                                    </Button>
+                                )}
                                 </TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
                 </Table>
             </div>
+            <Dialog open={!!selectedAppointment} onClose={() => setSelectedAppointment(null)}>
+                <DialogTitle>Follow-Up Date</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="Follow-Up Date"
+                        variant="outlined"
+                        type="date"
+                        value={followUpDate}
+                        onChange={handleFollowUpDateChange}
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => setSelectedAppointment(null)} color="primary">
+                        Cancel
+                    </Button>
+                    <Button onClick={handleSaveFollowUp} color="primary">
+                        Save
+                    </Button>
+                </DialogActions>
+            </Dialog>
         </div>
-        
     );
-}
-
-export default ViewAppointmentsPatient;
+                                }
+                                
+                                export default ViewAppointmentsPatient;

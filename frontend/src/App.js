@@ -44,6 +44,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import ViewUploadedDocuments from './View_HealthRecords';
   import VideoCall from './Components/VideoCall';
   import VideoCall2 from './Components/VideoCall2';
+  import ViewFollowUpRequestsDoctor from './ViewFollowUpRequestsDoctor';
 
 
 
@@ -128,6 +129,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
             <Route path="/AdminDashboard/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
             <Route path="/patient-dashboard/:patientID/success" element={<PackageSuccess />} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
+            <Route path="/doctor/:doctorID/follow-up-requests" element={<ViewFollowUpRequestsDoctor />} />
           </Routes>
 
           </AuthProvider>

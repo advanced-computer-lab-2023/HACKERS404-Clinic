@@ -20,6 +20,7 @@ function DoctorDashboard() {
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
     const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
     const VideioCall = `/doctor-dashboard/${doctorID}/video`;
+    const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
 
 
     useEffect(() => {
@@ -76,6 +77,9 @@ function DoctorDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
                         View Appointments
+                    </Button>
+                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ViewFollowUpRequests}>
+                        View Follow-Up Requests
                     </Button>
                     <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={AddAvailableAppointments}>
                         Add Available Appointments

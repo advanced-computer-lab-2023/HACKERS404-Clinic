@@ -87,14 +87,15 @@ const getPatientDoctorAppointments = async (req, res) => {
             const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
             const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
             const appoin = {
-                _id: allAppointments[i]._id,
-                patientName: PatientName,
-                doctorName: DoctorName,
-                date: allAppointments[i].date,
-                onSite: allAppointments[i].onSite,
-                location: allAppointments[i].location,
-                status: allAppointments[i].status
-            };
+               _id: allAppointments[i]._id,
+               patientName: PatientName,
+               doctorName: DoctorName,
+               date: allAppointments[i].date,
+               onSite: allAppointments[i].onSite,
+               location: allAppointments[i].location,
+               status: allAppointments[i].status,
+               type: allAppointments[i].type 
+           };
             result.push(appoin);
         }
         res.status(200).json(result);
@@ -408,7 +409,51 @@ const followupappointment = async (req, res) => {
 };
 
 
+const acceptFollowUp = async (req, res) => {
+   try {
+       const { appointmentID } = req.params;
+       const appointment = await AppointmentModel.findById(appointmentID);
 
+       if (!appointment) {
+           return res.status(404).json({ error: "Appointment not found" });
+       }
+
+       if (appointment.type !== 'Follow Up') {
+           return res.status(400).json({ error: "Not a follow-up appointment" });
+       }
+       appointment.status = 'Pending'
+       appointment.type = 'Appointment'; // Change the type to 'Appointment'
+       await appointment.save();
+
+       res.status(200).json(appointment);
+   } catch (error) {
+       console.error(error);
+       res.status(500).json({ error: "Failed to accept follow-up request" });
+   }
+};
+
+const revokeFollowUp = async (req, res) => {
+   try {
+       const { appointmentID } = req.params;
+       const appointment = await AppointmentModel.findById(appointmentID);
+
+       if (!appointment) {
+           return res.status(404).json({ error: "Appointment not found" });
+       }
+
+       if (appointment.type !== 'Follow Up') {
+           return res.status(400).json({ error: "Not a follow-up appointment" });
+       }
+
+       appointment.status = 'Rejected'; // Change the status to 'Rejected'
+       await appointment.save();
+
+       res.status(200).json(appointment);
+   } catch (error) {
+       console.error(error);
+       res.status(500).json({ error: "Failed to revoke follow-up request" });
+   }
+};
 
 
 
@@ -430,5 +475,7 @@ module.exports = {
     addAvailableAppointments,
     getWalletBalanceDoctor,
     followupappointment,
-    addPrescription
+    addPrescription,
+    acceptFollowUp,
+    revokeFollowUp
 }
