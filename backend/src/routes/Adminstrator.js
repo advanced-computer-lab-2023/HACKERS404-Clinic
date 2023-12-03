@@ -46,7 +46,7 @@ const createAdmin = async(req, res) => {
             username: username,
             password: hashedPassword,
             email: email,
-            userdata: newUser._id
+            userData: newUser._id
         });
         res.status(200).json(newAdmin);
     }catch (error){
