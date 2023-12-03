@@ -80,7 +80,8 @@ const { getDoctors,
   getUnapprovedDoctors, 
   approveDoctor,
   rejectDoctor,
-  changePasswordforadmin } = require("./routes/Adminstrator");
+  changePasswordforadmin,
+  createAdmin } = require("./routes/Adminstrator");
 
 const {addFamilyMember,
   makeAppointmentWithDoctor,
@@ -223,6 +224,7 @@ app.put("/Admin/changePasswordforadmin",changePasswordforadmin);
 app.put("/doctor/followupappointment/:appointmentID",followupappointment);
 app.get("/patient/viewuploadeddocuments/:patientID",viewuploadeddocuments);
 app.post("/doctor/addPrescription/:patientID/:doctorID",addPrescription);
+app.post("/Admindashboard/add-admin", createAdmin);
 
 app.use(session({
   secret: 'none',   

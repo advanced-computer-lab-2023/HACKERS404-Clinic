@@ -179,5 +179,6 @@ module.exports = {
     changePasswordforadmin,
     getUnapprovedDoctors, 
     approveDoctor,
-    rejectDoctor
+    rejectDoctor,
+    createAdmin
 };
