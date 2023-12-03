@@ -31,6 +31,28 @@ const addHealthPackage = async (req, res) => {
     }
 };
 
+const createAdmin = async(req, res) => {
+    try{
+        const {username, password, email} = req.body;
+        const salt = await bcrypt.genSalt();
+        const hashedPassword = await bcrypt.hash(password, salt);
+        const newUser = await UserModel.create({
+            username: username,
+            password: hashedPassword,
+            userType: "Admin"
+        });
+        const newAdmin = await Admin.create({
+            username: username,
+            password: hashedPassword,
+            email: email,
+            userdata: newUser._id
+        });
+        res.status(200).json(newAdmin);
+    }catch (error){
+        res.status(400).json(error);
+    }
+};
+
 const updateHealthPackage = async (req, res) => {
     try {
         const { id } = req.params;
