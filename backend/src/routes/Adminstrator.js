@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const HealthPackage = require('../model/HealthPackage');
 const User = require("../model/User.js");
 const Admin = require("../model/Admin.js");
+const UserModel = require("../model/User.js");
 const bcrypt = require('bcrypt');
 const getDoctors = async (req, res) => {
     try {
