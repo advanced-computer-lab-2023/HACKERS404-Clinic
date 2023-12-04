@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
 
 function ViewAppointmentsPatient() {
     const [appointments, setAppointments] = useState([]);
@@ -10,6 +16,7 @@ function ViewAppointmentsPatient() {
     const { patientID } = useParams();
     const [followUpDate, setFollowUpDate] = useState('');
     const [selectedAppointment, setSelectedAppointment] = useState(null);
+    const [isOnSite, setIsOnSite] = useState(false);
 
     useEffect(() => {
         axios
@@ -56,15 +63,22 @@ function ViewAppointmentsPatient() {
     };
 
     const handleSaveFollowUp = async () => {
+        const onSiteBool = isOnSite === 'true'; // Convert the isOnSite value to a boolean
+    console.log(onSiteBool);
         try {
             await axios.put(`http://localhost:8000/patient/requestFollowUpAppointment/${selectedAppointment._id}`, {
                 date: followUpDate,
+                onSite: isOnSite === 'true', // Convert the isOnSite value to a boolean
             });
             setSelectedAppointment(null);
             setFollowUpDate('');
         } catch (error) {
             console.log('Error requesting follow-up:', error);
         }
+    };
+    const handleOnSiteChange = (event) => {
+        setIsOnSite(event.target.value);
+        console.log(event.target.value); // Add this line
     };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
@@ -165,25 +179,32 @@ function ViewAppointmentsPatient() {
                 </Table>
             </div>
             <Dialog open={!!selectedAppointment} onClose={() => setSelectedAppointment(null)}>
-                <DialogTitle>Follow-Up Date</DialogTitle>
-                <DialogContent>
-                    <TextField
-                        label="Follow-Up Date"
-                        variant="outlined"
-                        type="date"
-                        value={followUpDate}
-                        onChange={handleFollowUpDateChange}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={() => setSelectedAppointment(null)} color="primary">
-                        Cancel
-                    </Button>
-                    <Button onClick={handleSaveFollowUp} color="primary">
-                        Save
-                    </Button>
-                </DialogActions>
-            </Dialog>
+    <DialogTitle>Follow-Up Date</DialogTitle>
+    <DialogContent>
+        <TextField
+            label="Follow-Up Date"
+            variant="outlined"
+            type="date"
+            value={followUpDate}
+            onChange={handleFollowUpDateChange}
+        />
+        <FormControl component="fieldset">
+            <FormLabel component="legend">On Site</FormLabel>
+            <RadioGroup row aria-label="onSite" name="row-radio-buttons-group" value={isOnSite} onChange={handleOnSiteChange}>
+                <FormControlLabel value="true" control={<Radio />} label="Yes" />
+                <FormControlLabel value="false" control={<Radio />} label="No" />
+            </RadioGroup>
+        </FormControl>
+    </DialogContent>
+    <DialogActions>
+        <Button onClick={() => setSelectedAppointment(null)} color="primary">
+            Cancel
+        </Button>
+        <Button onClick={handleSaveFollowUp} color="primary">
+            Save
+        </Button>
+    </DialogActions>
+</Dialog>
         </div>
     );
                                 }

@@ -644,7 +644,7 @@ const viewuploadeddocuments = async (req, res) => {
     const requestFollowUpAppointment = async (req, res) => {
         try {
             const { appointmentID } = req.params;
-            const { date } = req.body;
+            const { date, onSite } = req.body; // Extract onSite from the request body
     
             const originalAppointment = await AppointmentModel.findById(appointmentID);
     
@@ -657,6 +657,7 @@ const viewuploadeddocuments = async (req, res) => {
                 doctorID: originalAppointment.doctorID,
                 patientID: originalAppointment.patientID,
                 date: new Date(date),
+                onSite: onSite, // Use onSite when creating the follow-up appointment
                 location: "Same Location (Follow-Up Appointment)",
                 type: 'Follow Up'
             });
