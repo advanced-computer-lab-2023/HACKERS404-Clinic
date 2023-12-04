@@ -116,6 +116,17 @@ const createCheckoutSession = async (req, res) => {
     }
 };
 
+const hasAppointmentWithDoctor = async (req, res) => {
+    try{
+        const {patientID, doctorID} = req.params;
+        const Appointments = await AppointmentModel.find({patientID: patientID, doctorID: doctorID});
+        if(Appointments.length == 0) return res.status(200).json({found: false});
+        else return res.status(200).json({found: true});
+    }catch(error){
+        res.status(400).json(error);
+    }
+};
+
 const getWalletBalance = async(req, res) => {
     try {
         const {patientID} = req.params;
@@ -702,5 +713,6 @@ module.exports = {
     createCheckoutSessionForPackage,
     viewuploadeddocuments,
     viewSubscribedPackages,
-    requestFollowUpAppointment
+    requestFollowUpAppointment,
+    hasAppointmentWithDoctor
 }

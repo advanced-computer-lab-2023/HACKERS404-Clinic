@@ -8,6 +8,7 @@ function DoctorDetails() {
     const {doctorID, patientID} = useParams();
     const [searchParams] = useSearchParams();
     const sessionPrice = searchParams.get('sessionPrice');
+    const [hasAppointments, setHasAppointments] = useState(false);
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/selectDoctor/${doctorID}`)
@@ -17,6 +18,11 @@ function DoctorDetails() {
             .catch(error => {
                 console.error('Error fetching selected doctor:', error);
             });
+        axios.get(`http://localhost:8000/patient/${patientID}/hasAppointmentWithDoctor/${doctorID}`)
+        .then((response) => {
+            setHasAppointments(response.data.found);
+        })
+        .catch(error => console.error(error));
     }, []);
 
     return (
@@ -95,6 +101,12 @@ function DoctorDetails() {
                     </TableBody>
                 </Table>
             ) : (<p>No Available Time Slots</p>)}
+            <br/>
+            {(hasAppointments) ? (
+                <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/chatWithDoctor`}>
+                    Chat With Doctor
+                </Button>
+            ) : (<p></p>)}
         </div>
     );
 }
