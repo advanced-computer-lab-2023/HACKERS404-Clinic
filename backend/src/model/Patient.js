@@ -44,6 +44,21 @@ const patientSchema = new Schema({
         type: String,
         required: true
     },
+    emergencyContactRelation: {
+        type: String,
+        required: false,
+        default: "NA"
+    },
+    deliveryAddresses: {
+        type: [String],
+        required: false,
+        default: []
+    },
+    currentAddress: {
+        type: String,
+        required: false,
+        default: "NA"
+    },
     medicalHistory:[{
         type: String,
         required: false
