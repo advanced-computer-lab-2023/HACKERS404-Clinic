@@ -354,35 +354,51 @@ const addAvailableAppointments = async (req, res) => {
    }
 };
 
-const addPrescription = async(req,res)=>{
+const addPrescription = async (req, res) => {
    try {
-      const { patientID, doctorID } = req.params;
-      const { date, diagnosis, medication, filled } = req.body;
-        let existingPrescription = await PrescritptionModel.findOne({
-      patientID: patientID,
-        doctorID: doctorID,
-        diagnosis: diagnosis,
-      });
-  
-      if (existingPrescription) {
-        existingPrescription.medication.push(medication);
-      } else {
-        existingPrescription = await PrescritptionModel.create({
-          patientID: patientID,
-          doctorID: doctorID,
-          date: date,
-          diagnosis: diagnosis,
-          medication: medication, 
-          filled: filled,
-        });
+       const { patientID, doctorID } = req.params;
+       const { date, diagnosis, medication, filled } = req.body;
+
+       let existingPrescription = await PrescritptionModel.findOne({
+           patientID: patientID,
+           doctorID: doctorID,
+           diagnosis: diagnosis,
+       });
+
+       if (existingPrescription) {
+           const existingMedicine = existingPrescription.medication.find(
+               (med) => med.medicine === medication.medicine
+           );
+
+           if (existingMedicine) {
+               existingMedicine.dosage = medication.dosage;
+           } else {
+               // If the medicine does not exist, add it to the medication array
+               existingPrescription.medication.push({
+                   medicine: medication.medicine,
+                   dosage: medication.dosage,
+               });
+           }
+       } else {
+           // If no existing prescription, create a new one
+           existingPrescription = await PrescritptionModel.create({
+               patientID: patientID,
+               doctorID: doctorID,
+               date: date,
+               diagnosis: diagnosis,
+               medication: [{ medicine: medication.medicine, dosage: medication.dosage }],
+               filled: filled,
+           });
+       }
+       console.log('Received data:', req.body);
+       const updatedPrescription = await existingPrescription.save();
+       res.status(201).json(updatedPrescription);
+      } catch (error) {
+         console.error(error);
+         res.status(500).json({ error: "Failed to add prescription", details: error.message });
       }
-      const updatedPrescription = await existingPrescription.save();
-      res.status(201).json(updatedPrescription);
-    } catch (error) {
-      console.error(error);
-       res.status(500).json({ error: "Failed to add prescription" });
-    }
-}
+};
+
 
 const followupappointment = async (req, res) => {
    try {
