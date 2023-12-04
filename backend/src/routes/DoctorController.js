@@ -5,6 +5,8 @@ const UserModel = require("../model/User");
 const PrescritptionModel = require("../model/Prescription");
 const {default:mongoose} = require("mongoose");
 const bcrypt = require('bcrypt');
+const FamilyAppointment = require("../model/FamilyAppointment");
+const FamilyMemberModel = require("../model/FamilyMember");
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
 
@@ -80,12 +82,13 @@ const getDoctorsPatients = async (req, res) => {
 
 const getPatientDoctorAppointments = async (req, res) => {
     try {
-      const {doctorID} = req.params;
+        const {doctorID} = req.params;
+        const DoctorName = (await DoctorModel.findById(doctorID)).name;
         const allAppointments = await AppointmentModel.find({doctorID: doctorID});
+        const allFamilyAppointments = await FamilyAppointment.find({doctorID: doctorID});
         let result = [];
         for(let i = 0; i < allAppointments.length; i++){
             const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
-            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
             const appoin = {
                _id: allAppointments[i]._id,
                patientName: PatientName,
@@ -94,8 +97,26 @@ const getPatientDoctorAppointments = async (req, res) => {
                onSite: allAppointments[i].onSite,
                location: allAppointments[i].location,
                status: allAppointments[i].status,
-               type: allAppointments[i].type 
+               type: allAppointments[i].type,
+               isFamily: false
            };
+            result.push(appoin);
+        }
+        for(let i = 0; i < allFamilyAppointments.length; i++){
+            const FamilyMember = await FamilyMemberModel.findById(allFamilyAppointments[i].familyMemberID).populate('patientID');
+            const FamilyMemberName = FamilyMember.name;
+            const appoin = {
+                _id: allAppointments[i]._id,
+                patientName: FamilyMemberName,
+                doctorName: DoctorName,
+                date: allFamilyAppointments[i].date,
+                onSite: allFamilyAppointments[i].onSite,
+                location: allFamilyAppointments[i].location,
+                status: allFamilyAppointments[i].status,
+                type: allFamilyAppointments[i].type,
+                isFamily: true,
+                relativePatientName: FamilyMember.patientID.name
+            };
             result.push(appoin);
         }
         res.status(200).json(result);

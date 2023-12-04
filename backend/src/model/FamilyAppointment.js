@@ -31,6 +31,11 @@ const familyAppointmentSchema = new Schema({
         required: false,
         enum: ["Pending", "Cancelled", "Postponed", "Completed"],
         default: "Pending"
+    },
+    type: {
+        type: String,
+        enum: ['Appointment', 'Follow Up'],
+        default: 'Appointment'
     }
 });
 
