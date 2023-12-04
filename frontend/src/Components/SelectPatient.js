@@ -3,12 +3,27 @@ import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import AddHealthRecords from '../AddHealthRecords';
 import AddPrescription from './AddPrescriptionDoctor';
+import { Button } from '@mui/material';
 
 const SelectPatient = () => {
   const [files, setFiles] = useState([]);
   const [medicalHistory, setMedicalHistory] = useState([]);
   const [error, setError] = useState(null);
   const { doctorID, patientID } = useParams();
+  const [prescriptions, setPrescriptions] = useState([]);
+
+useEffect(() => {
+  const fetchPrescriptions = async () => {
+    try {
+      const response = await axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`);
+      setPrescriptions(response.data);
+    } catch (error) {
+      setError('Failed to fetch prescriptions');
+    }
+  };
+
+  fetchPrescriptions();
+}, [patientID]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -28,39 +43,55 @@ const SelectPatient = () => {
     fetchData();
   }, [patientID]);
 
-  return (
-    <div>
-      <h1>Patient Details</h1>
-      {error ? (
-        <p>Error: {error}</p>
-      ) : (
-        <div>
-          <h2>Uploaded Files:</h2>
-          <ul>
-            {files.map((file, index) => (
-              <li key={index}>
-                <a href={`http://localhost:8000/uploads/patient_documents/${file}`} target="_blank" rel="noopener noreferrer">
-                  {file}
-                </a>
-              </li>
-            ))}
-          </ul>
+  const handleDownload = (prescriptionID) => {
+    window.open(`http://localhost:8000/generatePrescriptionPDF/${prescriptionID}`);
+}
 
-          <h2>Medical History:</h2>
-          <ul>
-            {medicalHistory.map((historyItem, index) => (
-              <li key={index}>
-                {historyItem}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+return (
+  <div>
+    <h1>Patient Details</h1>
+    {error ? (
+      <p>Error: {error}</p>
+    ) : (
+      <div>
+        <h2>Uploaded Files:</h2>
+        <ul>
+          {files.map((file, index) => (
+            <li key={index}>
+              <a href={`http://localhost:8000/uploads/patient_documents/${file}`} target="_blank" rel="noopener noreferrer">
+                {file}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-      <AddHealthRecords patientID={patientID} />
-      <AddPrescription patientID={patientID} doctorID={doctorID} />
-    </div>
-  );
+        <h2>Medical History:</h2>
+        <ul>
+          {medicalHistory.map((historyItem, index) => (
+            <li key={index}>
+              {historyItem}
+            </li>
+          ))}
+        </ul>
+
+        <h2>Prescriptions:</h2>
+        <ul>
+          {prescriptions.map((prescription, index) => (
+            <li key={index}>
+              <p>Date: {prescription.date}</p>
+              <Button variant="contained" color="primary" onClick={() => handleDownload(prescription._id)}>
+                Download Prescription
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <AddHealthRecords patientID={patientID} />
+    <AddPrescription patientID={patientID} doctorID={doctorID} />
+  </div>
+);
 };
 
 export default SelectPatient;

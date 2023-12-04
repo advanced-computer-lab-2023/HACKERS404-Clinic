@@ -138,6 +138,8 @@ const { createSubscription,
   deleteSubscription,
   cancelSubscription } = require('./routes/Subcriptions-API');
 
+  const generatePrescriptionPDF = require('./routes/DownloadPDF');
+
 mongoose.set('strictQuery', false);
 
 
@@ -292,3 +294,5 @@ app.put('/patient/requestFollowUpAppointment/:appointmentID', requestFollowUpApp
 
 app.put("/doctor/acceptFollowUp/:appointmentID", acceptFollowUp);
 app.put("/doctor/revokeFollowUp/:appointmentID", revokeFollowUp);
+
+app.get('/generatePrescriptionPDF/:prescriptionID', generatePrescriptionPDF);
