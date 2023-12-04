@@ -470,11 +470,11 @@ const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
         let result = [];
         for(let i = 0; i < allDoctors.length; i++){
             if(patient.healthPackage === "Silver"){
-                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.4;
+                sessionPrice = parseInt(`${(allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.4}`);
             }else if(patient.healthPackage === "Gold"){
-                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.6;
+                sessionPrice = parseInt(`${(allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.6}`);
             }else if(patient.healthPackage === "Platinum"){
-                sessionPrice = (allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.8;
+                sessionPrice = parseInt(`${(allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.8}`);
             }
             else{
                 sessionPrice = 1000;
