@@ -232,6 +232,7 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
         const FamilyAppointment = await FamilyAppointmentModel.create({
             familyMemberID: FamilyMember._id,
             doctorID,
+            patientID,
             date,
             onSite: (onSite == "Yes") ? true : false,
             location: (onSite == "Yes") ? location : ""
@@ -319,6 +320,34 @@ const getAppointmentsPatient = async(req, res) => {
         }
         res.status(200).json(result);
     }catch(error){
+        res.status(400).send(error);
+    }
+};
+
+const getAppointmentsFamilyMember = async (req, res) => {
+    try {
+        const { patientID } = req.params;
+        const allAppointments = await FamilyAppointmentModel.find({ patientID: patientID });
+        let result = [];
+
+        for (let i = 0; i < allAppointments.length; i++) {
+            const PatientName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
+            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+            const appoin = {
+                _id: allAppointments[i]._id,
+                patientName: PatientName,
+                doctorName: DoctorName,
+                date: allAppointments[i].date,
+                onSite: allAppointments[i].onSite,
+                location: allAppointments[i].location,
+                status: allAppointments[i].status,
+                type: allAppointments[i].type
+            };
+            result.push(appoin);
+        }
+
+        res.status(200).json(result);
+    } catch (error) {
         res.status(400).send(error);
     }
 };
@@ -714,5 +743,6 @@ module.exports = {
     viewuploadeddocuments,
     viewSubscribedPackages,
     requestFollowUpAppointment,
-    hasAppointmentWithDoctor
+    hasAppointmentWithDoctor,
+    getAppointmentsFamilyMember
 }

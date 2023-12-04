@@ -19,16 +19,22 @@ function ViewAppointmentsPatient() {
     const [isOnSite, setIsOnSite] = useState(false);
 
     useEffect(() => {
-        axios
-            .get(`http://localhost:8000/patient/viewAppointments/${patientID}`)
-            .then((response) => {
-                setAppointments(response.data);
-                console.log(response.data); // Log the data here
-            })
-            .catch((error) => {
-                console.error('Error fetching doctor data:', error);
-            });
-    }, []);
+        const fetchData = async () => {
+            try {
+                const appointmentsResponse = await axios.get(`http://localhost:8000/patient/viewAppointments/${patientID}`);
+                const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
+
+                // Combine appointments from both sources
+                const allAppointments = [...appointmentsResponse.data, ...familyAppointmentsResponse.data];
+
+                setAppointments(allAppointments);
+            } catch (error) {
+                console.error('Error fetching appointments data:', error);
+            }
+        };
+
+        fetchData();
+    }, [patientID]);
 
     const handleStatusFilterChange = (event) => {
         setStatusFilter(event.target.value);

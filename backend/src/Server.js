@@ -109,7 +109,8 @@ const {addFamilyMember,
   viewuploadeddocuments,
   viewSubscribedPackages,
   requestFollowUpAppointment,
-  hasAppointmentWithDoctor
+  hasAppointmentWithDoctor,
+  getAppointmentsFamilyMember
 } = require("./routes/PatientController");
   
 const {filterAppointmentsByDateOrStatusDoctor,
@@ -232,6 +233,7 @@ app.get("/patient/viewuploadeddocuments/:patientID",viewuploadeddocuments);
 app.post("/doctor/addPrescription/:patientID/:doctorID",addPrescription);
 app.post("/Admindashboard/add-admin", createAdmin);
 app.get("/patient/:patientID/hasAppointmentWithDoctor/:doctorID", hasAppointmentWithDoctor);
+app.get("/patient/getfamilymemeberappointments/:patientID",getAppointmentsFamilyMember);
 
 app.use(session({
   secret: 'none',   

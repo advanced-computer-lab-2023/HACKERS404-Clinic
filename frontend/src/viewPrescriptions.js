@@ -59,7 +59,6 @@ import {MenuItem} from '@mui/material';
             <TableCell>Diagnosis</TableCell>
             <TableCell>Medication</TableCell>
             <TableCell>Filled</TableCell>
-            <TableCell>Action/Download</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

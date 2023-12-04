@@ -36,7 +36,13 @@ const familyAppointmentSchema = new Schema({
         type: String,
         enum: ['Appointment', 'Follow Up'],
         default: 'Appointment'
+    },
+    patientID: {
+        type: mongoose.Types.ObjectId,
+        required: false,
+        ref: "Patient"
     }
+    
 });
 
 const FamilyAppointment = mongoose.model('FamilyAppointment', familyAppointmentSchema);
