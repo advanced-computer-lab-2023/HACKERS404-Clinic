@@ -12,6 +12,11 @@ const appointmentSchema = new Schema({
         required: true,
         ref: "Doctor"
     },
+    familyMemberID: {
+        type: mongoose.Types.ObjectId,
+        required: false,
+        ref: "FamilyMember"
+    },
     date: {
         type: Date,
         required: true

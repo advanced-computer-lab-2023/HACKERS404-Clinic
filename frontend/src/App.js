@@ -45,6 +45,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import VideoCall from './Components/VideoCall';
   import VideoCall2 from './Components/VideoCall2';
   import ViewFollowUpRequestsDoctor from './ViewFollowUpRequestsDoctor';
+import ChatWithDoctor from './ChatWithDoctor';
 
 
 
@@ -130,6 +131,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
             <Route path="/patient-dashboard/:patientID/success" element={<PackageSuccess />} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/doctor/:doctorID/follow-up-requests" element={<ViewFollowUpRequestsDoctor />} />
+            <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor/>}/>
           </Routes>
 
           </AuthProvider>

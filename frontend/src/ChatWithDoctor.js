@@ -1,0 +1,57 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select, Grid, IconButton, Divider, InputBase, Paper, Container } from '@mui/material';
+import { useParams, Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { Send } from '@mui/icons-material';
+
+function ChatWithDoctor(){
+    const {doctorID, patientID} = useParams();
+    const [message, setMessage] = useState("");
+    const [allMessages, setAllMessages] = useState([]);
+    const [patientUserID, setPatientUserID] = useState();
+    let i = 0;
+
+    window.onload = async() => {
+        await axios.get(`http://localhost:8000/patient/getUserDataID?patientID=${patientID}`)
+        .then((res) => {
+            setPatientUserID(res.data.userID);
+        })
+        .catch(error => console.error(error));
+    };
+
+    const handleFormSubmit = async (event) => {
+        event.preventDefault();
+        console.log(`The Message Is: ${message}`);
+        setAllMessages(allMessages.concat([message]));
+        setMessage("");
+    }
+
+    return (
+        <div>
+            <Container>
+                {allMessages.map((message) => (
+                    <p key={i++}>{message}</p>
+                ))}
+            </Container>
+            <Paper
+            component="form"
+            sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
+            >
+                <InputBase
+                sx={{ ml: 1, flex: 1 }}
+                placeholder="Write a Message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                multiline
+                />
+                <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
+                <IconButton onClick={handleFormSubmit} type='submit' color="primary" sx={{ p: '10px' }} aria-label="send message">
+                    <Send/>
+                </IconButton>
+            </Paper>
+            {/*TODO Chat Page*/}
+        </div>
+    );
+};
+
+export default ChatWithDoctor;

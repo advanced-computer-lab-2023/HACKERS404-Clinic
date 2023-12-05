@@ -39,10 +39,9 @@ const familyAppointmentSchema = new Schema({
     },
     patientID: {
         type: mongoose.Types.ObjectId,
-        required: false,
+        required: true,
         ref: "Patient"
     }
-    
 });
 
 const FamilyAppointment = mongoose.model('FamilyAppointment', familyAppointmentSchema);

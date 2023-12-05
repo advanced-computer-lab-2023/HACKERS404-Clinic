@@ -7,6 +7,7 @@ const PrescritptionModel = require("../model/Prescription.js");
 const UserModel = require("../model/User.js");
 const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
 const HealthPackage = require('../model/HealthPackage');
+const ChatRoomModel = require('../model/ChatRoom.js');
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 const fs = require('fs');
@@ -229,7 +230,7 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
         if(onSite && (!location || location === "")){
             return res.status(400).json({message: "location was not entered"});
         }
-        const FamilyAppointment = await FamilyAppointmentModel.create({
+        const FamilyAppointment = await AppointmentModel.create({
             familyMemberID: FamilyMember._id,
             doctorID,
             patientID,
@@ -256,6 +257,16 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
         res.status(400).json({message: error.message});
     }
 };
+
+const getPatientUserDataID = async(req, res) => {
+    try{
+        const {patientID} = req.query;
+        const Patient = await PatientModel.findById(patientID);
+        res.status(200).json({userID: Patient.userData});
+    }catch(error){
+        res.status(400).json(error);
+    }
+}
 
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
@@ -292,34 +303,50 @@ const makeAppointmentWithDoctor = async(req, res) => {
         Doctor.availableSlots = newAvailableSlots;
         Patient.save();
         Doctor.save();
-        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id}.`});
+        const ChatRoomCheck = await ChatRoomModel.findOne({firstParticipantID: Patient.userData, secondParticipantID: Doctor.userData});
+        if(!ChatRoomCheck){
+            await ChatRoomModel.create({
+                firstParticipantID: Patient.userData,
+                secondParticipantID: Doctor.userData
+            });
+        }
+        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id} and Chat Room.`});
     }catch(error){
         res.status(400).json({message: error.message});
     }
 };
 
-const getAppointmentsPatient = async(req, res) => {
-    try{
-        const {patientID} = req.params;
-        const allAppointments = await AppointmentModel.find({patientID: patientID});
+const getAppointmentsPatient = async (req, res) => {
+    try {
+        const { patientID } = req.params;
+        const allAppointments = await AppointmentModel.find({ patientID: patientID });
         let result = [];
-        for(let i = 0; i < allAppointments.length; i++){
-            const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+
+        for (let i = 0; i < allAppointments.length; i++) {
+            let patientName, familyMemberName;
+            if (allAppointments[i].familyMemberID) {
+                familyMemberName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
+            } else {
+                patientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+            }
+
             const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+
             const appoin = {
-                _id: allAppointments[i]._id,    
-                patientName: PatientName,
+                _id: allAppointments[i]._id,
+                patientName: familyMemberName || patientName, 
                 doctorName: DoctorName,
                 date: allAppointments[i].date,
                 onSite: allAppointments[i].onSite,
                 location: allAppointments[i].location,
                 status: allAppointments[i].status,
-                type: allAppointments[i].type // Add the type field here
+                type: allAppointments[i].type
             };
             result.push(appoin);
         }
+
         res.status(200).json(result);
-    }catch(error){
+    } catch (error) {
         res.status(400).send(error);
     }
 };
@@ -356,6 +383,18 @@ const cancelAppointmentPatient = async (req, res) =>{
     try{
         const {appointmentID} = req.params;
         const appointment = await AppointmentModel.findById(appointmentID);
+        appointment.status = "Cancelled";
+        appointment.save();
+        res.status(200).json(appointment);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
+const cancelAppointmentfamilymemeber = async (req, res) =>{
+    try{
+        const {patientID} = req.params;
+        const appointment = await FamilyAppointmentModel.findById(patientID);
         appointment.status = "Cancelled";
         appointment.save();
         res.status(200).json(appointment);
@@ -684,7 +723,7 @@ const viewuploadeddocuments = async (req, res) => {
     const requestFollowUpAppointment = async (req, res) => {
         try {
             const { appointmentID } = req.params;
-            const { date, onSite } = req.body; // Extract onSite from the request body
+            const { date, onSite } = req.body; 
     
             const originalAppointment = await AppointmentModel.findById(appointmentID);
     
@@ -696,8 +735,9 @@ const viewuploadeddocuments = async (req, res) => {
             const followUpAppointment = new AppointmentModel({
                 doctorID: originalAppointment.doctorID,
                 patientID: originalAppointment.patientID,
+                familyMemberID: originalAppointment.familyMemberID, // Add this line
                 date: new Date(date),
-                onSite: onSite, // Use onSite when creating the follow-up appointment
+                onSite: onSite, 
                 location: "Same Location (Follow-Up Appointment)",
                 type: 'Follow Up'
             });
@@ -744,5 +784,7 @@ module.exports = {
     viewSubscribedPackages,
     requestFollowUpAppointment,
     hasAppointmentWithDoctor,
-    getAppointmentsFamilyMember
+    getAppointmentsFamilyMember,
+    cancelAppointmentfamilymemeber,
+    getPatientUserDataID
 }

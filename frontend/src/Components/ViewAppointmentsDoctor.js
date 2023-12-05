@@ -70,7 +70,7 @@ function ViewAppointmentsDoctor() {
 
     const handleSaveFollowUp = async () => {
         try {
-            await axios.put(`http://localhost:8000/doctor/followupappointment/${selectedAppointment._id}`, {
+            await axios.put(`http://localhost:8000/doctor/followupappointmentforpatient/${selectedAppointment._id}`, {
                 date: followUpDate,
             });
             setSelectedAppointment(null);
@@ -115,6 +115,7 @@ function ViewAppointmentsDoctor() {
 
         return true;
     });
+    
 
     return (
         <div>
@@ -207,26 +208,6 @@ function ViewAppointmentsDoctor() {
                 </Table>
             </div>
 
-            <Dialog open={!!selectedAppointment} onClose={handleCloseFollowUp}>
-                <DialogTitle>Follow-Up Date</DialogTitle>
-                <DialogContent>
-                    <TextField
-                        label="Follow-Up Date"
-                        variant="outlined"
-                        type="datetime-local"
-                        value={followUpDate}
-                        onChange={handleFollowUpDateChange}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleCloseFollowUp} color="primary">
-                        Cancel
-                    </Button>
-                    <Button onClick={handleSaveFollowUp} color="primary">
-                        Save
-                    </Button>
-                </DialogActions>
-            </Dialog>
             <Dialog open={!!selectedAppointment} onClose={handleCloseReschedule}>
                 <DialogTitle>Reschedule Date</DialogTitle>
                 <DialogContent>

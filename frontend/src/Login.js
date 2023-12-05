@@ -1,11 +1,16 @@
-import React, { useState,useContext } from 'react';
+import React, { useState,useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import { AddCircleOutline, LocalHospital, Person, Healing } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
 
+
 import { AuthContext } from './App';
+
+const image = require('./Background.png');
+
+
 function Login() {
     const { setIsAuthenticated } = useContext(AuthContext);
     const [username, setUsername] = useState('');
@@ -13,6 +18,17 @@ function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const navigate = useNavigate(); 
+
+    // Add this to the top of your Login component
+    useEffect(() => {
+    // Disable scrolling when the component mounts
+    document.body.style.overflow = 'hidden';
+  
+    // Re-enable scrolling when the component is unmounted
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+    }, []);
 
     const handleLogin = async (event) => {
         event.preventDefault(); 
@@ -83,23 +99,34 @@ function Login() {
     };
 
     return (
-        <div>
-            <AppBar>
+        <div style={{
+            position: 'absolute',
+            top: '64px',
+            left: 0,
+            height: '100%',
+            width: '100%',
+            backgroundImage: `url(${image})`, // Replace with the actual path to your image
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundColor: '#f8f8f8',
+        }}>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Typography variant="h6" style={{ flexGrow: 1 }}>
-                        Login
-                    </Typography>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/ViewContract">
+                    <Button color="inherit" startIcon={<Healing />}  style={{ flexGrow: 1,fontSize: '18px', marginRight: 900 }}>
+                    Virtual Clinic
+                    </Button>
+                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/ViewContract">
                         Register Doctor
                     </Button>
-                    <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient-doctor">
-                        Register Patient
+                    <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient-doctor">
+                        Register Patient 
                     </Button>
                 </Toolbar>
             </AppBar>
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                <form onSubmit={handleLogin}>
-                    <label htmlFor="username">Username</label>
+            <Container maxWidth="sm" style={{ marginLeft: 40, marginTop: 50, backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                 <form onSubmit={handleLogin}>
+                    <label htmlFor="username" style={{ fontSize: '18px', color: '#333' }}>Username</label>
+                    <br></br>
                     <input 
                         type="text" 
                         id="username"
@@ -107,8 +134,11 @@ function Login() {
                         value={username} 
                         onChange={(e) => setUsername(e.target.value)} 
                         required
+                        style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
                     />
-                    <label htmlFor="password">Password</label>
+                    <br></br>
+                    <label htmlFor="password" style={{ fontSize: '18px', color: '#333' }}>Password</label>
+                    <br></br>
                     <input 
                         type="password" 
                         id="password"
@@ -116,18 +146,48 @@ function Login() {
                         value={password} 
                         onChange={(e) => setPassword(e.target.value)} 
                         required
+                        style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
                     />
-                    <button type="submit" disabled={loading}>
+                    <br></br>
+                    <button 
+                        type="submit" 
+                        disabled={loading} 
+                        style={{ 
+                            backgroundColor: '#0066ff', 
+                            color: 'white', 
+                            padding: '15px 32px', 
+                            textAlign: 'center', 
+                            textDecoration: 'none', 
+                            display: 'inline-block', 
+                            fontSize: '16px', 
+                            margin: '4px 0px', 
+                            cursor: 'pointer',
+                            transition: 'background-color 0.3s ease',
+                            borderRadius: '4px'
+                        }}
+                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'darkblue'}
+                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                    >
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
-                </form>
-                {error && <p style={{ color: error.color }}>{error.message}</p>}
-                <p style={{ marginTop: '10px' }}>
-                    <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
-                </p>
-            </Container>
+                    </form>
+                     <p style={{ marginTop: '20px', fontSize: '18px', color: '#66a3ff' }}>  {/* You can adjust the style as you see fit */}
+                     <RouterLink 
+                         to="/ForgotPassword" 
+                         style={{  color: '#0066ff' }}
+                         onMouseOver={(e) => e.currentTarget.style.color = 'darkblue'}
+                         onMouseOut={(e) => e.currentTarget.style.color = '#0066ff'}
+                     >
+                         Forgot password?
+                     </RouterLink>
+                     </p>
+               </Container>
+            
+            {error && <p>{error}</p>}
         </div>
     );
 }
+
+  
 
 export default Login;

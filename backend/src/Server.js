@@ -110,7 +110,9 @@ const {addFamilyMember,
   viewSubscribedPackages,
   requestFollowUpAppointment,
   hasAppointmentWithDoctor,
-  getAppointmentsFamilyMember
+  getAppointmentsFamilyMember,
+  cancelAppointmentfamilymemeber,
+  getPatientUserDataID
 } = require("./routes/PatientController");
   
 const {filterAppointmentsByDateOrStatusDoctor,
@@ -131,7 +133,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
   followupappointment,
   addPrescription,
   acceptFollowUp,
-  revokeFollowUp} = require("./routes/DoctorController");
+  revokeFollowUp,
+  followupappointment2} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
@@ -219,7 +222,7 @@ app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
 app.post("/linkPatient/:patientID", linkPatientAsFamilyMember);
 app.put("/doctor/addAvailableAppointments/:doctorID",addAvailableAppointments);
 app.put("/doctor/addHealthRecords/:patientID",addHealthRecords);
-app.put("/patient/cancelAppointment/:appointmentID", cancelAppointmentPatient);
+app.get("/patient/cancelAppointment/:appointmentID/:patientID", cancelAppointmentPatient);
 app.put("/patient/postponeAppointment/:appointmentID", postponeAppointmentPatient);
 app.get("/doctor/viewAppointments/:doctorID", getPatientDoctorAppointments);
 app.get("/doctor/getWalletBalance/:doctorID", getWalletBalanceDoctor);
@@ -234,6 +237,9 @@ app.post("/doctor/addPrescription/:patientID/:doctorID",addPrescription);
 app.post("/Admindashboard/add-admin", createAdmin);
 app.get("/patient/:patientID/hasAppointmentWithDoctor/:doctorID", hasAppointmentWithDoctor);
 app.get("/patient/getfamilymemeberappointments/:patientID",getAppointmentsFamilyMember);
+app.put("/patient/cancelAppointmentforfamilymemeber/:patientID",cancelAppointmentfamilymemeber);
+app.put("/doctor/followupappointmentforpatient/:appointmentID",followupappointment2);
+app.get("/patient/getUserDataID", getPatientUserDataID);
 
 app.use(session({
   secret: 'none',   
