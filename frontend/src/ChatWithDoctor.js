@@ -33,22 +33,31 @@ function ChatWithDoctor(){
                     <p key={i++}>{message}</p>
                 ))}
             </Container>
-            <Paper
-            component="form"
-            sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
-            >
-                <InputBase
-                sx={{ ml: 1, flex: 1 }}
-                placeholder="Write a Message"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                multiline
-                />
-                <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
-                <IconButton onClick={handleFormSubmit} type='submit' color="primary" sx={{ p: '10px' }} aria-label="send message">
-                    <Send/>
-                </IconButton>
-            </Paper>
+            <div style={{
+                position: 'sticky',
+                bottom: 5,
+                height: '10%',
+                width: '50%',
+                backgroundColor: '#f8f8f8',
+                textAlign: 'center'
+            }}>
+                <Paper
+                component="form"
+                sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
+                >
+                    <InputBase
+                    sx={{ ml: 1, flex: 1 }}
+                    placeholder="Write a Message"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    multiline
+                    />
+                    <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
+                    <IconButton onClick={handleFormSubmit} type='submit' color="primary" sx={{ p: '10px' }} aria-label="send message">
+                        <Send/>
+                    </IconButton>
+                </Paper>
+            </div>
             {/*TODO Chat Page*/}
         </div>
     );
