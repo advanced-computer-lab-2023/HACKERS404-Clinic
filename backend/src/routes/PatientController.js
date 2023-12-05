@@ -260,10 +260,28 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
 
 const getPatientUserDataID = async(req, res) => {
     try{
-        const {patientID} = req.query;
+        const {patientID, doctorID} = req.query;
         const Patient = await PatientModel.findById(patientID);
-        res.status(200).json({userID: Patient.userData});
+        const Doctor = await DoctorModel.findById(doctorID);
+        res.status(200).json({patientUserID: Patient.userData, doctorUserID: Doctor.userData});
     }catch(error){
+        res.status(400).json(error);
+    }
+};
+
+const sendTextToDoctorPatient = async(req, res) => {
+    try{
+        const {patientUserID, doctorUserID} = req.query;
+        const {messageBody} = req.body;
+        const ChatRoom = await ChatRoomModel.findOne({firstParticipantID: patientUserID, secondParticipantID: doctorUserID});
+        const Message = {
+            body: messageBody,
+            senderID: patientUserID
+        };
+        ChatRoom.messages.push(Message);
+        ChatRoom.save();
+        res.status(200).json(ChatRoom.messages);
+    }catch (error){
         res.status(400).json(error);
     }
 }
@@ -786,5 +804,6 @@ module.exports = {
     hasAppointmentWithDoctor,
     getAppointmentsFamilyMember,
     cancelAppointmentfamilymemeber,
-    getPatientUserDataID
+    getPatientUserDataID,
+    sendTextToDoctorPatient
 }

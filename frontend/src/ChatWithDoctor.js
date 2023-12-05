@@ -9,12 +9,14 @@ function ChatWithDoctor(){
     const [message, setMessage] = useState("");
     const [allMessages, setAllMessages] = useState([]);
     const [patientUserID, setPatientUserID] = useState();
+    const [doctorUserID, setDoctorUserID] = useState();
     let i = 0;
 
     window.onload = async() => {
-        await axios.get(`http://localhost:8000/patient/getUserDataID?patientID=${patientID}`)
+        await axios.get(`http://localhost:8000/patient/getUserDataID?patientID=${patientID}&&doctorID=${doctorID}`)
         .then((res) => {
-            setPatientUserID(res.data.userID);
+            setPatientUserID(res.data.patientUserID);
+            setDoctorUserID(res.data.doctorUserID);
         })
         .catch(error => console.error(error));
     };

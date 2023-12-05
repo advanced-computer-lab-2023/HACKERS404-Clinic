@@ -112,7 +112,8 @@ const {addFamilyMember,
   hasAppointmentWithDoctor,
   getAppointmentsFamilyMember,
   cancelAppointmentfamilymemeber,
-  getPatientUserDataID
+  getPatientUserDataID,
+  sendTextToDoctorPatient
 } = require("./routes/PatientController");
   
 const {filterAppointmentsByDateOrStatusDoctor,
@@ -240,6 +241,7 @@ app.get("/patient/getfamilymemeberappointments/:patientID",getAppointmentsFamily
 app.put("/patient/cancelAppointmentforfamilymemeber/:patientID",cancelAppointmentfamilymemeber);
 app.put("/doctor/followupappointmentforpatient/:appointmentID",followupappointment2);
 app.get("/patient/getUserDataID", getPatientUserDataID);
+app.post("/patient/sendMessageToDoctor", sendTextToDoctorPatient);
 
 app.use(session({
   secret: 'none',   
