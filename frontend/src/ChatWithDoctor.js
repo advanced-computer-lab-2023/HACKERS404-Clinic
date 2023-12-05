@@ -4,7 +4,7 @@ import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, Fo
 import { useParams, Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Send } from '@mui/icons-material';
 
-function ChatWithDoctor(){
+function ChatWithDoctor({patientView}){
     const {doctorID, patientID} = useParams();
     const [message, setMessage] = useState("");
     const [allMessages, setAllMessages] = useState([]);
@@ -21,10 +21,30 @@ function ChatWithDoctor(){
         .catch(error => console.error(error));
     };
 
+    useEffect(() => {
+        if(doctorUserID && patientUserID){
+            axios.get(`http://localhost:8000/getMessagesFromChatRoom?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`)
+            .then((res) => {
+                setAllMessages(res.data.messages);
+            })
+            .catch(error => console.error(error));
+        }
+    });
+
     const handleFormSubmit = async (event) => {
         event.preventDefault();
         console.log(`The Message Is: ${message}`);
-        setAllMessages(allMessages.concat([message]));
+        // setAllMessages(allMessages.concat([message]));
+        // setMessage("");
+        if(patientView){
+            axios.post(`http://localhost:8000/patient/sendMessageToDoctor?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
+            .then((res) => {})
+            .catch(error => console.error(error));
+        }else {
+            axios.post(`http://localhost:8000/doctor/sendMessageToPatient?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
+            .then((res) => {})
+            .catch(error => console.error(error));
+        }
         setMessage("");
     }
 
@@ -32,7 +52,7 @@ function ChatWithDoctor(){
         <div>
             <Container>
                 {allMessages.map((message) => (
-                    <p key={i++}>{message}</p>
+                    <p key={i++}>{message.body}</p>
                 ))}
             </Container>
             <div style={{

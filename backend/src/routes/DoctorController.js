@@ -7,6 +7,7 @@ const {default:mongoose} = require("mongoose");
 const bcrypt = require('bcrypt');
 const FamilyAppointment = require("../model/FamilyAppointment");
 const FamilyMemberModel = require("../model/FamilyMember");
+const ChatRoomModel = require("../model/ChatRoom");
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
 
 
@@ -136,6 +137,7 @@ const sendTextToPatientDoctor = async(req, res) => {
         ChatRoom.save();
         res.status(200).json(ChatRoom.messages);
     }catch(error){
+        console.log(`Came Here With Error: ${error.message}`);
         res.status(400).json(error)
     }
 };
