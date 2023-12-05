@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
 import AddHealthRecords from '../AddHealthRecords';
 import AddPrescription from './AddPrescriptionDoctor';
 import { Button } from '@mui/material';
+import { useParams, Link as RouterLink, useSearchParams } from 'react-router-dom';
 
 const SelectPatient = () => {
   const [files, setFiles] = useState([]);
@@ -90,6 +90,9 @@ return (
 
     <AddHealthRecords patientID={patientID} />
     <AddPrescription patientID={patientID} doctorID={doctorID} />
+    <Button color='primary' variant='contained' component={RouterLink} to={`/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patientID}/chatWithPatient`}>
+      Chat With Patient
+    </Button>
   </div>
 );
 };

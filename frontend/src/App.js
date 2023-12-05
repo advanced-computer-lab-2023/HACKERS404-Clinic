@@ -132,6 +132,7 @@ import ChatWithDoctor from './ChatWithDoctor';
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/doctor/:doctorID/follow-up-requests" element={<ViewFollowUpRequestsDoctor />} />
             <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor/>}/>
+            <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor/>}/>
           </Routes>
 
           </AuthProvider>
