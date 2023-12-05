@@ -7,6 +7,7 @@ const PrescritptionModel = require("../model/Prescription.js");
 const UserModel = require("../model/User.js");
 const FamilyAppointmentModel = require("../model/FamilyAppointment.js");
 const HealthPackage = require('../model/HealthPackage');
+const ChatRoomModel = require('../model/ChatRoom.js');
 const {default: mongoose} = require("mongoose");
 const { default: Stripe } = require("stripe");
 const fs = require('fs');
@@ -292,7 +293,14 @@ const makeAppointmentWithDoctor = async(req, res) => {
         Doctor.availableSlots = newAvailableSlots;
         Patient.save();
         Doctor.save();
-        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id}.`});
+        const ChatRoomCheck = await ChatRoomModel.findOne({firstParticipantID: Patient.userData, secondParticipantID: Doctor.userData});
+        if(!ChatRoomCheck){
+            await ChatRoomModel.create({
+                firstParticipantID: Patient.userData,
+                secondParticipantID: Doctor.userData
+            });
+        }
+        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id} and Chat Room.`});
     }catch(error){
         res.status(400).json({message: error.message});
     }
