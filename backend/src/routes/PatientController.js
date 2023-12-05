@@ -723,7 +723,7 @@ const viewuploadeddocuments = async (req, res) => {
     const requestFollowUpAppointment = async (req, res) => {
         try {
             const { appointmentID } = req.params;
-            const { date, onSite } = req.body; // Extract onSite from the request body
+            const { date, onSite } = req.body; 
     
             const originalAppointment = await AppointmentModel.findById(appointmentID);
     
@@ -735,8 +735,9 @@ const viewuploadeddocuments = async (req, res) => {
             const followUpAppointment = new AppointmentModel({
                 doctorID: originalAppointment.doctorID,
                 patientID: originalAppointment.patientID,
+                familyMemberID: originalAppointment.familyMemberID, // Add this line
                 date: new Date(date),
-                onSite: onSite, // Use onSite when creating the follow-up appointment
+                onSite: onSite, 
                 location: "Same Location (Follow-Up Appointment)",
                 type: 'Follow Up'
             });
