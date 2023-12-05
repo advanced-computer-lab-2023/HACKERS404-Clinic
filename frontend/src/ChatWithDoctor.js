@@ -1,21 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select, Grid, IconButton, Divider, InputBase, Paper } from '@mui/material';
+import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select, Grid, IconButton, Divider, InputBase, Paper, Container } from '@mui/material';
 import { useParams, Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Send } from '@mui/icons-material';
 
 function ChatWithDoctor(){
     const {doctorID, patientID} = useParams();
     const [message, setMessage] = useState("");
+    const [allMessages, setAllMessages] = useState([]);
+    let i = 0;
 
     const handleFormSubmit = async (event) => {
         event.preventDefault();
         console.log(`The Message Is: ${message}`);
+        setAllMessages(allMessages.concat([message]));
         setMessage("");
     }
 
     return (
         <div>
+            <Container>
+                {allMessages.map((message) => (
+                    <p key={i++}>{message}</p>
+                ))}
+            </Container>
             <Paper
             component="form"
             sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
