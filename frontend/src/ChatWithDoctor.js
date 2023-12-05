@@ -8,7 +8,16 @@ function ChatWithDoctor(){
     const {doctorID, patientID} = useParams();
     const [message, setMessage] = useState("");
     const [allMessages, setAllMessages] = useState([]);
+    const [patientUserID, setPatientUserID] = useState();
     let i = 0;
+
+    window.onload = async() => {
+        await axios.get(`http://localhost:8000/patient/getUserDataID?patientID=${patientID}`)
+        .then((res) => {
+            setPatientUserID(res.data.userID);
+        })
+        .catch(error => console.error(error));
+    };
 
     const handleFormSubmit = async (event) => {
         event.preventDefault();

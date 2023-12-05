@@ -258,6 +258,16 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
     }
 };
 
+const getPatientUserDataID = async(req, res) => {
+    try{
+        const {patientID} = req.query;
+        const Patient = await PatientModel.findById(patientID);
+        res.status(200).json({userID: Patient.userData});
+    }catch(error){
+        res.status(400).json(error);
+    }
+}
+
 const makeAppointmentWithDoctor = async(req, res) => {
     try{
         console.log("Entered");
@@ -774,5 +784,6 @@ module.exports = {
     requestFollowUpAppointment,
     hasAppointmentWithDoctor,
     getAppointmentsFamilyMember,
-    cancelAppointmentfamilymemeber
+    cancelAppointmentfamilymemeber,
+    getPatientUserDataID
 }
