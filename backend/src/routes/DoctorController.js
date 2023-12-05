@@ -63,65 +63,63 @@ const filterappointment = async(req,res)=>{
 };
 
 const getDoctorsPatients = async (req, res) => {
-   try{
-      const {doctorID} = req.params;
-      const allAppointments = await AppointmentModel.find({doctorID: doctorID});
-      let result = [];
-      for(let i = 0; i < allAppointments.length; i++){
-         const patient = await PatientModel.findById(allAppointments[i].patientID);
-         if(result.includes(patient)){
-            continue;
-         }
-         result.push(patient);
-      }
-      res.status(200).json(result);
-   }catch (error){
-      res.status(400).send(error);
-   }
-};
+    try {
+       const { doctorID } = req.params;
+       const allAppointments = await AppointmentModel.find({ doctorID: doctorID });
+       let result = [];
+ 
+       for (let i = 0; i < allAppointments.length; i++) {
+          let patientData;
+ 
+          // Check if familyMemberID is present
+          if (allAppointments[i].familyMemberID) {
+             patientData = await FamilyMemberModel.findById(allAppointments[i].familyMemberID);
+          } else {
+             patientData = await PatientModel.findById(allAppointments[i].patientID);
+          }
+           if (!result.some((patient) => patient._id.equals(patientData._id))) {
+             result.push(patientData);
+          }
+       }
+ 
+       res.status(200).json(result);
+    } catch (error) {
+       res.status(400).send(error);
+    }
+ };
 
 const getPatientDoctorAppointments = async (req, res) => {
     try {
-        const {doctorID} = req.params;
-        const DoctorName = (await DoctorModel.findById(doctorID)).name;
-        const allAppointments = await AppointmentModel.find({doctorID: doctorID});
-        const allFamilyAppointments = await FamilyAppointment.find({doctorID: doctorID});
+        const { doctorID } = req.params;
+        const allAppointments = await AppointmentModel.find({ doctorID: doctorID });
         let result = [];
-        for(let i = 0; i < allAppointments.length; i++){
-            const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
-            const appoin = {
-               _id: allAppointments[i]._id,
-               patientName: PatientName,
-               doctorName: DoctorName,
-               date: allAppointments[i].date,
-               onSite: allAppointments[i].onSite,
-               location: allAppointments[i].location,
-               status: allAppointments[i].status,
-               type: allAppointments[i].type,
-               isFamily: false
-           };
-            result.push(appoin);
-        }
-        for(let i = 0; i < allFamilyAppointments.length; i++){
-            const FamilyMember = await FamilyMemberModel.findById(allFamilyAppointments[i].familyMemberID).populate('patientID');
-            const FamilyMemberName = FamilyMember.name;
+
+        for (let i = 0; i < allAppointments.length; i++) {
+            let patientName, familyMemberName;
+            if (allAppointments[i].familyMemberID) {
+                familyMemberName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
+            } else {
+                patientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+            }
+
+            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+
             const appoin = {
                 _id: allAppointments[i]._id,
-                patientName: FamilyMemberName,
+                patientName: familyMemberName || patientName, 
                 doctorName: DoctorName,
-                date: allFamilyAppointments[i].date,
-                onSite: allFamilyAppointments[i].onSite,
-                location: allFamilyAppointments[i].location,
-                status: allFamilyAppointments[i].status,
-                type: allFamilyAppointments[i].type,
-                isFamily: true,
-                relativePatientName: FamilyMember.patientID.name
+                date: allAppointments[i].date,
+                onSite: allAppointments[i].onSite,
+                location: allAppointments[i].location,
+                status: allAppointments[i].status,
+                type: allAppointments[i].type
             };
             result.push(appoin);
         }
+
         res.status(200).json(result);
     } catch (error) {
-      res.status(400).send(error);
+        res.status(400).send(error);
     }
 };
 
@@ -446,6 +444,37 @@ const followupappointment = async (req, res) => {
 };
 
 
+const followupappointment2 = async (req, res) => {
+    try {
+        const { appointmentID } = req.params;
+        const { date, onSite } = req.body; // Extract onSite from the request body
+
+        const originalAppointment = await AppointmentModel.findById(appointmentID);
+
+        if (!originalAppointment) {
+            console.error('Appointment not found');
+            return res.status(404).json({ error: "Appointment not found" });
+        }
+
+        const followUpAppointment = new AppointmentModel({
+            doctorID: originalAppointment.doctorID,
+            patientID: originalAppointment.patientID,
+            date: new Date(date),
+            onSite: onSite, // Use onSite when creating the follow-up appointment
+            location: "Same Location (Follow-Up Appointment)",
+            type: 'Follow Up'
+        });
+
+        await followUpAppointment.save();
+
+        res.status(200).json(followUpAppointment);
+    } catch (error) {
+        console.error(`Error: ${error}`);
+        res.status(500).json({ error: "Failed to request follow-up appointment" });
+    }
+ };
+
+
 const acceptFollowUp = async (req, res) => {
    try {
        const { appointmentID } = req.params;
@@ -514,5 +543,6 @@ module.exports = {
     followupappointment,
     addPrescription,
     acceptFollowUp,
-    revokeFollowUp
+    revokeFollowUp,
+    followupappointment2
 }
