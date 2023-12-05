@@ -44,9 +44,10 @@ const selectPatient = async(req, res) => {
 
 const filterappointment = async(req,res)=>{
     try{
-       const {date,time}=req.body;
-       const find=await mongoose.connection.useDb('Clinc').collection('appointments').find({Date:date,Time:time});
-       const filter = await find.toArray(); // Retrieve data as an array
+       const {doctorID} =  req.params;
+       const {date}=req.body;
+       const find=await appointment.find({doctorID:doctorID,Date:date});
+       const filter = await find.toArray(); 
        res.status(200).json(filter);
     }catch(error){
        res.status(400).json({error:error.message});
@@ -56,7 +57,7 @@ const filterappointment = async(req,res)=>{
    try{
       const {Name}=req.body;
       const find=await mongoose.connection.useDb('Clinc').collection('appointments').find({Name:Name});
-      const filter = await find.toArray(); // Retrieve data as an array
+      const filter = await find.toArray(); 
       res.status(200).json(filter);
    }catch(error){
       res.status(400).json({error:error.message});
@@ -466,8 +467,7 @@ const followupappointment = async (req, res) => {
 const followupappointment2 = async (req, res) => {
     try {
         const { appointmentID } = req.params;
-        const { date, onSite } = req.body; // Extract onSite from the request body
-
+        const { date, onSite } = req.body;  
         const originalAppointment = await AppointmentModel.findById(appointmentID);
 
         if (!originalAppointment) {
@@ -478,6 +478,7 @@ const followupappointment2 = async (req, res) => {
         const followUpAppointment = new AppointmentModel({
             doctorID: originalAppointment.doctorID,
             patientID: originalAppointment.patientID,
+            familyMemberID: originalAppointment.familyMemberID, // Add this line
             date: new Date(date),
             onSite: onSite, // Use onSite when creating the follow-up appointment
             location: "Same Location (Follow-Up Appointment)",

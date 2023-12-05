@@ -114,7 +114,7 @@ function ViewAppointmentsPatient() {
                     label="Date"
                     variant="outlined"
                     size="small"
-                    type="date"
+                    type="datetime-local"
                     value={dateFilter}
                     onChange={handleDateFilterChange}
                     style={{ marginRight: '16px' }}
@@ -190,7 +190,7 @@ function ViewAppointmentsPatient() {
         <TextField
             label="Follow-Up Date"
             variant="outlined"
-            type="date"
+            type="datetime-local"
             value={followUpDate}
             onChange={handleFollowUpDateChange}
         />

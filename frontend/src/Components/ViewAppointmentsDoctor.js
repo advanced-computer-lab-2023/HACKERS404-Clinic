@@ -2,26 +2,35 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
 
 function ViewAppointmentsDoctor() {
     const [appointments, setAppointments] = useState([]);
     const [statusFilter, setStatusFilter] = useState('');
     const [dateFilter, setDateFilter] = useState('');
-    const [followUpDate, setFollowUpDate] = useState('');
+    const [isOnSite, setIsOnSite] = useState(true);
     const [selectedAppointment, setSelectedAppointment] = useState(null);
     const { doctorID } = useParams();
+    const [rescheduleDialogOpen, setRescheduleDialogOpen] = useState(false);
+    const [followUpDialogOpen, setFollowUpDialogOpen] = useState(false);
+    const [followUpDate, setFollowUpDate] = useState('');
+
+
 
     useEffect(() => {
         axios
             .get(`http://localhost:8000/doctor/viewAppointments/${doctorID}`)
             .then((response) => {
-                const regularAppointments = response.data.filter(appointment => appointment.type === 'Appointment');
-                setAppointments(regularAppointments);
+                setAppointments(response.data); // Set all appointments
             })
             .catch((error) => {
                 console.error('Error fetching doctor data:', error);
             });
-    }, []);
+    }, [doctorID]);
 
     const handleStatusFilterChange = (event) => {
         setStatusFilter(event.target.value);
@@ -57,36 +66,49 @@ function ViewAppointmentsDoctor() {
 
     const handleFollowUp = (appointment) => {
         setSelectedAppointment(appointment);
-    };
-
-    const handleCloseFollowUp = () => {
-        setSelectedAppointment(null);
-        setFollowUpDate('');
+        setFollowUpDialogOpen(true);
     };
 
     const handleFollowUpDateChange = (event) => {
         setFollowUpDate(event.target.value);
     };
 
+    const handleOnSiteChange = (event) => {
+        setIsOnSite(event.target.value);
+        console.log(event.target.value); // Add this line
+    };
+
     const handleSaveFollowUp = async () => {
+        const onSiteBool = isOnSite === 'true'; // Convert the isOnSite value to a boolean
+    console.log(onSiteBool);
         try {
             await axios.put(`http://localhost:8000/doctor/followupappointmentforpatient/${selectedAppointment._id}`, {
                 date: followUpDate,
+                onSite: isOnSite === 'true', // Convert the isOnSite value to a boolean
             });
             setSelectedAppointment(null);
             setFollowUpDate('');
         } catch (error) {
-            console.log('Error saving follow-up:', error);
+            console.log('Error requesting follow-up:', error);
         }
     };
+ 
     const handleReschedule = (appointment) => {
         setSelectedAppointment(appointment);
+        setRescheduleDialogOpen(true);
     };
 
     const handleCloseReschedule = () => {
         setSelectedAppointment(null);
+        setRescheduleDialogOpen(false);
         setFollowUpDate('');
     };
+
+const handleCloseFollowUp = () => {
+    setSelectedAppointment(null);
+    setFollowUpDialogOpen(false);
+    setFollowUpDate('');
+};
 
     const handleReschuleDateChange = (event) => {
         setFollowUpDate(event.target.value);
@@ -132,7 +154,7 @@ function ViewAppointmentsDoctor() {
                     label="Date"
                     variant="outlined"
                     size="small"
-                    type="date"
+                    type="datetime-local"
                     value={dateFilter}
                     onChange={handleDateFilterChange}
                     style={{ marginRight: '16px' }}
@@ -185,7 +207,7 @@ function ViewAppointmentsDoctor() {
                 </Button>
             </div>
             <div>
-                <Button color="primary" component={RouterLink} onClick={() => handleFollowUp(appointment)}>
+                <Button color="primary" component={RouterLink} onClick={() => handleReschedule(appointment)}>
                     Reschedule Appointment
                 </Button>
             </div>
@@ -195,7 +217,7 @@ function ViewAppointmentsDoctor() {
                 </Button>
             </div>
             <div>
-                <Button color="primary" onClick={() => handleFollowUp(appointment)}>
+            <Button color="primary" onClick={() => handleFollowUp(appointment)}>
                     Follow-Up
                 </Button>
             </div>
@@ -208,26 +230,60 @@ function ViewAppointmentsDoctor() {
                 </Table>
             </div>
 
-            <Dialog open={!!selectedAppointment} onClose={handleCloseReschedule}>
-                <DialogTitle>Reschedule Date</DialogTitle>
-                <DialogContent>
-                    <TextField
-                        label="Reschedule Date"
-                        variant="outlined"
-                        type="datetime-local"
-                        value={followUpDate}
-                        onChange={handleReschuleDateChange}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleCloseReschedule} color="primary">
-                        Cancel
-                    </Button>
-                    <Button onClick={handleSavereschedule} color="primary">
-                        Save
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            <Dialog open={rescheduleDialogOpen} onClose={handleCloseReschedule}>
+    <DialogTitle>Reschedule Date</DialogTitle>
+    <DialogContent>
+        <TextField
+            label="Reschedule Date"
+            variant="outlined"
+            type="datetime-local"
+            value={followUpDate}
+            onChange={handleReschuleDateChange}
+        />
+    </DialogContent>
+    <DialogActions>
+        <Button onClick={handleCloseReschedule} color="primary">
+            Cancel
+        </Button>
+        <Button onClick={handleSavereschedule} color="primary">
+            Save
+        </Button>
+    </DialogActions>
+</Dialog>
+
+<Dialog open={followUpDialogOpen} onClose={handleCloseFollowUp}>
+    <DialogTitle>Follow-Up Date</DialogTitle>
+    <DialogContent>
+        <TextField
+            label="Follow-Up Date"
+            variant="outlined"
+            type="datetime-local"
+            value={followUpDate}
+            onChange={handleFollowUpDateChange}
+        />
+        <FormControl component="fieldset">
+            <FormLabel component="legend">On Site</FormLabel>
+            <RadioGroup
+                            row
+                            aria-label="onSite"
+                            name="row-radio-buttons-group"
+                            value={isOnSite.toString()} // Use isOnSite directly
+                            onChange={handleOnSiteChange}
+                        >
+                            <FormControlLabel value="true" control={<Radio />} label="Yes" />
+                            <FormControlLabel value="false" control={<Radio />} label="No" />
+                        </RadioGroup>
+        </FormControl>
+    </DialogContent>
+    <DialogActions>
+        <Button onClick={handleCloseFollowUp} color="primary">
+            Cancel
+        </Button>
+        <Button onClick={handleSaveFollowUp} color="primary">
+            Save
+        </Button>
+    </DialogActions>
+</Dialog>
         </div>
     );
 }

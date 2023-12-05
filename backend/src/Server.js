@@ -208,7 +208,7 @@ app.get("/patient/getUploadedFiles/:patientID", getUploadedFiles);
 app.get("/patient/viewDoctorSpecialtySessionPrice/:patientID", viewDoctorsBasedOnSpecialtyAndSessionPrice);
 app.get("/ViewMyPatients/:doctorID", getDoctorsPatients);
 app.post("/patient/deleteFile/:patientID/:fileName", deleteUploadedFile);
-app.post("/getAppointments",filterappointment);
+app.post("/getAppointments/:doctorID",filterappointment);
 app.post("/patient/create-checkout-session", createCheckoutSession);
 app.post("/patient/create-checkout-session-for-family", createCheckoutSessionForFamily);
 app.post("/namefilter",filterbyname);

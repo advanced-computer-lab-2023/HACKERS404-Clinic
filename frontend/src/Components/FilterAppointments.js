@@ -1,122 +1,82 @@
-import React, { Component } from "react";
-import axios from "axios";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import { useParams } from 'react-router-dom';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 
-export default class FilterByDateAndTime extends Component {
-  constructor(props) {
-    super(props);
 
-    this.onChangeDate = this.onChangeDate.bind(this);
-    this.onChangeTime = this.onChangeTime.bind(this);
+function FilterByDateAndTime() {
+  const [date, setDate] = useState('');
+  const [filteredAppointments, setFilteredAppointments] = useState([]);
+  const [dateFilter, setDateFilter] = useState('');
+  const [error, setError] = useState(null);
+  const {doctorID}=useParams();
+  const [appointments, setAppointments] = useState([]);
 
-    this.state = {
-      Date: "",
-      Time: "",
-      filteredData: [],
+  useEffect(() => {
+    const fetchAppointments = async () => {
+      try {
+        const response = await axios.get(`http://localhost:8000/doctor/viewAppointments/${doctorID}`);
+        setAppointments(response.data);
+      } catch (error) {
+        setError(error.message);
+      }
     };
-  }
 
-  onChangeDate(e) {
-    this.setState({
-      Date: e.target.value,
-    });
-  }
+    fetchAppointments();
+  }, [doctorID]);
 
-  onChangeTime(e) {
-    this.setState({
-      Time: e.target.value,
-    });
-  }
-
-  filterByDateAndTime = async () => {
-    const { Date, Time } = this.state;
-
-    try {
-      const response = await axios.post("http://localhost:8000/getAppointments", {
-        date: Date,
-        time: Time,
-      });
-      console.log("Filtered data:", response.data);
-
-      this.setState({
-        filteredData: response.data,
-      });
-    } catch (error) {
-      console.error("Error:", error);
-    }
+  const handleDateFilterChange = (event) => {
+    setDateFilter(event.target.value);
   };
+  
+  const filteredAppointmentsData = appointments.filter((appointment) => {
+    if (dateFilter && !appointment.date.startsWith(dateFilter)) {
+      return false;
+    }
+    return true;
+  });
 
-  render() {
-    const { Date, Time, filteredData } = this.state;
-
-    return (
-      <div>
-        <h3>Filter Data by Date and Time</h3>
-        <form>
-          <div className="form-group">
-            <label>Date: </label>
-            <input
-              type="text"
-              required
-              className="form-control"
-              value={Date}
-              onChange={this.onChangeDate}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Time: </label>
-            <input
-              type="text"
-              required
-              className="form-control"
-              value={Time}
-              onChange={this.onChangeTime}
-            />
-          </div>
-
-          <div className="form-group">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={this.filterByDateAndTime}
-            >
-              Filter
-            </button>
-          </div>
-        </form>
-
-        <h4>Filtered Data:</h4>
-        <table>
-          <thead>
-            <tr>
-            <th>Name</th>
-              <th>Email</th>
-              <th>Age</th>
-              <th>ContactNo</th>
-              <th>Medical History</th>
-              <th>Purpose</th>
-              <th>Date</th>
-              <th>Time</th>
-              {/* Add other table headers here */}
-            </tr>
-          </thead>
-          <tbody>
-            {filteredData.map((item, index) => (
-              <tr key={index}>
-                <td>{item.Name}</td>
-                <td>{item['Email']}</td>
-                <td>{item['Age']}</td>
-                <td>{item['ContactInfo']}</td>
-                <td>{item['Medical History']}</td>
-                <td>{item['Purpose']}</td>
-                <td>{item['Date']}</td>
-                <td>{item['Time']}</td>
-                {/* Add other table data fields here */}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  }
+  return (
+    <div>
+      <h1>Doctor Appointments</h1>
+      <TextField
+                    label="Date"
+                    variant="outlined"
+                    size="small"
+                    type="datetime-local"
+                    value={dateFilter}
+                    onChange={handleDateFilterChange}
+                    style={{ marginRight: '16px' }}
+                />
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+      <table>
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Date</th>
+            <th>On Site</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+                <TableBody>
+          {filteredAppointmentsData.map((appointment) => (
+            <TableRow key={appointment._id}>
+              <TableCell>{appointment.patientName}</TableCell>
+              <TableCell>{appointment.doctorName}</TableCell>
+              <TableCell>{appointment.date}</TableCell>
+              <TableCell>{appointment.onSite ? 'Yes' : 'No'}</TableCell>
+              <TableCell>{appointment.location}</TableCell>
+              <TableCell>{appointment.status}</TableCell>
+              <TableCell>{appointment.type}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </table>
+    </div>
+  );
 }
+
+export default FilterByDateAndTime;
