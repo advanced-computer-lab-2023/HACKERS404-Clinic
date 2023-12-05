@@ -123,6 +123,23 @@ const getPatientDoctorAppointments = async (req, res) => {
     }
 };
 
+const sendTextToPatientDoctor = async(req, res) => {
+    try{
+        const {patientUserID, doctorUserID} = req.query;
+        const {messageBody} = req.body;
+        const ChatRoom = await ChatRoomModel.findOne({firstParticipantID: patientUserID, secondParticipantID: doctorUserID});
+        const Message = {
+            body: messageBody,
+            senderID: doctorUserID
+        };
+        ChatRoom.messages.push(Message);
+        ChatRoom.save();
+        res.status(200).json(ChatRoom.messages);
+    }catch(error){
+        res.status(400).json(error)
+    }
+};
+
 const cancelAppointmentDoctor = async (req, res) => {
    try {
        const { appointmentID } = req.params;
@@ -544,5 +561,6 @@ module.exports = {
     addPrescription,
     acceptFollowUp,
     revokeFollowUp,
-    followupappointment2
+    followupappointment2,
+    sendTextToPatientDoctor
 }

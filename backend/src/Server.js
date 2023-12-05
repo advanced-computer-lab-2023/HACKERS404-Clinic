@@ -135,7 +135,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
   addPrescription,
   acceptFollowUp,
   revokeFollowUp,
-  followupappointment2} = require("./routes/DoctorController");
+  followupappointment2,
+  sendTextToPatientDoctor} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
@@ -242,6 +243,18 @@ app.put("/patient/cancelAppointmentforfamilymemeber/:patientID",cancelAppointmen
 app.put("/doctor/followupappointmentforpatient/:appointmentID",followupappointment2);
 app.get("/patient/getUserDataID", getPatientUserDataID);
 app.post("/patient/sendMessageToDoctor", sendTextToDoctorPatient);
+app.post("/doctor/sendMessageToPatient", sendTextToPatientDoctor);
+
+const ChatRoomModel = require("./model/ChatRoom");
+app.get("/getMessagesFromChatRoom", async(req, res) => {
+  try{
+    const {patientUserID, doctorUserID} = req.query;
+    const ChatRoom = await ChatRoomModel.findOne({firstParticipantID: patientUserID, secondParticipantID: doctorUserID});
+    res.status(200).json({messages: ChatRoom.messages});
+  }catch(error){
+    res.status(400).json(error);
+  }
+});
 
 app.use(session({
   secret: 'none',   
