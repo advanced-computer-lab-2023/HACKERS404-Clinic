@@ -25,3 +25,6 @@ const chatRoomSchema = new Schema({
         default: []
     }
 });
+
+const ChatRoom = mongoose.model('ChatRoom', chatRoomSchema);
+module.exports = ChatRoom;
