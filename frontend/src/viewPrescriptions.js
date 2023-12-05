@@ -47,57 +47,54 @@ import {MenuItem} from '@mui/material';
   //   .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
 
   return (
-        <div>
-          <h1>Prescriptions</h1>
-          {/* <TextField label="Search by date" variant="outlined" onChange={handleSearch} />
-          <FormControl variant="outlined" sx={{ m: 1, minWidth: 120 }}>
-            <InputLabel id="filled-select-label">Show Filled</InputLabel>
-            <Select
-              labelId="filled-select-label"
-              id="filled-select"
-              value={showFilled}
-              onChange={handleShowFilled}
-              label="Show Filled"
-            >
-              <MenuItem value="all">All</MenuItem>
-              <MenuItem value="filled">Filled</MenuItem>
-              <MenuItem value="unfilled">Unfilled</MenuItem>
-            </Select>
-          </FormControl>
-          <TextField label="Search by doctor" variant="outlined" onChange={handleSearchDoctor} /> */}
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Patient</TableCell>
-                <TableCell>Doctor</TableCell>
-                <TableCell>Date</TableCell>
-                <TableCell>Diagnosis</TableCell>
-                <TableCell>Medication</TableCell>
-                <TableCell>Filled</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {prescriptions.map((prescription) => (
-                <TableRow key={prescription._id}>
-                  <TableCell>{prescription.patientName}</TableCell>
-                  <TableCell>{prescription.doctorName}</TableCell>
-                  <TableCell>{prescription.date}</TableCell>
-                  <TableCell>{prescription.diagnosis}</TableCell>
-                  <TableCell>{prescription.medication.join(", ")}</TableCell>
-                  <TableCell>{(prescription.filled)? "Yes" : "No"}</TableCell>
-                  <TableCell>
-                    <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/patient-dashboard/${patientID}/selectPrescription/${prescription._id}`}>
-                      Select Prescription
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <Button color="primary"  component={RouterLink} to={pathToPatientDashboard}>
-            Back
-            </Button>
-        </div>
+    <div>
+      <h1>Prescriptions</h1>
+      {/* ... (search and filter components) */}
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>Patient</TableCell>
+            <TableCell>Doctor</TableCell>
+            <TableCell>Date</TableCell>
+            <TableCell>Diagnosis</TableCell>
+            <TableCell>Medication</TableCell>
+            <TableCell>Filled</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {prescriptions.map((prescription) => (
+            <TableRow key={prescription._id}>
+              <TableCell>{prescription.patientName}</TableCell>
+              <TableCell>{prescription.doctorName}</TableCell>
+              <TableCell>{prescription.date}</TableCell>
+              <TableCell>{prescription.diagnosis}</TableCell>
+              <TableCell>
+                {prescription.medication.map((medication, index) => (
+                  <div key={index}>
+                    <div>Medicine: {medication.medicine}</div>
+                    <div>Dosage: {medication.dosage}</div>
+                  </div>
+                ))}
+              </TableCell>
+              <TableCell>{prescription.filled ? "Yes" : "No"}</TableCell>
+              <TableCell>
+                <Button
+                  color="primary"
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={`/patient-dashboard/${patientID}/selectPrescription/${prescription._id}`}
+                >
+                  Select Prescription
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Button color="primary" component={RouterLink} to={pathToPatientDashboard}>
+        Back
+      </Button>
+    </div>
   );
-}
+};
 export default Prescriptions;

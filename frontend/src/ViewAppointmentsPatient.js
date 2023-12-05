@@ -18,17 +18,23 @@ function ViewAppointmentsPatient() {
     const [selectedAppointment, setSelectedAppointment] = useState(null);
     const [isOnSite, setIsOnSite] = useState(false);
 
-    useEffect(() => {
-        axios
-            .get(`http://localhost:8000/patient/viewAppointments/${patientID}`)
-            .then((response) => {
-                setAppointments(response.data);
-                console.log(response.data); // Log the data here
-            })
-            .catch((error) => {
-                console.error('Error fetching doctor data:', error);
-            });
-    }, []);
+      useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const appointmentsResponse = await axios.get(`http://localhost:8000/patient/viewAppointments/${patientID}`);
+                const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
+
+                // Combine appointments from both sources
+                const allAppointments = [...appointmentsResponse.data, ...familyAppointmentsResponse.data];
+
+                setAppointments(allAppointments);
+            } catch (error) {
+                console.error('Error fetching appointments data:', error);
+            }
+        };
+
+        fetchData();
+    }, [patientID]);
 
     const handleStatusFilterChange = (event) => {
         setStatusFilter(event.target.value);
@@ -40,7 +46,7 @@ function ViewAppointmentsPatient() {
 
     const handleCancel = async (id) => {
         try{
-            await axios.put(`http://localhost:8000/patient/cancelAppointment/${id}`).catch(error => console.log(error));
+            await axios.get(`http://localhost:8000/patient/cancelAppointment/${id}/${patientID}`).catch(error => console.log(error));
         }catch(error){
             //
         }
@@ -156,7 +162,7 @@ function ViewAppointmentsPatient() {
                                 <TableCell>{appointment.type}</TableCell>
                                 <TableCell>
                                     {(appointment.status == "Cancelled")? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id)}>
+                                        <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id, appointment.patientID)}>
                                         Cancel Appointment
                                     </Button>}
                                 </TableCell>
@@ -207,6 +213,6 @@ function ViewAppointmentsPatient() {
 </Dialog>
         </div>
     );
-                                }
+}
                                 
-                                export default ViewAppointmentsPatient;
+export default ViewAppointmentsPatient;

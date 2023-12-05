@@ -109,7 +109,9 @@ const {addFamilyMember,
   viewuploadeddocuments,
   viewSubscribedPackages,
   requestFollowUpAppointment,
-  hasAppointmentWithDoctor
+  hasAppointmentWithDoctor,
+  getAppointmentsFamilyMember,
+  cancelAppointmentfamilymemeber
 } = require("./routes/PatientController");
   
 const {filterAppointmentsByDateOrStatusDoctor,
@@ -130,13 +132,16 @@ const {filterAppointmentsByDateOrStatusDoctor,
   followupappointment,
   addPrescription,
   acceptFollowUp,
-  revokeFollowUp} = require("./routes/DoctorController");
+  revokeFollowUp,
+  followupappointment2} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
   updateSubscription,
   deleteSubscription,
   cancelSubscription } = require('./routes/Subcriptions-API');
+
+  const generatePrescriptionPDF = require('./routes/DownloadPDF');
 
 mongoose.set('strictQuery', false);
 
@@ -216,7 +221,7 @@ app.post("/uploadFile/:patientID", upload.single('file'), uploadFile);
 app.post("/linkPatient/:patientID", linkPatientAsFamilyMember);
 app.put("/doctor/addAvailableAppointments/:doctorID",addAvailableAppointments);
 app.put("/doctor/addHealthRecords/:patientID",addHealthRecords);
-app.put("/patient/cancelAppointment/:appointmentID", cancelAppointmentPatient);
+app.get("/patient/cancelAppointment/:appointmentID/:patientID", cancelAppointmentPatient);
 app.put("/patient/postponeAppointment/:appointmentID", postponeAppointmentPatient);
 app.get("/doctor/viewAppointments/:doctorID", getPatientDoctorAppointments);
 app.get("/doctor/getWalletBalance/:doctorID", getWalletBalanceDoctor);
@@ -230,6 +235,9 @@ app.get("/patient/viewuploadeddocuments/:patientID",viewuploadeddocuments);
 app.post("/doctor/addPrescription/:patientID/:doctorID",addPrescription);
 app.post("/Admindashboard/add-admin", createAdmin);
 app.get("/patient/:patientID/hasAppointmentWithDoctor/:doctorID", hasAppointmentWithDoctor);
+app.get("/patient/getfamilymemeberappointments/:patientID",getAppointmentsFamilyMember);
+app.put("/patient/cancelAppointmentforfamilymemeber/:patientID",cancelAppointmentfamilymemeber);
+app.put("/doctor/followupappointmentforpatient/:appointmentID",followupappointment2);
 
 app.use(session({
   secret: 'none',   
@@ -292,3 +300,5 @@ app.put('/patient/requestFollowUpAppointment/:appointmentID', requestFollowUpApp
 
 app.put("/doctor/acceptFollowUp/:appointmentID", acceptFollowUp);
 app.put("/doctor/revokeFollowUp/:appointmentID", revokeFollowUp);
+
+app.get('/generatePrescriptionPDF/:prescriptionID', generatePrescriptionPDF);

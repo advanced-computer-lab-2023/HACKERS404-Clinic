@@ -229,9 +229,10 @@ const makeAppointmentForFamilyWithWallet = async(req, res) => {
         if(onSite && (!location || location === "")){
             return res.status(400).json({message: "location was not entered"});
         }
-        const FamilyAppointment = await FamilyAppointmentModel.create({
+        const FamilyAppointment = await AppointmentModel.create({
             familyMemberID: FamilyMember._id,
             doctorID,
+            patientID,
             date,
             onSite: (onSite == "Yes") ? true : false,
             location: (onSite == "Yes") ? location : ""
@@ -297,28 +298,65 @@ const makeAppointmentWithDoctor = async(req, res) => {
     }
 };
 
-const getAppointmentsPatient = async(req, res) => {
-    try{
-        const {patientID} = req.params;
-        const allAppointments = await AppointmentModel.find({patientID: patientID});
+const getAppointmentsPatient = async (req, res) => {
+    try {
+        const { patientID } = req.params;
+        const allAppointments = await AppointmentModel.find({ patientID: patientID });
         let result = [];
-        for(let i = 0; i < allAppointments.length; i++){
-            const PatientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+
+        for (let i = 0; i < allAppointments.length; i++) {
+            let patientName, familyMemberName;
+            if (allAppointments[i].familyMemberID) {
+                familyMemberName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
+            } else {
+                patientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+            }
+
+            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+
+            const appoin = {
+                _id: allAppointments[i]._id,
+                patientName: familyMemberName || patientName, 
+                doctorName: DoctorName,
+                date: allAppointments[i].date,
+                onSite: allAppointments[i].onSite,
+                location: allAppointments[i].location,
+                status: allAppointments[i].status,
+                type: allAppointments[i].type
+            };
+            result.push(appoin);
+        }
+
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).send(error);
+    }
+};
+
+const getAppointmentsFamilyMember = async (req, res) => {
+    try {
+        const { patientID } = req.params;
+        const allAppointments = await FamilyAppointmentModel.find({ patientID: patientID });
+        let result = [];
+
+        for (let i = 0; i < allAppointments.length; i++) {
+            const PatientName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
             const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
             const appoin = {
-                _id: allAppointments[i]._id,    
+                _id: allAppointments[i]._id,
                 patientName: PatientName,
                 doctorName: DoctorName,
                 date: allAppointments[i].date,
                 onSite: allAppointments[i].onSite,
                 location: allAppointments[i].location,
                 status: allAppointments[i].status,
-                type: allAppointments[i].type // Add the type field here
+                type: allAppointments[i].type
             };
             result.push(appoin);
         }
+
         res.status(200).json(result);
-    }catch(error){
+    } catch (error) {
         res.status(400).send(error);
     }
 };
@@ -327,6 +365,18 @@ const cancelAppointmentPatient = async (req, res) =>{
     try{
         const {appointmentID} = req.params;
         const appointment = await AppointmentModel.findById(appointmentID);
+        appointment.status = "Cancelled";
+        appointment.save();
+        res.status(200).json(appointment);
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
+const cancelAppointmentfamilymemeber = async (req, res) =>{
+    try{
+        const {patientID} = req.params;
+        const appointment = await FamilyAppointmentModel.findById(patientID);
         appointment.status = "Cancelled";
         appointment.save();
         res.status(200).json(appointment);
@@ -714,5 +764,7 @@ module.exports = {
     viewuploadeddocuments,
     viewSubscribedPackages,
     requestFollowUpAppointment,
-    hasAppointmentWithDoctor
+    hasAppointmentWithDoctor,
+    getAppointmentsFamilyMember,
+    cancelAppointmentfamilymemeber
 }
