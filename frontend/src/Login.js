@@ -181,9 +181,14 @@ function Login() {
                          Forgot password?
                      </RouterLink>
                      </p>
+                     {error && 
+                         <p style={{ color: 'red', fontSize: '18px', marginTop: '20px' }}>
+                             {error}
+                         </p>
+                     }
                </Container>
             
-            {error && <p>{error}</p>}
+            
         </div>
     );
 }
