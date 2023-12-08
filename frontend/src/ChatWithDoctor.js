@@ -3,6 +3,8 @@ import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, TextField, Button, FormControl, InputLabel, MenuItem, Select, Grid, IconButton, Divider, InputBase, Paper, Container } from '@mui/material';
 import { useParams, Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Send } from '@mui/icons-material';
+import { firestore } from './Firebase';
+import {addDoc, collection, getDocs, doc, getDoc, updateDoc} from 'firebase/firestore'
 
 function ChatWithDoctor({patientView}){
     const {doctorID, patientID} = useParams();
@@ -10,6 +12,8 @@ function ChatWithDoctor({patientView}){
     const [allMessages, setAllMessages] = useState([]);
     const [patientUserID, setPatientUserID] = useState();
     const [doctorUserID, setDoctorUserID] = useState();
+    const [firestoreData, setFirestoreData] = useState([]);
+    const [docID, setDocID] = useState("");
     let i = 0;
 
     window.onload = async() => {
@@ -19,13 +23,53 @@ function ChatWithDoctor({patientView}){
             setDoctorUserID(res.data.doctorUserID);
         })
         .catch(error => console.error(error));
+        await getDocs(collection(firestore, "ChatRooms"))
+        .then(async (querySnapshot) => {
+            const data = querySnapshot.docs.map((doc) => ({...doc.data(), id: doc.id}));
+            console.log(data);
+            let present = false;
+            let ChatRoom;
+            for(let i = 0; i < data.length; i++){
+                if(data[i].firstParticipantID == patientID && data[i].secondParticipantID == doctorID){
+                    present = true;
+                    ChatRoom = data[i];
+                    break;
+                }
+            }
+            console.log(present);
+            if(!present){
+                const chatRoomDoc = {
+                    firstParticipantID: patientID,
+                    secondParticipantID: doctorID,
+                    messages: []
+                };
+                setFirestoreData([]);
+                const document = await addDoc(collection(firestore, "ChatRooms"), chatRoomDoc);
+                setDocID(document.id);
+                console.log(docID);
+            }else {
+                setDocID(ChatRoom.id);
+                setFirestoreData(ChatRoom);
+                setAllMessages(ChatRoom.messages);
+            }
+        })
+        .catch(error => console.log(error.message));
     };
 
     useEffect(() => {
-        if(doctorUserID && patientUserID){
-            axios.get(`http://localhost:8000/getMessagesFromChatRoom?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`)
-            .then((res) => {
-                setAllMessages(res.data.messages);
+        if(doctorUserID && patientUserID && docID){
+            // axios.get(`http://localhost:8000/getMessagesFromChatRoom?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`)
+            // .then((res) => {
+            //     setAllMessages(res.data.messages);
+            // })
+            // .catch(error => console.error(error));
+            const docRef = doc(firestore, "ChatRooms", docID);
+            const docSnapshot = getDoc(docRef)
+            .then((e) => {
+                if(e.exists()){
+                    setFirestoreData(e.data());
+                    setAllMessages(e.data().messages);
+                }
             })
             .catch(error => console.error(error));
         }
@@ -36,14 +80,19 @@ function ChatWithDoctor({patientView}){
         console.log(`The Message Is: ${message}`);
         // setAllMessages(allMessages.concat([message]));
         // setMessage("");
+        const docRef = doc(firestore, "ChatRooms", docID);
         if(patientView){
-            axios.post(`http://localhost:8000/patient/sendMessageToDoctor?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
-            .then((res) => {})
-            .catch(error => console.error(error));
+            // axios.post(`http://localhost:8000/patient/sendMessageToDoctor?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
+            // .then((res) => {})
+            // .catch(error => console.error(error));
+            firestoreData.messages.push({body: message, senderID: patientUserID});
+            await updateDoc(docRef, firestoreData);
         }else {
-            axios.post(`http://localhost:8000/doctor/sendMessageToPatient?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
-            .then((res) => {})
-            .catch(error => console.error(error));
+            // axios.post(`http://localhost:8000/doctor/sendMessageToPatient?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
+            // .then((res) => {})
+            // .catch(error => console.error(error));
+            firestoreData.messages.push({body: message, senderID: doctorUserID});
+            await updateDoc(docRef, firestoreData);
         }
         setMessage("");
     }
