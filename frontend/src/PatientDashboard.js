@@ -1,16 +1,26 @@
-import { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import { format, addYears } from 'date-fns'; // Import format and addYears from date-fns
-import { ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 import HealthPackagesList from './HealthPackagesList';
 import { AuthContext } from './App';
-import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, Accessibility, EditAttributes } from '@mui/icons-material';
 import HealthPackage from './HealthPackage';
+import React, { useEffect, useState, useContext } from 'react';
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes } from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteIcon from '@mui/icons-material/Delete';
+import {
+  AppBar, Typography, Button, Toolbar, Container,
+   List, ListItem, ListItemText, IconButton, Divider, Paper,Drawer} from '@mui/material';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
+import NotificationsIcon from '@mui/icons-material/Notifications';
 
-function PatientDashboard() {
+
+
+
+
+function PatientDashboard() {   
     const { setIsAuthenticated } = useContext(AuthContext);
+    setIsAuthenticated(true);
     const navigate = useNavigate();
     const [balance, setBalance] = useState(0);
     const {patientID} = useParams();
@@ -27,7 +37,46 @@ function PatientDashboard() {
     const [latestPackage, setLatestPackage] = useState(null);
     const [message, setMessage] = useState(null);
     const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
+    const [notifications, setNotifications] = useState([]);
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const [openNotifications, setOpenNotifications] = useState(false);
 
+    
+    const toggleDrawer = (open) => (event) => {
+        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+            return;
+        }
+        setDrawerOpen(open);
+    };
+    const dismissNotification = async (notificationId, index) => {
+        try { const response = await axios.delete(`http://localhost:8000/patient/dismissAllNotifications/${patientID}`);
+            setNotifications((prevNotifications) => prevNotifications.filter((_, i) => i !== index));
+        } catch (error) {
+            console.error('Error dismissing a notification:', error);
+        }
+    };
+
+
+  
+      
+    
+      useEffect(() => {
+        const fetchNotifications = async () => {
+            try {
+                const response = await axios.get(`http://localhost:8000/patient/getNotifications/${patientID}`);
+                setNotifications(response.data.notifications);
+                
+            } catch (error) {
+                console.error('Error fetching notifications:', error);
+            }
+        };
+    
+        fetchNotifications();
+        const intervalId = setInterval(fetchNotifications, 30000); // Fetch every 30 seconds
+    
+        return () => clearInterval(intervalId); // Clear interval on component unmount
+    }, [patientID]);
+    
 
 
     useEffect(() => {
@@ -83,10 +132,42 @@ function PatientDashboard() {
       }
   };
 
+
+ 
+  const NotificationSidebar = () => (
+    <Drawer anchor="right" open={openNotifications} onClose={() => setOpenNotifications(false)}>
+      <Paper style={{ width: 300, padding: '16px' }} elevation={3}>
+        <Typography variant="h6" style={{ textAlign: 'center' }}>Notifications</Typography>
+        <IconButton style={{ position: 'absolute', top: 0, right: 0 }} onClick={() => setOpenNotifications(false)}>
+          <CloseIcon />
+        </IconButton>
+        <Divider />
+        <List>
+          {notifications.map((notification, index) => (
+            <ListItem key={notification._id} style={{ backgroundColor: '#f4f4f4', marginBottom: '10px', borderRadius: '4px' }}>
+              <ListItemText primary={notification.message} />
+              <IconButton onClick={() => dismissNotification(notification._id, index)}>
+                <DeleteIcon />
+              </IconButton>
+            </ListItem>
+          ))}
+          <ListItem button onClick={dismissNotification}>
+            <ListItemText primary="Dismiss All" />
+            <DeleteIcon />
+          </ListItem>
+        </List>
+      </Paper>
+    </Drawer>
+  );
+
     return (
         <div>
+            
+            <NotificationSidebar />
+               
             <AppBar>
                 <Toolbar>
+                    
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Patient Dashboard
                     </Typography>
@@ -97,7 +178,22 @@ function PatientDashboard() {
                     Logout
                     </Button>
                 </Toolbar>
+              
             </AppBar>
+            <AppBar position="static">
+             <Toolbar>
+    {/* Other items */}
+    <IconButton color="inherit" onClick={() => setOpenNotifications(true)}>
+        <NotificationsIcon />
+    </IconButton>
+    <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
+        Notifications
+    </Typography>
+    {/* Logout button or other items */}
+</Toolbar>
+            </AppBar>
+            <NotificationSidebar /> 
+          
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px', flexWrap:'wrap',}}>
                 <Button color='primary' variant='contained' size='large' startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
                     Add Family Member

@@ -71,13 +71,19 @@ import ChatWithDoctor from './ChatWithDoctor';
   function ProtectedRoute({ children }) {
     const { isAuthenticated } = useContext(AuthContext);
     const location = useLocation();
-
-    if (!isAuthenticated) {
-        return <Navigate to="/" state={{ from: location }} replace />;
+  
+    // Check if the current location is the login page
+    const isLoginPage = location.pathname === "/";
+  
+    // If not authenticated and not on the login page, redirect to the login page
+    if (!isAuthenticated && !isLoginPage) {
+      return <Navigate to="/" state={{ from: location }} replace />;
     }
-
-    return children; // Render the child components if user is authenticated
-}
+  
+    // Render the child components if user is authenticated or on the login page
+    return children;
+  }
+  
 
 
 
@@ -94,15 +100,15 @@ import ChatWithDoctor from './ChatWithDoctor';
             <Route path="/" element={<Login />} />
             <Route path="/patient-dashboard/:patientId/video" element={<VideoCall />} />
             <Route path="/doctor-dashboard/:doctorId/video" element={<VideoCall2 />} />
-            <Route path="/AdminDashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/AdminDashboard" element={<AdminDashboard />} />
             <Route path="/AdminDashboard/healthpackges" element={<HealthPackges />} />
             <Route path="/AdminDashboard/healthpackges/edit/:healthpackgesID" element={<HealthPackgesEdit />} />
             <Route path="/doctor-dashboard/:doctorID/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists" element={<ViewDoctorPatients />} />
             <Route path="/doctor-dashboard/:doctorID/SearchPatientsbyname" element={<SearchPatientsbyname/>}/>
             <Route path='/doctor-dashboard/:doctorID/FilterAppointments' element={<FilterAppointments/>}/>
-            <Route path='/patient-dashboard/:patientID' element={<ProtectedRoute><PatientDashboard/></ProtectedRoute>}/>
-            <Route path="/doctor-dashboard/:doctorID" element={<ProtectedRoute><DoctorDashboard /></ProtectedRoute>} />
+            <Route path='/patient-dashboard/:patientID' element={<PatientDashboard/>}/>
+            <Route path="/doctor-dashboard/:doctorID" element={<DoctorDashboard />} />
             <Route path='/patient-dashboard/:patientID/addFamilyMember' element={<AddFamilyMemberForm/>}/>
             <Route path='/patient-dashboard/:patientID/viewFamilyMembers' element={<FamilyMembersView/>}/>
             <Route path='/patient-dashboard/:patientID/viewDoctors' element={<ViewDoctors/>}/>

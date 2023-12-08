@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState ,setNotifications} from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
@@ -43,14 +43,33 @@ function ViewAppointmentsDoctor() {
     const handleCancel = async (id) => {
         try {
             await axios.put(`http://localhost:8000/doctor/cancelAppointment/${id}`);
+            alert("Appointment cancelled successfully.");
+            window.location.reload();
+
+            const appointment = appointments.find(app => app._id === id);
+    
+            if (appointment && appointment.patientID) {
+                const response = await axios.get(`http://localhost:8000/patient/getNotifications/${appointment.patientID}`);
+                
+            }
         } catch (error) {
             console.log('Error cancelling appointment:', error);
         }
     };
+    
 
     const handlePostpone = async (id) => {
         try {
             await axios.put(`http://localhost:8000/doctor/postponeAppointment/${id}`);
+            alert("Appointment postponed successfully.");
+            window.location.reload();
+
+            const appointment = appointments.find(app => app._id === id);
+    
+            if (appointment && appointment.patientID) {
+                const response = await axios.get(`http://localhost:8000/patient/getNotifications/${appointment.patientID}`);
+                
+            }
         } catch (error) {
             console.log('Error postponing appointment:', error);
         }
@@ -97,6 +116,9 @@ function ViewAppointmentsDoctor() {
         setSelectedAppointment(appointment);
         setRescheduleDialogOpen(true);
     };
+ 
+    
+    
 
     const handleCloseReschedule = () => {
         setSelectedAppointment(null);
@@ -114,17 +136,38 @@ const handleCloseFollowUp = () => {
         setFollowUpDate(event.target.value);
     };
 
-    const handleSavereschedule = async () => {
-        try {
-            await axios.put(`http://localhost:8000/doctor/followupappointment/${selectedAppointment._id}`, {
-                date: followUpDate,
-            });
-            setSelectedAppointment(null);
-            setFollowUpDate('');
-        } catch (error) {
-            console.log('Error saving follow-up:', error);
+    const handleSaveReschedule = async (id) => {
+        if (selectedAppointment && followUpDate) {
+            try {
+                await axios.put(`http://localhost:8000/doctor/followupappointment/${selectedAppointment._id}`, {
+                    date: followUpDate,
+                });
+    
+                alert("Appointment rescheduled successfully.");
+                window.location.reload();
+
+                setAppointments(prevAppointments => prevAppointments.map(app => 
+                    app._id === selectedAppointment._id ? { ...app, date: followUpDate } : app
+                ));
+                setSelectedAppointment(null);
+                setFollowUpDate('');
+                setRescheduleDialogOpen(false);
+
+                const appointment = appointments.find(app => app._id === id);
+    
+                if (appointment && appointment.patientID) {
+                    const response = await axios.get(`http://localhost:8000/patient/getNotifications/${appointment.patientID}`);
+                    
+                }
+            } catch (error) {
+                console.error('Error rescheduling appointment:', error);
+                alert("Failed to reschedule the appointment.");
+            }
+        } else {
+            alert("Please select a new date to reschedule the appointment.");
         }
     };
+    
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
         if (statusFilter && !appointment.status.includes(statusFilter)) {
@@ -245,7 +288,7 @@ const handleCloseFollowUp = () => {
         <Button onClick={handleCloseReschedule} color="primary">
             Cancel
         </Button>
-        <Button onClick={handleSavereschedule} color="primary">
+        <Button onClick={handleSaveReschedule} color="primary">
             Save
         </Button>
     </DialogActions>
