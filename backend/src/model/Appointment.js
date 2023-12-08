@@ -34,7 +34,7 @@ const appointmentSchema = new Schema({
     status: {
         type: String,
         required: false,
-        enum: ["Pending", "Cancelled", "Postponed", "Completed", "Rejected"],
+        enum: ["Pending", "Cancelled","Cancelled2", "Postponed", "Completed", "Rejected","Rescheduled","Rescheduled2"],
         default: "Pending"
     },
     type: {

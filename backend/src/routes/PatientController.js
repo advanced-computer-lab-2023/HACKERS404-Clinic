@@ -13,7 +13,10 @@ const { default: Stripe } = require("stripe");
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcrypt');
+const sendEmail = require('./email');
 
+
+const DoctorNotification = require("../model/DoctorNotification");
 
 require('dotenv').config();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -217,44 +220,60 @@ const viewResgisteredFamilyMembers = async(req, res) => {
 
 const makeAppointmentForFamilyWithWallet = async(req, res) => {
     try{
-        const {patientID, doctorID} = req.params;
-        const {nationalID, location, date, onSite, sessionPrice, credit} = req.query;
+        const { patientID, doctorID } = req.params;
+        const { nationalID, location, date, onSite, sessionPrice, credit } = req.query;
         const Patient = await PatientModel.findById(patientID);
         const Doctor = await DoctorModel.findById(doctorID);
-        const FamilyMember = await FamilyMemberModel.findOne({nationalID, patientID});
-        if(Patient.walletBalance < sessionPrice && !credit){
-            return res.status(400).json({message: "Not Enough Balance In The Wallet"});
+        const FamilyMember = await FamilyMemberModel.findOne({ nationalID, patientID });
+       const Email = Doctor.email;
+        if (Patient.walletBalance < sessionPrice && !credit) {
+            return res.status(400).json({ message: "Not Enough Balance In The Wallet" });
         }
-        console.log(`${onSite} and ${location} on ${date} Costing ${sessionPrice} For ${nationalID}`);
+
         const theDate = new Date(date);
-        if(onSite && (!location || location === "")){
-            return res.status(400).json({message: "location was not entered"});
+        if (onSite && (!location || location === "")) {
+            return res.status(400).json({ message: "Location was not entered" });
         }
+
         const FamilyAppointment = await AppointmentModel.create({
             familyMemberID: FamilyMember._id,
             doctorID,
             patientID,
-            date,
+            date: theDate,
             onSite: (onSite == "Yes") ? true : false,
             location: (onSite == "Yes") ? location : ""
         });
+
         let newAvailableSlots = [];
-        for(let i = 0; i < Doctor.availableSlots.length; i++){
-            if(Doctor.availableSlots[i].getTime() !== theDate.getTime()){
+        for (let i = 0; i < Doctor.availableSlots.length; i++) {
+            if (Doctor.availableSlots[i].getTime() !== theDate.getTime()) {
                 newAvailableSlots.push(Doctor.availableSlots[i]);
             }
         }
-        if(!credit){
+
+        if (!credit) {
             Patient.walletBalance -= parseInt(sessionPrice);
         }
         Doctor.walletBalance += parseInt(sessionPrice);
         Doctor.availableSlots = newAvailableSlots;
-        Patient.save();
-        Doctor.save();
-        res.status(200).json({message: `Successfully Created the Appointment with ID ${FamilyAppointment._id}.`});
-    }catch(error){
+
+        await Patient.save();
+        await Doctor.save();
+
+        // Create and save the notification for the doctor
+        const notificationMessage = `New appointment for family member ${FamilyMember.name} scheduled on ${theDate.toDateString()}.`;
+        await DoctorNotification.create({
+            doctorID: doctorID,
+            message: notificationMessage,
+            date: new Date()
+        });
+
+        await sendEmail(Email, 'Appointment made for Family Member', notificationMessage);
+
+        res.status(200).json({ message: `Successfully created the appointment with ID ${FamilyAppointment._id}.` });
+    } catch (error) {
         console.log(error.message);
-        res.status(400).json({message: error.message});
+        res.status(400).json({ message: error.message });
     }
 };
 
@@ -286,53 +305,63 @@ const sendTextToDoctorPatient = async(req, res) => {
     }
 }
 
-const makeAppointmentWithDoctor = async(req, res) => {
-    try{
-        console.log("Entered");
-        const {patientID, doctorID} = req.params;
+const makeAppointmentWithDoctor = async (req, res) => {
+    try {
+        const { patientID, doctorID } = req.params;
         const Patient = await PatientModel.findById(patientID);
         const Doctor = await DoctorModel.findById(doctorID);
-        const {date, onSite, location, sessionPrice, credit} = req.query;
-        if(Patient.walletBalance < sessionPrice && !credit){
-            return res.status(400).json({message: "Not Enough Balance In The Wallet"});
+        const { date, onSite, location, sessionPrice, credit } = req.query;
+        const Email = Doctor.email;
+        if (Patient.walletBalance < sessionPrice && !credit) {
+            return res.status(400).json({ message: "Not enough balance in the wallet" });
         }
-        console.log(`${onSite} and ${location} on ${date} Costing ${sessionPrice}`);
+
         const theDate = new Date(date);
-        if(onSite && (!location || location === "")){
-            return res.status(400).json({message: "location was not entered"});
+        if (onSite && (!location || location === "")) {
+            return res.status(400).json({ message: "Location was not entered" });
         }
+
         const appointment = await AppointmentModel.create({
             patientID,
             doctorID,
             date: theDate,
-            onSite: (onSite == "Yes")? true : false,
-            location: (onSite == "Yes") ? location : ""
+            onSite: onSite === "Yes",
+            location: onSite === "Yes" ? location : ""
         });
-        let newAvailableSlots = [];
-        for(let i = 0; i < Doctor.availableSlots.length; i++){
-            if(Doctor.availableSlots[i].getTime() !== theDate.getTime()){
-                newAvailableSlots.push(Doctor.availableSlots[i]);
-            }
-        }
-        if(!credit){
+
+        let newAvailableSlots = Doctor.availableSlots.filter(slot => slot.getTime() !== theDate.getTime());
+        Doctor.availableSlots = newAvailableSlots;
+
+        if (!credit) {
             Patient.walletBalance -= parseInt(sessionPrice);
         }
         Doctor.walletBalance += parseInt(sessionPrice);
-        Doctor.availableSlots = newAvailableSlots;
-        Patient.save();
-        Doctor.save();
-        const ChatRoomCheck = await ChatRoomModel.findOne({firstParticipantID: Patient.userData, secondParticipantID: Doctor.userData});
-        if(!ChatRoomCheck){
+
+        await Patient.save();
+        await Doctor.save();
+
+        const ChatRoomCheck = await ChatRoomModel.findOne({ firstParticipantID: Patient.userData, secondParticipantID: Doctor.userData });
+        if (!ChatRoomCheck) {
             await ChatRoomModel.create({
                 firstParticipantID: Patient.userData,
                 secondParticipantID: Doctor.userData
             });
         }
-        res.status(200).json({message: `Successfully Created the Appointment with ID ${appointment._id} and Chat Room.`});
-    }catch(error){
-        res.status(400).json({message: error.message});
+        appointment.status = "Pending";
+        const notificationMessage = `New appointment scheduled with patient ${Patient.name} on ${appointment.date.toDateString()}.`;
+        await DoctorNotification.create({
+            doctorID: doctorID,
+            message: notificationMessage,
+            date: new Date()
+        });
+        await sendEmail(Email, 'Appointment Made', notificationMessage);
+        res.status(200).json({ message: `Successfully created the appointment with ID ${appointment._id} and chat room.` });
+    } catch (error) {
+        console.error(error);
+        res.status(400).json({ message: error.message });
     }
 };
+
 
 const getAppointmentsPatient = async (req, res) => {
     try {
@@ -374,7 +403,6 @@ const getAppointmentsFamilyMember = async (req, res) => {
         const { patientID } = req.params;
         const allAppointments = await FamilyAppointmentModel.find({ patientID: patientID });
         let result = [];
-
         for (let i = 0; i < allAppointments.length; i++) {
             const PatientName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
             const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
@@ -390,36 +418,93 @@ const getAppointmentsFamilyMember = async (req, res) => {
             };
             result.push(appoin);
         }
-
         res.status(200).json(result);
     } catch (error) {
-        res.status(400).send(error);
-    }
-};
+        res.status(400).send(error);  }
+    };
 
-const cancelAppointmentPatient = async (req, res) =>{
-    try{
-        const {appointmentID} = req.params;
+
+
+const cancelAppointmentPatient = async (req, res) => {
+    try {
+        const { appointmentID } = req.params;
         const appointment = await AppointmentModel.findById(appointmentID);
+        
+        if (!appointment) {
+            return res.status(404).json({ error: "Appointment not found" });
+        }
+
+        const patientID = appointment.patientID;
+        const doctorID = appointment.doctorID;
+        const findpatient = await PatientModel.findById(patientID);
+        const finddoctor = await DoctorModel.findById(doctorID);
+        const Email = finddoctor.email;
+        if (!findpatient || !finddoctor) {
+            return res.status(404).json({ error: "Patient or Doctor not found" });
+        }
+
+        const patientName = findpatient.name;
         appointment.status = "Cancelled";
-        appointment.save();
-        res.status(200).json(appointment);
-    }catch(error){
-        res.status(400).send(error);
+        await appointment.save(); 
+
+        const notificationMessage = `Your Patient, ${patientName}, has cancelled the appointment scheduled for ${appointment.date.toDateString()}.`;
+
+        await DoctorNotification.create({
+            doctorID: doctorID,
+            message: notificationMessage,
+            date: new Date()
+        });
+        await sendEmail(Email, 'Appointment Cancelled', notificationMessage);
+        res.status(200).json(appointment); 
+    } catch (error) {
+        console.error(error);
+        if (!res.headersSent) {
+            res.status(500).send("Internal Server Error");
+        }
     }
 };
 
-const cancelAppointmentfamilymemeber = async (req, res) =>{
-    try{
-        const {patientID} = req.params;
-        const appointment = await FamilyAppointmentModel.findById(patientID);
+
+const cancelAppointmentfamilymemeber = async (req, res) => {
+    try {
+        const { appointmentID } = req.params;
+        const appointment = await AppointmentModel.findById(appointmentID);
+
+        if (!appointment) {
+            return res.status(404).json({ error: "Appointment not found" });
+        }
+
+        const familyMemberID = appointment.familyMemberID;
+        const doctorID = appointment.doctorID;
+        const findFamilyMember = await FamilyMemberModel.findById(familyMemberID);
+        const finddoctor = await DoctorModel.findById(doctorID);
+        const Email=finddoctor.email;
+     
+        if (!findFamilyMember || !finddoctor) {
+            return res.status(404).json({ error: "Family Member or Doctor not found" });
+        }
+
+        const familyMemberName = findFamilyMember.name;
         appointment.status = "Cancelled";
-        appointment.save();
+        await appointment.save();
+
+        const notificationMessage = `The family member, ${familyMemberName}, has cancelled the appointment scheduled for ${appointment.date.toDateString()}.`;
+
+        await DoctorNotification.create({
+            doctorID: doctorID,
+            message: notificationMessage,
+            date: new Date()
+        });
+        await sendEmail(Email, 'Appointment Cancelled for family member', notificationMessage);
         res.status(200).json(appointment);
-    }catch(error){
-        res.status(400).send(error);
+    } catch (error) {
+        console.error(error);
+        if (!res.headersSent) {
+            res.status(500).send("Internal Server Error");
+        }
     }
 };
+
 
 const postponeAppointmentPatient = async (req, res) =>{
     try{
@@ -428,6 +513,7 @@ const postponeAppointmentPatient = async (req, res) =>{
         appointment.status = "Postponed";
         appointment.save();
         res.status(200).json(appointment);
+        
     }catch(error){
         res.status(400).send(error);
     }
@@ -454,7 +540,6 @@ const searchDoctorByNameSpecialty = async(req, res) => {
 
 
 
-//This is to filter doctors by specialty and or availability on date and time -- fares
 const filterDoctorsBySpecialtyOrAvailability = async(req, res) => {
     try{
         const {specialty, date, time} = req.body;
@@ -482,8 +567,6 @@ const filterDoctorsBySpecialtyOrAvailability = async(req, res) => {
     }
 };
 
-
-//This is to select a doctor from search or filter -- fares
 const selectDoctor = async(req, res) => {
     try{
         const {doctorID} = req.params;
@@ -495,7 +578,6 @@ const selectDoctor = async(req, res) => {
 };
 
 
-// To view a lits of my prescriptions -- fares
 const viewPrescriptions = async(req, res) => {
     try{
         const {patientID} = req.params;
@@ -521,8 +603,6 @@ const viewPrescriptions = async(req, res) => {
     }
 };
 
-
-//To filter prescriptions based on date or doctor or filled or unfilled -- fares
 const filterPrescriptions = async(req, res) => {
     try{
         const {patientID} = req.params;
@@ -538,8 +618,6 @@ const filterPrescriptions = async(req, res) => {
     }
 };
 
-
-// To select a prescription from my list of perscriptions -- fares
 const selectPrescription = async(req, res) => {
     try{
         const {prescriptionID} = req.params;
@@ -750,10 +828,21 @@ const viewuploadeddocuments = async (req, res) => {
                 return res.status(404).json({ error: "Appointment not found" });
             }
     
+            const doctorID = originalAppointment.doctorID;
+            const patientID = originalAppointment.patientID;
+    
+            // Fetch doctor and patient details for the notification message
+            const finddoctor = await DoctorModel.findById(doctorID);
+            const findpatient = await PatientModel.findById(patientID);
+            const Email = finddoctor.email;
+            if (!finddoctor || !findpatient) {
+                return res.status(404).json({ error: "Doctor or Patient not found" });
+            }
+    
             const followUpAppointment = new AppointmentModel({
-                doctorID: originalAppointment.doctorID,
-                patientID: originalAppointment.patientID,
-                familyMemberID: originalAppointment.familyMemberID, // Add this line
+                doctorID: doctorID,
+                patientID: patientID,
+                familyMemberID: originalAppointment.familyMemberID,
                 date: new Date(date),
                 onSite: onSite, 
                 location: "Same Location (Follow-Up Appointment)",
@@ -762,12 +851,22 @@ const viewuploadeddocuments = async (req, res) => {
     
             await followUpAppointment.save();
     
+            const notificationMessage = `A follow-up appointment with ${findpatient.name} has been requested for ${followUpAppointment.date.toDateString()} at ${followUpAppointment.location}.`;
+            await sendEmail(Email, 'A follow-up appointment', notificationMessage);
+            // Create a notification for the doctor
+            await DoctorNotification.create({
+                doctorID: doctorID,
+                message: notificationMessage,
+                date: new Date()
+            });
+    
             res.status(200).json(followUpAppointment);
         } catch (error) {
             console.error(`Error: ${error}`);
             res.status(500).json({ error: "Failed to request follow-up appointment" });
         }
     };
+    
 
 
 

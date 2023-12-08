@@ -47,6 +47,15 @@ function ViewAppointmentsPatient() {
     const handleCancel = async (id) => {
         try{
             await axios.get(`http://localhost:8000/patient/cancelAppointment/${id}/${patientID}`).catch(error => console.log(error));
+            alert("Appointment cancelled successfully.");
+            window.location.reload();
+
+            const appointment = appointments.find(app => app._id === id);
+    
+            if (appointment && appointment.patientID) {
+                const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${appointment.doctorID}`);
+                
+            }
         }catch(error){
             //
         }
@@ -55,6 +64,15 @@ function ViewAppointmentsPatient() {
     const handlePostpone = async (id) => {
         try{
             await axios.put(`http://localhost:8000/patient/postponeAppointment/${id}`).catch(error => console.log(error));
+            alert("Appointment postponed successfully.");
+            window.location.reload();
+
+            const appointment = appointments.find(app => app._id === id);
+    
+            if (appointment && appointment.patientID) {
+                const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${appointment.doctorID}`);
+                
+            }
         }catch(error){
             //
         }
@@ -69,22 +87,31 @@ function ViewAppointmentsPatient() {
     };
 
     const handleSaveFollowUp = async () => {
-        const onSiteBool = isOnSite === 'true'; // Convert the isOnSite value to a boolean
-    console.log(onSiteBool);
         try {
             await axios.put(`http://localhost:8000/patient/requestFollowUpAppointment/${selectedAppointment._id}`, {
                 date: followUpDate,
-                onSite: isOnSite === 'true', // Convert the isOnSite value to a boolean
+                onSite: isOnSite === 'true' // Convert the isOnSite value to a boolean
             });
+    
+           
+            if (selectedAppointment && selectedAppointment.doctorID) {
+                const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${selectedAppointment.doctorID}`);
+              
+            }
+    
             setSelectedAppointment(null);
             setFollowUpDate('');
+            alert("Follow-up appointment requested successfully."); 
+            window.location.reload();
+
         } catch (error) {
             console.log('Error requesting follow-up:', error);
         }
     };
+    
     const handleOnSiteChange = (event) => {
         setIsOnSite(event.target.value);
-        console.log(event.target.value); // Add this line
+        console.log(event.target.value); 
     };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
@@ -155,6 +182,7 @@ function ViewAppointmentsPatient() {
                             <TableRow key={appointment._id}>
                                 <TableCell>{appointment.patientName}</TableCell>
                                 <TableCell>{appointment.doctorName}</TableCell>
+                                <TableCell>{appointment.patientName}</TableCell>
                                 <TableCell>{appointment.date}</TableCell>
                                 <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
                                 <TableCell>{appointment.location}</TableCell>

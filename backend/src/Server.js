@@ -6,8 +6,9 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 const session = require('express-session');
-const app = express(); // Initialize the Express app here
+const app = express();
 const fetch = require("node-fetch");
+const sendEmail = require('./routes/email');
 
 const logger = require("morgan");
 
@@ -70,7 +71,8 @@ app.get("/video-call/:id", async function (req, res) {
   }
 });
 
-
+const doctorNotificationRoutes = require('./routes/DoctorNotificationRoute'); 
+const patientNotificationRoutes = require('./routes/PatientNotificationRoute'); 
 
 const { getDoctors,
   addHealthPackage,
@@ -244,6 +246,10 @@ app.put("/doctor/followupappointmentforpatient/:appointmentID",followupappointme
 app.get("/patient/getUserDataID", getPatientUserDataID);
 app.post("/patient/sendMessageToDoctor", sendTextToDoctorPatient);
 app.post("/doctor/sendMessageToPatient", sendTextToPatientDoctor);
+app.use('/patient', patientNotificationRoutes);
+app.use('/doctor', doctorNotificationRoutes);
+
+
 
 const ChatRoomModel = require("./model/ChatRoom");
 app.get("/getMessagesFromChatRoom", async(req, res) => {

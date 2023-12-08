@@ -8,7 +8,10 @@ const bcrypt = require('bcrypt');
 const FamilyAppointment = require("../model/FamilyAppointment");
 const FamilyMemberModel = require("../model/FamilyMember");
 const ChatRoomModel = require("../model/ChatRoom");
+const PatientNotification = require("../model/PatientNotification");
 //const { default: HealthRecords } = require("../../../frontend/src/View_HealthRecords");
+
+const sendEmail = require('./email');
 
 
 const filterAppointmentsByDateOrStatusDoctor = async(req, res) => {
@@ -90,26 +93,27 @@ const getDoctorsPatients = async (req, res) => {
     }
  };
 
-const getPatientDoctorAppointments = async (req, res) => {
+ const getPatientDoctorAppointments = async (req, res) => {
     try {
         const { doctorID } = req.params;
         const allAppointments = await AppointmentModel.find({ doctorID: doctorID });
         let result = [];
 
         for (let i = 0; i < allAppointments.length; i++) {
-            let patientName, familyMemberName;
+            let patientData;
             if (allAppointments[i].familyMemberID) {
-                familyMemberName = (await FamilyMemberModel.findById(allAppointments[i].familyMemberID)).name;
+                patientData = await FamilyMemberModel.findById(allAppointments[i].familyMemberID);
             } else {
-                patientName = (await PatientModel.findById(allAppointments[i].patientID)).name;
+                patientData = await PatientModel.findById(allAppointments[i].patientID);
             }
 
-            const DoctorName = (await DoctorModel.findById(allAppointments[i].doctorID)).name;
+            const doctorData = await DoctorModel.findById(allAppointments[i].doctorID);
 
             const appoin = {
                 _id: allAppointments[i]._id,
-                patientName: familyMemberName || patientName, 
-                doctorName: DoctorName,
+                patientName: patientData.name, 
+                patientID: patientData._id, // Include patientID
+                doctorName: doctorData.name,
                 date: allAppointments[i].date,
                 onSite: allAppointments[i].onSite,
                 location: allAppointments[i].location,
@@ -124,6 +128,7 @@ const getPatientDoctorAppointments = async (req, res) => {
         res.status(400).send(error);
     }
 };
+
 
 const sendTextToPatientDoctor = async(req, res) => {
     try{
@@ -156,8 +161,13 @@ const cancelAppointmentDoctor = async (req, res) => {
        const doctorID = appointment.doctorID;
        const findpatient = await PatientModel.findById(patientID);
        const finddoctor = await DoctorModel.findById(doctorID);
-
-       if (!findpatient || !finddoctor) {
+       const doctorName = finddoctor.name;
+       const Email=findpatient.email;
+       let notificationMessage;
+     
+               notificationMessage = `Dr. ${doctorName} has cancelled your appointment scheduled for ${appointment.date.toDateString()}.`;
+               
+        if (!findpatient || !finddoctor) {
            return res.status(404).json({ error: "Patient or Doctor not found" });
        }
        if (findpatient.healthPackage === "Silver") {
@@ -174,11 +184,19 @@ const cancelAppointmentDoctor = async (req, res) => {
      appointment.status = "Cancelled";
      await appointment.save();
 
-       console.log("Updated patient:", findpatient);
-       console.log("Updated doctor:", finddoctor);
 
        res.status(200).json(appointment);
-   } catch (error) {
+
+       await PatientNotification.create({
+        patientID: patientID,
+        message: notificationMessage,
+        date: new Date()
+    });
+
+
+    await sendEmail(Email, 'Appointment Cancelled', notificationMessage);
+   }
+    catch (error) {
        console.error(error);
        res.status(500).send("Internal Server Error");
    }
@@ -189,10 +207,28 @@ const cancelAppointmentDoctor = async (req, res) => {
 const postponeAppointmentDoctor = async (req, res) =>{
    try{
        const {appointmentID} = req.params;
+       
+       const patientID = appointment.patientID;
+       const doctorID = appointment.doctorID;
+       const findpatient = await PatientModel.findById(patientID);
+       const finddoctor = await DoctorModel.findById(doctorID);
        const appointment = await AppointmentModel.findById(appointmentID);
        appointment.status = "Postponed";
+       const Email=findpatient.email;
        appointment.save();
        res.status(200).json(appointment);
+       const doctorName = finddoctor.name; // Assuming doctor's name is in 'name' field
+       const notificationMessage = `Dr. ${doctorName} has postponed your appointment schedule}.`;
+
+       await PatientNotification.create({
+        patientID: patientID,
+        message: notificationMessage,
+        date: new Date()
+    });
+    await sendEmail(Email, 'Appointment postponed', notificationMessage);
+  
+     
+
    }catch(error){
        res.status(400).send(error);
    }
@@ -440,27 +476,49 @@ const addPrescription = async (req, res) => {
 
 
 const followupappointment = async (req, res) => {
-   try {
-       const { appointmentID } = req.params;
-       const { date } = req.body;
+    try {
+        const { appointmentID } = req.params;
+        const { date } = req.body;
 
-       if (!date || isNaN(new Date(date))) {
-           return res.status(400).json({ error: "Invalid date format" });
-       }
+        if (!date || isNaN(new Date(date))) {
+            return res.status(400).json({ error: "Invalid date format" });
+        }
 
-       const appointment = await AppointmentModel.findById(appointmentID);
+        const appointment = await AppointmentModel.findById(appointmentID);
+        if (!appointment) {
+            return res.status(404).json({   error: "Appointment not found" });
+        }
 
-       if (!appointment) {
-           return res.status(404).json({ error: "Appointment not found" });
-       }
-       appointment.date = new Date(date);
-       await appointment.save();
+        // Define patientID and doctorID after confirming the appointment exists
+        const patientID = appointment.patientID;
+        const doctorID = appointment.doctorID;
 
-       res.status(200).json(appointment);
-   } catch (error) {
-       console.error(error);
-       res.status(500).json({ error: "Failed to follow up appointment" });
-   }
+        const findpatient = await PatientModel.findById(patientID);
+        const finddoctor = await DoctorModel.findById(doctorID);
+        if (!findpatient || !finddoctor) {
+            return res.status(404).json({ error: "Patient or Doctor not found" });
+        }
+
+        appointment.date = new Date(date);
+        appointment.status = "Rescheduled";
+        await appointment.save();
+        const Email=findpatient.email;
+        const notificationMessage = `Your appointment with Dr. ${finddoctor.name} has been rescheduled to ${appointment.date.toDateString()}.`;
+        res.status(200).json(appointment);
+
+        await PatientNotification.create({
+            patientID: patientID,
+            message: notificationMessage,
+            date: new Date()
+        });
+        
+        await sendEmail(Email, 'Appointment Rescheduled', notificationMessage);
+
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to follow up appointment" });
+    }
 };
 
 
@@ -475,24 +533,45 @@ const followupappointment2 = async (req, res) => {
             return res.status(404).json({ error: "Appointment not found" });
         }
 
+        const patientID = originalAppointment.patientID;
+        const doctorID = originalAppointment.doctorID;
+
+        // Fetch doctor's data to get the name
+        const doctor = await DoctorModel.findById(doctorID);
+        const patient = await PatientModel.findById(patientID);
+        if (!doctor) {
+            return res.status(404).json({ error: "Doctor not found" });
+        }
+
         const followUpAppointment = new AppointmentModel({
-            doctorID: originalAppointment.doctorID,
-            patientID: originalAppointment.patientID,
-            familyMemberID: originalAppointment.familyMemberID, // Add this line
+            doctorID: doctorID,
+            patientID: patientID,
+            familyMemberID: originalAppointment.familyMemberID,
             date: new Date(date),
-            onSite: onSite, // Use onSite when creating the follow-up appointment
+            onSite: onSite,
             location: "Same Location (Follow-Up Appointment)",
             type: 'Follow Up'
         });
-
+        const Email=patient.email;
         await followUpAppointment.save();
+        originalAppointment.status = "Rescheduled2";
+        await originalAppointment.save();
+        const notificationMessage = `A follow-up appointment with Dr. ${doctor.name} has been rescheduled to ${followUpAppointment.date.toDateString()} `;
+        await PatientNotification.create({
+            patientID: patientID,
+            message: notificationMessage,
+            date: new Date()
+        });
+        await sendEmail(Email, 'Same Location (Follow-Up Appointment)', notificationMessage);
+
 
         res.status(200).json(followUpAppointment);
     } catch (error) {
         console.error(`Error: ${error}`);
         res.status(500).json({ error: "Failed to request follow-up appointment" });
     }
- };
+};
+
 
 
 const acceptFollowUp = async (req, res) => {
