@@ -72,26 +72,21 @@ function Login() {
                         setError({ message: 'Unknown user type', color: 'red' });
                 }
             } else {
-                let color = '';
                 if (response.data.message === 'Your application to join the platform is pending') {
-                    color = 'orange';
+                    setError('Your application to join the platform is pending');
+
+                    
                 } else if (response.data.message === 'Your application to join the platform has been rejected') {
-                    color = 'red';
+                    setError("Your application to join the platform has been rejected");
+                }else{
+                   setError('Invalid credentials');
+
                 }
-                setError({ message: 'Login failed: ' + response.data.message, color: color });
+                
             }
         } catch (error) {
-            let errorMessage = 'An error occurred during login. Please try again.';
-            let color = 'red';
-            if (error.response && error.response.data.message) {
-                errorMessage = error.response.data.message;
-                if (errorMessage === 'Your application to join the platform is pending') {
-                    color = 'orange';
-                } else if (errorMessage === 'Your application to join the platform has been rejected') {
-                    color = 'red';
-                }
-            }
-            setError({ message: errorMessage, color: color });
+            
+            setError("Login Error");
             console.error('Login error', error);
         } finally {
             setLoading(false);

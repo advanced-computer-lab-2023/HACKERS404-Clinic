@@ -65,7 +65,7 @@ const Video = () => {
 
   const handleButtonClick = () => {
     // Navigate to another page when the button is clicked
-    window.location.assign(`/`);
+    window.location.assign(`/doctor-dashboard/${doctorId}`);
   };
 
   return (
