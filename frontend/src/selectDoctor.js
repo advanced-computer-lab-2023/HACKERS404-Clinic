@@ -103,7 +103,7 @@ function DoctorDetails() {
             ) : (<p>No Available Time Slots</p>)}
             <br/>
             {(hasAppointments) ? (
-                <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/chatWithDoctor`}>
+                <Button color='primary' variant='contained' onClick={e => window.location.href = `/patient-dashboard/${patientID}/selectDoctor/${doctorID}/chatWithDoctor`}>
                     Chat With Doctor
                 </Button>
             ) : (<p></p>)}
