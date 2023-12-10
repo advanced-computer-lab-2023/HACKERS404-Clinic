@@ -90,7 +90,7 @@ return (
 
     <AddHealthRecords patientID={patientID} />
     <AddPrescription patientID={patientID} doctorID={doctorID} />
-    <Button color='primary' variant='contained' component={RouterLink} to={`/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patientID}/chatWithPatient`}>
+    <Button color='primary' variant='contained' onClick={e => window.location.href = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patientID}/chatWithPatient`}>
       Chat With Patient
     </Button>
   </div>

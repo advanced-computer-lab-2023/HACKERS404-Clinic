@@ -70,6 +70,7 @@ const filterappointment = async(req,res)=>{
 const getDoctorsPatients = async (req, res) => {
     try {
        const { doctorID } = req.params;
+       console.log(`Came Here With ID ${doctorID}`);
        const allAppointments = await AppointmentModel.find({ doctorID: doctorID });
        let result = [];
  
@@ -81,6 +82,9 @@ const getDoctorsPatients = async (req, res) => {
              patientData = await FamilyMemberModel.findById(allAppointments[i].familyMemberID);
           } else {
              patientData = await PatientModel.findById(allAppointments[i].patientID);
+             console.log(`Entered Here with ${patientData}`);
+             if(patientData === null)
+                continue;
           }
            if (!result.some((patient) => patient._id.equals(patientData._id))) {
              result.push(patientData);
@@ -89,6 +93,7 @@ const getDoctorsPatients = async (req, res) => {
  
        res.status(200).json(result);
     } catch (error) {
+        console.log(`Came Here With Error: ${error.message}`);
        res.status(400).send(error);
     }
  };
