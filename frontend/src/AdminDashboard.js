@@ -15,6 +15,8 @@ function AdminDashboard() {
     const [newAdminEmail, setNewAdminEmail] = useState('');
     const [removeUsername, setRemoveUsername] = useState('');
     const [value, setValue] = useState(0);
+    const [markup, setMarkup] = useState('');
+    const [doctorMarkup, setDoctorMarkup] = useState('');
     const healthpackges = `/AdminDashboard/healthpackges`;
     const [doctors, setDoctors] = useState([]);
     
@@ -31,9 +33,10 @@ function AdminDashboard() {
         fetchUnapprovedDoctors();
     }, []);
     const handleApprove = (id) => {
-        axios.put(`http://localhost:8000/api/adminstrator/approve-doctor/${id}`)
+        axios.put(`http://localhost:8000/api/adminstrator/approve-doctor/${id}`, { markup: doctorMarkup })
             .then(res => {
                 setDoctors(doctors.filter(doctor => doctor._id !== id));
+                setDoctorMarkup('');
             })
             .catch(error => {
                 console.error('Error approving doctor:', error);
@@ -195,22 +198,30 @@ const handleChangePassword=()=>{
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {doctors.map(doctor => (
-                                <TableRow key={doctor._id}>
-                                    <TableCell>{doctor.name}</TableCell>
-                                    <TableCell>{doctor.email}</TableCell>
-                                    <TableCell>{doctor.specialty}</TableCell>
-                                    <TableCell>
-                                        <Button variant="contained" color="primary" onClick={() => handleApprove(doctor._id)} style={{ width: '50%' }}>
-                                            Approve
-                                        </Button>
-                                        <Button variant="contained" color="secondary" onClick={() => handleReject(doctor._id)} style={{ width: '50%' }}>
-                                            Reject
-                                        </Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
+    {doctors.map(doctor => (
+        <TableRow key={doctor._id}>
+            <TableCell>{doctor.name}</TableCell>
+            <TableCell>{doctor.email}</TableCell>
+            <TableCell>{doctor.specialty}</TableCell>
+            <TableCell>
+                <TextField 
+                    fullWidth
+                    variant="outlined"
+                    margin="normal"
+                    label="Markup" 
+                    value={doctorMarkup} 
+                    onChange={(e) => setDoctorMarkup(e.target.value)} 
+                />
+                <Button variant="contained" color="primary" onClick={() => handleApprove(doctor._id)} style={{ width: '50%' }}>
+                    Approve
+                </Button>
+                <Button variant="contained" color="secondary" onClick={() => handleReject(doctor._id)} style={{ width: '50%' }}>
+                    Reject
+                </Button>
+            </TableCell>
+        </TableRow>
+    ))}
+</TableBody>
                     </Table>
                 </TableContainer>
             </Box>

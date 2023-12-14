@@ -48,6 +48,7 @@ function Login() {
                 setIsAuthenticated(true);
                 const userSessionData = {
                     userType: response.data.userType,
+                    contractstatus:response.data.contractstatus,
                     userID: response.data.ID
                 };
                 localStorage.setItem('userSession', JSON.stringify(userSessionData));
@@ -56,15 +57,21 @@ function Login() {
                     const value = localStorage.getItem(key);
                     console.log(`${key}: ${value}`);
                 }
-                  
+
                 // Navigate based on user type
                 switch(response.data.userType) {
                     case 'Admin':
                         navigate(`/AdminDashboard`);
                         break;
-                    case 'Doctor':
-                        navigate(`/doctor-dashboard/${response.data.id2}`);
-                        break;
+                        case 'Doctor':
+                            console.log('Contract status:', response.data.userType); // Print contract status
+
+                            if (response.data.contractstatus=== 'pending') {
+                                navigate(`/ViewContract/${response.data.id2}`);
+                            } else if (response.data.contractstatus === 'accepted') {
+                                navigate(`/doctor-dashboard/${response.data.id2}`);
+                            }
+                            break;
                     case 'Patient':
                         navigate(`/patient-dashboard/${response.data.id2}`);
                         break;
@@ -110,7 +117,7 @@ function Login() {
                     <Button color="inherit" startIcon={<Healing />}  style={{ flexGrow: 1,fontSize: '18px', marginRight: 900 }}>
                     Virtual Clinic
                     </Button>
-                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/ViewContract">
+                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-doctor">
                         Register Doctor
                     </Button>
                     <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient-doctor">

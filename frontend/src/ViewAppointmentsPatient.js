@@ -22,10 +22,10 @@ function ViewAppointmentsPatient() {
         const fetchData = async () => {
             try {
                 const appointmentsResponse = await axios.get(`http://localhost:8000/patient/viewAppointments/${patientID}`);
-                const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
+               // const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
 
                 // Combine appointments from both sources
-                const allAppointments = [...appointmentsResponse.data, ...familyAppointmentsResponse.data];
+                const allAppointments = [...appointmentsResponse.data];
 
                 setAppointments(allAppointments);
             } catch (error) {

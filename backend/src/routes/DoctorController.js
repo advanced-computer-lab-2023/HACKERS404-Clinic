@@ -625,6 +625,56 @@ const revokeFollowUp = async (req, res) => {
    }
 };
 
+const acceptContract = async(req,res)=>{
+    try{
+        const {doctorID} = req.params;
+        const doctor = await DoctorModel.findById(doctorID);
+        const userID = doctor.userData;     
+        const user = await UserModel.findById(userID);
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+        user.contractstatus = 'accepted';
+        doctor.contractstatus = 'accepted';
+        await doctor.save();
+        await user.save();
+        res.json({ message: 'Contract approved', doctor });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+}
+
+const rejectContract = async(req,res)=>{
+    try{
+        const {doctorID} = req.params;
+        const doctor = await DoctorModel.findById(doctorID);
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+        doctor.contractstatus = 'rejected';
+        await doctor.save();
+        res.json({ message: 'Contract approved', doctor });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+}
+
+const getdoctor = async (req,res) => {
+    try{
+        const {doctorID} = req.params;
+        const doctor = await DoctorModel.findById(doctorID);
+        res.status(200).json(doctor);
+
+    }
+    catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+}
+
+
 
 
 module.exports = {
@@ -649,5 +699,8 @@ module.exports = {
     acceptFollowUp,
     revokeFollowUp,
     followupappointment2,
-    sendTextToPatientDoctor
+    sendTextToPatientDoctor,
+    acceptContract,
+    rejectContract,
+    getdoctor
 }

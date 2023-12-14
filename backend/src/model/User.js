@@ -15,7 +15,14 @@ const userSchema = new Schema({
         type: String,
         required: true,
         enum: ["Doctor", "Patient", "Admin", "Pharmacist"]
+    },
+    contractstatus: {
+        type: String,
+        required:false,
+        enum: ["pending", "accepted", "rejected"],
+        default: "pending"
     }
+
 });
 
 const User = mongoose.model('User', userSchema);

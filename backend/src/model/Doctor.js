@@ -68,7 +68,18 @@
     type: Number,
     required: false,
     default: 10000
-  }
+  },
+  markup:{
+    type:Number,
+    required:false,
+  },
+  contractstatus:{
+    type:String,
+    enum:['pending','accepted'],
+    default: 'pending',
+    required: false,
+  },
+  
   }, { timestamps: true });
 
   const doctors = mongoose.model('doctors', userSchema);

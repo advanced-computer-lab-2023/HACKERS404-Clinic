@@ -138,7 +138,10 @@ const {filterAppointmentsByDateOrStatusDoctor,
   acceptFollowUp,
   revokeFollowUp,
   followupappointment2,
-  sendTextToPatientDoctor} = require("./routes/DoctorController");
+  sendTextToPatientDoctor,
+  rejectContract,
+  acceptContract,
+  getdoctor} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
@@ -248,7 +251,9 @@ app.post("/patient/sendMessageToDoctor", sendTextToDoctorPatient);
 app.post("/doctor/sendMessageToPatient", sendTextToPatientDoctor);
 app.use('/patient', patientNotificationRoutes);
 app.use('/doctor', doctorNotificationRoutes);
-
+app.put('/doctor/acceptContract/:doctorID',acceptContract);
+app.put('/doctor/rejectContract/:doctorID',rejectContract);
+app.get('/api/doctors/:doctorID',getdoctor)
 
 
 const ChatRoomModel = require("./model/ChatRoom");

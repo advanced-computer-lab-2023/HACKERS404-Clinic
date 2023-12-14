@@ -39,8 +39,8 @@ const checkLogin = async (req, res) => {
     }
 
     if (specificUser && (await bcrypt.compare(password, user.password))) {
-      req.session.user = { id: user._id, userType: user.userType, id2: id2};
-      res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id, id2: id2 });
+      req.session.user = { id: user._id, userType: user.userType, id2: id2, contractstatus: specificUser.contractstatus };
+      res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id, id2: id2, contractstatus: specificUser.contractstatus });
     } else {
       res.status(200).json({ message: 'Invalid credentials' });
     }

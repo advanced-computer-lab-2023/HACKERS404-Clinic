@@ -101,18 +101,20 @@ const getHealthPackages = async (req, res) => {
     };
     const approveDoctor = async (req, res) => {
         try {
-          const doctor = await Doctor.findById(req.params.id);
-          if (!doctor) {
-            return res.status(404).json({ error: 'Doctor not found' });
-          }
-          doctor.status = 'approved';
-          await doctor.save();
-          res.json({ message: 'Doctor approved', doctor });
+            const doctor = await Doctor.findById(req.params.id);
+            const { markup } = req.body;
+            if (!doctor) {
+                return res.status(404).json({ error: 'Doctor not found' });
+            }
+            doctor.status = 'approved';
+            doctor.markup = markup;
+            await doctor.save();
+            res.json({ message: 'Doctor approved', doctor });
         } catch (err) {
-          console.error(err);
-          res.status(500).json({ error: 'Internal Server Error' });
+            console.error(err);
+            res.status(500).json({ error: 'Internal Server Error' });
         }
-      };
+    };
       const rejectDoctor = async (req, res) => {
         try {
           const doctor = await Doctor.findById(req.params.id);

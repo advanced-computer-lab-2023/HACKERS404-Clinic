@@ -1,13 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router-dom';
+import axios from 'axios';
 
 const ViewContract = () => {
   const navigate = useNavigate();
+  const { doctorID } = useParams();
+  const [doctor, setDoctor] = useState(null);
 
-  const handleAccept = () => {
-    // Redirect to /register-doctor when the user accepts the contract
-    navigate('/register-doctor');
+
+  useEffect(() => {
+    const fetchDoctor = async () => {
+      try {
+        const response = await axios.get(`http://localhost:8000/api/doctors/${doctorID}`);
+        setDoctor(response.data);
+      } catch (error) {
+        console.error('Error fetching doctor:', error);
+      }
+    };
+    fetchDoctor();
+  }, [doctorID]);
+
+  const handleAccept = async () => {
+    try {
+      await axios.put(`http://localhost:8000/doctor/acceptContract/${doctorID}`);
+      navigate(`/doctor-dashboard/${doctorID}`);
+    } catch (error) {
+      console.error('Error accepting contract:', error);
+    }
   };
 
   const handleReject = () => {
@@ -28,10 +49,10 @@ const ViewContract = () => {
           </Typography>
         </li>
         <li>
-          <Typography variant="body2">
-            <b>COMPENSATION</b><br />
-            In consideration for services rendered, Employer agrees to pay Employee a base salary of 3000$ per Month. Additional compensation, such as bonuses or incentives, may be provided based on performance.
-          </Typography>
+        <Typography variant="body2">
+        <b>COMPENSATION</b><br />
+          In consideration for services rendered, Employer agrees to pay Employee a base salary of {doctor ? doctor.markup : 'loading...'}$ per Month. Additional compensation, such as bonuses or incentives, may be provided based on performance.
+        </Typography>
         </li>
         <li>
           <Typography variant="body2">
