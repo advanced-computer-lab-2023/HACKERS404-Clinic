@@ -78,57 +78,65 @@ function ChatWithDoctor({patientView}){
     const handleFormSubmit = async (event) => {
         event.preventDefault();
         console.log(`The Message Is: ${message}`);
-        // setAllMessages(allMessages.concat([message]));
-        // setMessage("");
         const docRef = doc(firestore, "ChatRooms", docID);
         if(patientView){
-            // axios.post(`http://localhost:8000/patient/sendMessageToDoctor?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
-            // .then((res) => {})
-            // .catch(error => console.error(error));
             firestoreData.messages.push({body: message, senderID: patientUserID});
             await updateDoc(docRef, firestoreData);
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
         }else {
-            // axios.post(`http://localhost:8000/doctor/sendMessageToPatient?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`, {messageBody: message})
-            // .then((res) => {})
-            // .catch(error => console.error(error));
             firestoreData.messages.push({body: message, senderID: doctorUserID});
             await updateDoc(docRef, firestoreData);
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
         }
         setMessage("");
     }
 
     return (
         <div>
-            <Container>
+            <Container id="chat-container" style={{overflowY: 'auto', maxHeight: '70vh'}}>
                 {allMessages.map((message) => (
-                    <p key={i++}>{message.body}</p>
+                    <div style={{
+                        backgroundColor: '#f8f8f8',
+                        border: '1px solid #ddd',
+                        borderRadius: '10px',
+                        padding: '10px',
+                        margin: '10px',
+                        width: 'fit-content',
+                        marginLeft: patientView && message.senderID === patientUserID ? 'auto' : !patientView && message.senderID === doctorUserID ? 'auto' : '0', // Align to the left if patient's message
+                        textAlign: patientView ? 'right' : 'left', // Adjust text alignment based on patientView
+                    }}>
+                        <p key={i++}>{message.body}</p>
+                    </div>
                 ))}
-            </Container>
-            <div style={{
+                <div style={{
                 position: 'sticky',
                 bottom: 5,
                 height: '10%',
                 width: '50%',
                 backgroundColor: '#f8f8f8',
+                margin: 'auto',
                 textAlign: 'center'
-            }}>
-                <Paper
-                component="form"
-                sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
-                >
-                    <InputBase
-                    sx={{ ml: 1, flex: 1 }}
-                    placeholder="Write a Message"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    multiline
-                    />
-                    <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
-                    <IconButton onClick={handleFormSubmit} type='submit' color="primary" sx={{ p: '10px' }} aria-label="send message">
-                        <Send/>
-                    </IconButton>
-                </Paper>
-            </div>
+                }}>
+                    <Paper
+                    component="form"
+                    sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
+                    >
+                        <InputBase
+                        sx={{ ml: 1, flex: 1 }}
+                        placeholder="Write a Message"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        multiline
+                        />
+                        <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
+                        <IconButton onClick={handleFormSubmit} type='submit' color="primary" sx={{ p: '10px' }} aria-label="send message">
+                            <Send/>
+                        </IconButton>
+                    </Paper>
+                </div>
+            </Container>
             {/*TODO Chat Page*/}
         </div>
     );
