@@ -58,11 +58,6 @@ function ChatWithDoctor({patientView}){
 
     useEffect(() => {
         if(doctorUserID && patientUserID && docID){
-            // axios.get(`http://localhost:8000/getMessagesFromChatRoom?patientUserID=${patientUserID}&&doctorUserID=${doctorUserID}`)
-            // .then((res) => {
-            //     setAllMessages(res.data.messages);
-            // })
-            // .catch(error => console.error(error));
             const docRef = doc(firestore, "ChatRooms", docID);
             const docSnapshot = getDoc(docRef)
             .then((e) => {
@@ -98,7 +93,7 @@ function ChatWithDoctor({patientView}){
             <Container id="chat-container" style={{overflowY: 'auto', maxHeight: '70vh'}}>
                 {allMessages.map((message) => (
                     <div style={{
-                        backgroundColor: '#f8f8f8',
+                        backgroundColor: patientView && message.senderID === patientUserID ? '#4073FF' : !patientView && message.senderID === doctorUserID ? '#4073FF' : '#AF38EB',
                         border: '1px solid #ddd',
                         borderRadius: '10px',
                         padding: '10px',
@@ -137,7 +132,6 @@ function ChatWithDoctor({patientView}){
                     </Paper>
                 </div>
             </Container>
-            {/*TODO Chat Page*/}
         </div>
     );
 };
