@@ -1,12 +1,24 @@
 import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
-import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
-
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
+import './Table.css';
 
 function ViewFollowUpRequestsDoctor() {
-    const [appointments, setAppointments] = useState([]);
     const { doctorID } = useParams();
+    const [appointments, setAppointments] = useState([]);
+    const [error, setError] = useState(null);
+    const DoctorDashboard = `/doctor-dashboard/${doctorID}`;
+    const UpdateDoctorInfo = `/doctor-dashboard/${doctorID}/UpdateDoctorInfo`;
+    const Doctor_Patient_Lists = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists`;
+    const SearchPatientsbyname = `/doctor-dashboard/${doctorID}/SearchPatientsbyname`;
+    const FilterAppointments = `/doctor-dashboard/${doctorID}/FilterAppointments`;
+    const pathToViewAppointments = `/doctor-dashboard/${doctorID}/viewAppointments`;
+    const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
+    const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
+    const VideoCall = `/doctor-dashboard/${doctorID}/video`;
+    const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
 
     useEffect(() => {
         const fetchAppointments = async () => {
@@ -15,10 +27,11 @@ function ViewFollowUpRequestsDoctor() {
                 const followUpAppointments = response.data.filter(appointment => appointment.type === 'Follow Up');
                 setAppointments(followUpAppointments);
             } catch (error) {
+                setError('Error fetching appointments');
                 console.error('Error fetching appointments:', error);
             }
         };
-    
+
         fetchAppointments();
     }, []);
 
@@ -30,7 +43,7 @@ function ViewFollowUpRequestsDoctor() {
             console.error('Error accepting follow-up:', error);
         }
     };
-    
+
     const handleReject = async (id) => {
         try {
             await axios.put(`http://localhost:8000/doctor/revokeFollowUp/${id}`);
@@ -42,53 +55,139 @@ function ViewFollowUpRequestsDoctor() {
 
     return (
         <div>
-            <div style={{ overflowX: 'auto' }}>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>
-                                <b>Patient Name</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Date</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Status</b>
-                            </TableCell>
-                            <TableCell>
-                                <b>Type</b>
-                            </TableCell>
-                            <TableCell colSpan={2} align="center">
-                                <b>Actions</b>
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {appointments.length > 0 ? (
-                            appointments.map(appointment => (
-                                <TableRow key={appointment._id}>
-                                    <TableCell>{appointment.patientName}</TableCell>
-                                    <TableCell>{appointment.date}</TableCell>
-                                    <TableCell>{appointment.status}</TableCell>
-                                    <TableCell>{appointment.type}</TableCell>
-                                    <TableCell>
-                                        <Button onClick={() => handleAccept(appointment._id)}>Accept</Button>
-                                    </TableCell>
-                                    <TableCell>
-                                        <Button onClick={() => handleReject(appointment._id)}>Reject</Button>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={5}>No follow-up requests found.</TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </div>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
+                <Toolbar>
+                    <Button
+                        color="inherit"
+                        startIcon={<PersonSearch />}
+                        style={{ fontSize: '18px', marginRight: 900 }}
+                    >
+                        Follow Up Requests
+                    </Button>
+                </Toolbar>
+            </AppBar>
+            <Grid container spacing={12}>
+            <Grid item xs={3}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '70px', marginLeft: '100px'}}>
+                    <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigate" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorDashboard}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={UpdateDoctorInfo}>
+                        <ListItemButton>
+                          <ListItemText primary="Update Info" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor_Patient_Lists}>
+                        <ListItemButton>
+                          <ListItemText primary="View My Patients" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={FilterAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="Filter Appointment" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="View Appointments" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeDoctorPassword}>
+                        <ListItemButton>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
+                        <ListItemButton>
+                          <ListItemText primary="Video Call" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewFollowUpRequests}>
+                      <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="View Follow Up Requests" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Paper>
+                
+              </Grid>
+                <Grid item xs={9}>
+                    <Container style={{ marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+                        <table style={{ width: '100%' }}>
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Type</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {appointments.map((appointment, index) => (
+                                    <tr key={appointment._id} style={{ color: '#4d8aff', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
+                                        <td>{appointment.patientName}</td>
+                                        <td>{appointment.date}</td>
+                                        <td>{appointment.status}</td>
+                                        <td>{appointment.type}</td>
+                                        <td>
+                                        <button
+                                        type="submit"
+                                        style={{
+                                            cursor: 'pointer',
+                                            transition: 'background-color 0.3s ease',
+                                            alignContent: 'center',
+                                            backgroundColor: '#1976D2', // Blue color
+                                            color: 'white',
+                                            borderRadius: '4px',
+                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                        }}
+                                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#2196F3'} // Lighter blue on hover
+                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
+                                        onClick={() => handleAccept(appointment._id)}
+                                    >
+                                        Accept
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        style={{
+                                            cursor: 'pointer',
+                                            transition: 'background-color 0.3s ease',
+                                            alignContent: 'center',
+                                            backgroundColor: '#f44336', // Red color
+                                            color: 'white',
+                                            borderRadius: '4px',
+                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                        }}
+                                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f44336'}
+                                        onClick={() => handleReject(appointment._id)}
+                                    >
+                                        Reject
+                                    </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </Container>
+                </Grid>
+            </Grid>
+            {error && <p style={{ color: 'red', fontSize: '18px' }}>{error}</p>}
         </div>
     );
-}
+};
 
 export default ViewFollowUpRequestsDoctor;

@@ -7,6 +7,12 @@ table {
     border-radius: 10px; /* Adjust the value as needed */
     overflow: hidden; 
 
+    
+    
+
+    
+
+    
   }
   
   th, td {
@@ -26,6 +32,11 @@ table {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
     text-align: center;
+    
+    
+    
+
+
   }
   tr{
     background-color: '#0066ff';
@@ -40,7 +51,7 @@ table {
   width: 300px; /* Set the width of the text box */
   padding: 10px; /* Add padding for internal spacing */
   font-size: 16px; /* Set the font size */
-  border: 1px solid #dddddd; /* Add a border with a light color */
+  border: 1px solid #ddd; /* Add a border with a light color */
   border-radius: 5px; /* Round the corners */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add a subtle box shadow */
   outline: none; /* Remove default outline on focus */
@@ -61,3 +72,5 @@ table {
 .pretty-link:hover {
   color: #2075c1; /* Change link color on hover */
 }
+
+

@@ -94,7 +94,7 @@ import ChatWithDoctor from './ChatWithDoctor';
   top: '0px',
   bottom: '0px', // Change 'top' to 'bottom'
   left: 0,
-  height: '100%',
+  height: '130%',
   width: '100%',
   backgroundImage: `url(${image})`,
   backgroundSize: 'cover',
