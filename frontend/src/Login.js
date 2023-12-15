@@ -67,9 +67,9 @@ function Login() {
                             console.log('Contract status:', response.data.userType); // Print contract status
                             console.log(`Contract status: ${response.data.status}`);
 
-                            if (response.data.status == 'pending') {
+                            if (response.data.contractstatus == 'pending') {
                                 navigate(`/ViewContract/${response.data.id2}`);
-                            } else if (response.data.status == 'approved') {
+                            } else if (response.data.contractstatus == 'accepted') {
                                 navigate(`/doctor-dashboard/${response.data.id2}`);
                                 console.log("CAME HERE");
                             }

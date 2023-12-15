@@ -6,14 +6,14 @@ import { AuthContext } from '../App';
 import HealthPackage from '../HealthPackage';
 
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes } from '@mui/icons-material';
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {  AppBar, Typography, Button, Toolbar, Container,
    List, ListItem, ListItemText, IconButton, Divider, Paper,Drawer} from '@mui/material';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
-
+//import '../Button.css'
 
 
 function DoctorDashboard() {
@@ -29,7 +29,7 @@ function DoctorDashboard() {
     const navigate = useNavigate();
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
     const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
-    const VideioCall = `/doctor-dashboard/${doctorID}/video`;
+    const VideoCall = `/doctor-dashboard/${doctorID}/video`;
     const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
     const [notifications, setNotifications] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -160,48 +160,66 @@ function DoctorDashboard() {
             </AppBar>
             <NotificationSidebar />
                
-        
+
+            <Container
+        maxWidth="sm"
+        style={{
+          margin: '50px auto',
+
+          backgroundColor: '#f8f8f8',
+          padding: '0em',
+          borderRadius: '15px',
+          boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+        }}
+      >
+        <div className="container">
+        <div className="dashboard-buttons">
+          {/* Dashboard buttons */}
+          <a href={UpdateDoctorInfo} className="dashboard-button">
+            <span className="dashboard-button-label">Update Info</span>
+          </a>
+          <a href={Doctor_Patient_Lists} className="dashboard-button">
+            <span className="dashboard-button-label">My patients</span>
+          </a>
+          <a href={FilterAppointments} className="dashboard-button">
+            <span className="dashboard-button-label">Appointment Filter</span>
+          </a>
+          <a href={pathToViewAppointments} className="dashboard-button">
+            <span className="dashboard-button-label">View Appointments</span>
+          </a>
+          <a href={ChangeDoctorPassword} className="dashboard-button">
+            <span className="dashboard-button-label">Change Password</span>
+          </a>
+          <a href={AddAvailableAppointments} className="dashboard-button">
+            <span className="dashboard-button-label">Add Available Appointments</span>
+          </a>
+          <a href={VideoCall} className="dashboard-button">
+            <span className="dashboard-button-label">Video Call</span>
+          </a>
+          <a href={ViewFollowUpRequests} className="dashboard-button">
+            <span className="dashboard-button-label">View FollowUp Requests</span>
+          </a>
+
+          <label>Wallet Balance:<br></br> {balance} EGP</label>
+        </div>
+      </div>
+      </Container>
 
             <AppBar>
                 <Toolbar>
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Doctor Dashboard
                     </Typography>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={UpdateDoctorInfo}>
-                        Update Info
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={Doctor_Patient_Lists}>
-                        View Patient
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={SearchPatientsbyname}>
-                        Search
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={FilterAppointments}>
-                        Filter
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
-                        View Appointments
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ViewFollowUpRequests}>
-                        View Follow-Up Requests
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={AddAvailableAppointments}>
-                        Add Available Appointments
-                    </Button>
-                    <Button color="inherit" startIcon={<Accessibility />} component={RouterLink} to={ChangeDoctorPassword}>
-                        Change Password
-                    </Button>
+                    <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
+                        Notifications
+                    </Typography>
                     <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                         Logout
                     </Button>
-                    <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={VideioCall}>
-                    Video Call
-                    </Button>
+                    
                 </Toolbar>
             </AppBar>
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                <label>Wallet Balance: {balance} EGP</label>
-            </Container>
+            
 
             
         </div>

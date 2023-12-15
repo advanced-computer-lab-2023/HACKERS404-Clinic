@@ -5,7 +5,7 @@ import HealthPackagesList from './HealthPackagesList';
 import { AuthContext } from './App';
 import HealthPackage from './HealthPackage';
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes } from '@mui/icons-material';
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes, VideoCall } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
@@ -13,9 +13,9 @@ import {
    List, ListItem, ListItemText, IconButton, Divider, Paper,Drawer} from '@mui/material';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
+import './Button.css';
 
-
-
+import image from './Background.png';
 
 
 function PatientDashboard() {   
@@ -165,12 +165,15 @@ function PatientDashboard() {
             
             <NotificationSidebar />
                
-            <AppBar>
+            <AppBar >
                 <Toolbar>
                     
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
                         Patient Dashboard
                     </Typography>
+                    <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
+        Notifications
+    </Typography>
                     <Button color="inherit" startIcon={<EditAttributes />} component={RouterLink} to={pathToEditInfo}>
                         Edit Patient Info
                     </Button>
@@ -194,43 +197,57 @@ function PatientDashboard() {
             </AppBar>
             <NotificationSidebar /> 
           
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px', flexWrap:'wrap',}}>
-                <Button color='primary' variant='contained' size='large' startIcon={<AddCircleOutline />} component={RouterLink} to={pathToAddFamilyMember}>
-                    Add Family Member
-                </Button>
-                &nbsp;&nbsp;&nbsp;
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewFamilyMembers}>
-                    View Registered Family Members 
-                </Button>
-                &nbsp;&nbsp;&nbsp;
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewDoctors}>
-                    View Doctors
-                </Button>
-                &nbsp;&nbsp;&nbsp;
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewPrescriptions}>
-                    View Prescriptions
-                </Button>
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToViewAppointments}>
-                    View Appointments
-                </Button>
-                &nbsp;&nbsp;&nbsp;
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={pathToLinkPatient}>
-                    Link Patient
-                </Button>
-                &nbsp;&nbsp;&nbsp;
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToHealthRecords}>
-                    View Health Records
-                </Button>
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={PathToChangePatientPassword}>
-                    Change Password
-                </Button>
-                <Button color="primary" variant='contained' size='large' startIcon={<Accessibility />} component={RouterLink} to={VideioCall}>
-                    Video Call
-                </Button>
-                <br/><br/>
-                <label>Wallet Balance: {balance} EGP</label>
-            </Container>
+           
+             <Container
+        maxWidth="sm"
+        style={{
+          margin: '0px auto',
+          backgroundColor: '#f8f8f8',
+          padding: '0em',
+          borderRadius: '15px',
+          boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+        }}
+      >
+        <div className="container">
+        <div className="dashboard-buttons">
+          {/* Dashboard buttons */}
+          <a href={pathToAddFamilyMember} className="dashboard-button">
+            <span className="dashboard-button-label">Add FamilyMemeber</span>
+          </a>
+          <a href={pathToViewFamilyMembers} className="dashboard-button">
+            <span className="dashboard-button-label">View Family Members</span>
+          </a>
+          <a href={pathToViewDoctors} className="dashboard-button">
+            <span className="dashboard-button-label">View Doctor</span>
+          </a>
+          <a href={pathToViewPrescriptions} className="dashboard-button">
+            <span className="dashboard-button-label">View Prescription</span>
+          </a>
+          <a href={pathToViewAppointments} className="dashboard-button">
+            <span className="dashboard-button-label">View Appointments</span>
+          </a>
+          <a href={pathToLinkPatient} className="dashboard-button">
+            <span className="dashboard-button-label">Link patient</span>
+          </a>
+          <a href={PathToHealthRecords} className="dashboard-button">
+            <span className="dashboard-button-label">View HealthRecords</span>
+          </a>
+          <a href={PathToChangePatientPassword} className="dashboard-button">
+            <span className="dashboard-button-label">Change Password</span>
+          </a>
+          <a href={pathToLinkPatient} className="dashboard-button">
+            <span className="dashboard-button-label">Link patient</span>
+          </a>
+          <a href={VideioCall} className="dashboard-button">
+            <span className="dashboard-button-label">Video Call</span>
+          </a>
+          
+         
 
+          <label>Wallet Balance:<br></br> {balance} EGP</label>
+        </div>
+      </div>
+      </Container>
             <div>
                 <HealthPackagesList />
             </div>

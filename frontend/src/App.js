@@ -65,8 +65,7 @@ import ChatWithDoctor from './ChatWithDoctor';
     );
   };
   
-
-  
+  const image = require('./Background.png');
 
   function ProtectedRoute({ children }) {
     const { isAuthenticated } = useContext(AuthContext);
@@ -90,8 +89,20 @@ import ChatWithDoctor from './ChatWithDoctor';
   function App() {
     return (
       <Router>
+        <div style={{
+  position: 'absolute',
+  top: '0px',
+  bottom: '0px', // Change 'top' to 'bottom'
+  left: 0,
+  height: '100%',
+  width: '100%',
+  backgroundImage: `url(${image})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundColor: '#f8f8f8',
+  zIndex: 1, // Add this line
+}}>
         {/* <Navigation /> */}
-        <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
         <AuthProvider> 
           <Routes>
        
@@ -130,7 +141,7 @@ import ChatWithDoctor from './ChatWithDoctor';
             <Route path="/doctor-dashboard/:doctorID/ChangeDoctorPasswordForm" element={<ChangeDoctorPasswordForm />} />
             <Route path="/patient-dashboard/:patientID/ChangePatientPassword" element={<ChangepatientPasswordForm />} />
             <Route path="/doctor/addHealthRecords/:patientID" element={<AddHealthRecords />} />
-            <Route path="/ViewContract" element={<ContractPage />} />
+            <Route path="/ViewContract/:doctorID" element={<ContractPage />} />
             <Route path ="/doctor-dashboard/:doctorID/AddAvailableAppointments" element={<AddAvailableAppointments/>} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/AdminDashboard/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
@@ -142,7 +153,7 @@ import ChatWithDoctor from './ChatWithDoctor';
           </Routes>
 
           </AuthProvider>
-        </Container>
+          </div>
       </Router>
     );
   }
