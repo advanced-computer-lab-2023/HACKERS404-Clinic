@@ -132,7 +132,7 @@ const getHealthPackages = async (req, res) => {
 
 const changePasswordforadmin = async (req, res) => {
     const { email, password } = req.body;
-    const lowerCaseEmail = email.toLowerCase();
+    const lowerCaseEmail = email;
     const salt = await bcrypt.genSalt();
     const hashedPassword = await bcrypt.hash(password, salt);
 

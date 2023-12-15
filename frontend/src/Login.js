@@ -20,15 +20,7 @@ function Login() {
     const navigate = useNavigate(); 
 
     // Add this to the top of your Login component
-    useEffect(() => {
-    // Disable scrolling when the component mounts
-    document.body.style.overflow = 'hidden';
-  
-    // Re-enable scrolling when the component is unmounted
-    return () => {
-      document.body.style.overflow = 'auto';
-    };
-    }, []);
+    
 
     const handleLogin = async (event) => {
         event.preventDefault(); 
