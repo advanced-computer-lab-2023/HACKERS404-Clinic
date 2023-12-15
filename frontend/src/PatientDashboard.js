@@ -165,7 +165,7 @@ function PatientDashboard() {
             
             <NotificationSidebar />
                
-            <AppBar >
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
                     
                     <Typography variant="h6" style={{ flexGrow: 1 }}>
