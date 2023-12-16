@@ -182,7 +182,6 @@ function ViewAppointmentsPatient() {
                             <TableRow key={appointment._id}>
                                 <TableCell>{appointment.patientName}</TableCell>
                                 <TableCell>{appointment.doctorName}</TableCell>
-                                <TableCell>{appointment.patientName}</TableCell>
                                 <TableCell>{appointment.date}</TableCell>
                                 <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
                                 <TableCell>{appointment.location}</TableCell>
