@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { format, addYears } from 'date-fns';
+import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
+import axios from 'axios';
+import { AppBar, Paper, IconButton, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
+import './Table.css';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import HealthPackagesList from './HealthPackagesList';
 import HealthPackage from './HealthPackage';
-import axios from 'axios';
+import { format, addYears } from 'date-fns';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
 const PackagesAndSubscriptions = () => {
     const [latestPackage, setLatestPackage] = useState(null);
@@ -43,6 +48,28 @@ const PackagesAndSubscriptions = () => {
 
     return (
         <div>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
+                <Toolbar>
+                    <Button
+                        color="inherit"
+                        startIcon={<ShoppingCartIcon />}
+                        style={{ fontSize: '18px'}}
+                    >
+                        Packages & Subscriptions
+                    </Button>
+                    <Button
+                      color= "inherit"
+                      style={{ marginLeft: 920 }}
+                      startIcon={<ExitToAppIcon />}
+                      component={RouterLink}
+                      to="/"
+                      onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                      onMouseOut={(e) => e.currentTarget.style.color = ''}
+                    >
+                      Back
+                    </Button>
+                </Toolbar>
+            </AppBar>
             <div style={{ marginTop: '80px' }}>
                 <HealthPackagesList />
             </div>
