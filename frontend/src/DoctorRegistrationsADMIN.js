@@ -20,8 +20,8 @@ function DoctorRegistrationsADMIN() {
     const Patient = `/AdminDashboard/${adminid}/patient`;
     const DoctorRegistration= '/admin/doctor-registrations';
     const Doctor='/admin/doctors';
-    const RemoveUser='/admin/remove-user';
     const AdminTable = `/AdminDashboard/${adminid}/admintable`;
+    
     useEffect(() => {
         const fetchUnapprovedDoctors = async () => {
             try {
@@ -79,7 +79,7 @@ function DoctorRegistrationsADMIN() {
               </Toolbar>
           </AppBar>
           <Grid container spacing={12}>
-              <Grid item xs={2.3}>
+              <Grid item xs={3}>
                   <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
                   <List> 
                         <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
@@ -95,10 +95,8 @@ function DoctorRegistrationsADMIN() {
                             </ListItemButton>
                           </ListItem>
     
-                         
-    
                           <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
-                            <ListItemButton > 
+                            <ListItemButton> 
                               <ListItemText primary="Adminstrator" />
                             </ListItemButton>
                           </ListItem>

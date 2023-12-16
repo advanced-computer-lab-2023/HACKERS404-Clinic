@@ -22,8 +22,6 @@ const admindashboard = `/AdminDashboard/${adminid}`;
 const healthpackges = `/AdminDashboard/healthpackges`;
 const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
 const Patient = `/AdminDashboard/${adminid}/patient`;
-
-const RemoveUser='/admin/remove-user';
 const AdminTable = `/AdminDashboard/${adminid}/admintable`;
     const handleAddAdmin = async () => {
         setLoading(true);

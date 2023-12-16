@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Button, TextField, Typography, Grid } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { AppBar, Toolbar, Button, Container, Grid, Paper, List, ListItem, ListItemButton, ListItemText, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Box, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import { ExitToApp } from '@mui/icons-material';
+import { useParams } from 'react-router-dom';
+
+
+
+
 
 function HealthPackges() {
   const [formData, setFormData] = useState({
@@ -11,8 +18,17 @@ function HealthPackges() {
     medicineDiscount: '',
     familyMemberDiscount: '',
   });
+  const { adminid } = useParams();
   const [HealthPackges, setHealthPackges] = useState([]);
   const [error, setError] = useState(null);
+  const admindashboard = `/AdminDashboard/${adminid}`;
+  const healthpackges = `/AdminDashboard/healthpackges`;
+  const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
+  const Adminstrator = `/AdminDashboard/${adminid}/adminstrator`;
+  const Patient = `/AdminDashboard/${adminid}/patient`;
+  const DoctorRegistration= '/admin/doctor-registrations';
+  const Doctor='/admin/doctors';
+  const AdminTable = `/AdminDashboard/${adminid}/admintable`;
 
   const fetchHealthPackges = async () => {
     try {
@@ -60,62 +76,160 @@ function HealthPackges() {
 
 
 
-return (
-    <form onSubmit={handleSubmit}>
-    <Typography variant="h4" gutterBottom>HealthPackges</Typography>
-    <Grid container spacing={3} direction="column">
-        <Grid item>
-        <TextField label="Name" name="name" required onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-        <TextField label="Price" name="price" type="number" required onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-        <TextField label="Doctor Session Discount" name="doctorSessionDiscount" type="number" required onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-        <TextField label="Medicine Discount" name="medicineDiscount" type="number" required onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-        <TextField label="Family Member Discount" name="familyMemberDiscount" type="number" required onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-        <Button type="submit" variant="contained" color="primary">Add</Button>
-        </Grid>
-    </Grid>
+  return (
     <div>
-      <h1>HealthPackges Information</h1>
-      {error && <p>{error}</p>}
-      <table>
-        <thead>
-          <tr>
-            <th>name</th>
-            <th>price</th>
-            <th>doctorSessionDiscount</th>
-            <th>medicineDiscount</th>
-            <th>familyMemberDiscount</th>
-            <th>Edit/Delete</th>
-          </tr>
-        </thead>
-        <tbody>
-          {HealthPackges.map((HealthPackges) => (
-            <tr key={HealthPackges._id}>
-              <td>{HealthPackges.name}</td>
-              <td>{HealthPackges.price}</td>
-              <td>{HealthPackges.doctorSessionDiscount}</td>
-              <td>{HealthPackges.medicineDiscount}</td>
-              <td>{HealthPackges.familyMemberDiscount}</td>
-              <td>
-              <Link to={"/AdminDashboard/healthpackges/edit/"+HealthPackges._id}>edit</Link> | <a href="#" onClick={(e) => { e.preventDefault(); handleDeleteClick(HealthPackges._id)}}>delete</a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <AppBar style={{ backgroundColor: '#0066ff' }}>
+        <Toolbar>
+          <Button
+            color="inherit"
+            style={{ fontSize: '18px' }}
+            startIcon={<AddCircleOutlineIcon />}
+          >
+            Health Packages
+          </Button>
+
+          <Button
+            color="inherit"
+            style={{ marginLeft: 1025 }}
+            startIcon={<ExitToApp />}
+            component={RouterLink}
+            to={admindashboard}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+          >
+            Back
+          </Button>
+        </Toolbar>
+      </AppBar>
+      <Grid container spacing={12}>
+        <Grid item xs={3}>
+          <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
+          <List> 
+                        <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                           <ListItemButton  style={{backgroundColor: '#000000'}}>
+                              <ListItemText primary="Navigate" />
+                            </ListItemButton>              
+                          </ListItem>   
+                          
+    
+                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={admindashboard}>
+                            <ListItemButton>
+                              <ListItemText primary="Dashboard" />
+                            </ListItemButton>
+                          </ListItem>
+    
+                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
+                            <ListItemButton> 
+                              <ListItemText primary="Adminstrator" />
+                            </ListItemButton>
+                          </ListItem>
+                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Patient} >
+                            <ListItemButton >
+                              <ListItemText primary="Patient" />
+                            </ListItemButton>
+                          </ListItem>
+                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={AdminTable} >
+                            <ListItemButton >
+                              <ListItemText primary="Admin" />
+                            </ListItemButton>
+                          </ListItem>
+                          <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor}>
+                                <ListItemButton>
+                                    <ListItemText primary="Doctor" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={healthpackges}>
+                            <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                              <ListItemText primary="HealthPackges" />
+                            </ListItemButton>
+                          </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorRegistration}>
+                                <ListItemButton>
+                                    <ListItemText primary="Doctor Registration" />
+                                </ListItemButton>
+                            </ListItem>
+    
+                           
+                          <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={changepassword}>
+                            <ListItemButton >
+                              <ListItemText primary="Change Password" />
+                            </ListItemButton>
+                          </ListItem>
+                          
+                        </List>
+          </Paper>
+        </Grid>
+        <Grid item xs={8.5}>
+          <Container style={{ marginTop: '100px', backgroundColor: '#f7fcfe', padding: '2em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+            <table style={{ width: '100%' }}>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Doctor Session Discount</th>
+                  <th>Medicine Discount</th>
+                  <th>Family Member Discount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HealthPackges.map((HealthPackges, index) => (
+                  <tr key={HealthPackges._id} style={{ color: '#4d8aff', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
+                    <td>{HealthPackges.name}</td>
+                    <td>{HealthPackges.price}</td>
+                    <td>{HealthPackges.doctorSessionDiscount}</td>
+                    <td>{HealthPackges.medicineDiscount}</td>
+                    <td>{HealthPackges.familyMemberDiscount}</td>
+                    <td>
+  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <RouterLink to={"/AdminDashboard/healthpackges/edit/"+HealthPackges._id}>
+      <button
+        type="button"
+        style={{
+          cursor: 'pointer',
+          transition: 'background-color 0.3s ease',
+          alignContent: 'center',
+          backgroundColor: '#1976D2', // Blue color for edit
+          color: 'white',
+          borderRadius: '4px',
+          padding: '10px 30px', // Adjust the padding to change the height and width of the button
+          marginRight: '5px' // Add some margin to the right
+        }}
+        onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#2196F3'} // Lighter blue on hover
+        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
+      >
+        Edit
+      </button>
+    </RouterLink>
+
+    <button
+      type="button"
+      style={{
+        cursor: 'pointer',
+        transition: 'background-color 0.3s ease',
+        alignContent: 'center',
+        backgroundColor: '#f44336', // Red color for delete
+        color: 'white',
+        borderRadius: '4px',
+        padding: '10px 30px' // Adjust the padding to change the height and width of the button
+      }}
+      onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+      onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f44336'}
+      onClick={(e) => { e.preventDefault(); handleDeleteClick(HealthPackges._id)}}
+    >
+      Delete
+    </button>
+  </div>
+</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Container>
+        </Grid>
+      </Grid>
     </div>
-    </form>
-);
+  );
 }
 
 export default HealthPackges;
-
