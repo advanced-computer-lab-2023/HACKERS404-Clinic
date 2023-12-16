@@ -630,6 +630,36 @@ const revokeFollowUp = async (req, res) => {
    }
 };
 
+const viewPrescriptionsForDoctor = async(req, res) => {
+    try{
+        const {doctorID} = req.params;
+        let myPrescriptions = await PrescritptionModel.find({doctorID:doctorID});
+        let results = [];
+        for(let i = 0; i < myPrescriptions.length; i++){
+            const patientName = (await PatientModel.findById(myPrescriptions[i].patientID)).name;
+            const doctorName = (await DoctorModel.findById(myPrescriptions[i].doctorID)).name;
+            const newPres = {
+                _id: myPrescriptions[i]._id,
+                patientName: patientName,
+                doctorName: doctorName,
+                date: myPrescriptions[i].date,
+                diagnosis: myPrescriptions[i].diagnosis,
+                medication: myPrescriptions[i].medication,
+                filled: myPrescriptions[i].filled
+            };
+            results.push(newPres);
+            
+        }
+        if (results.length === 0) {
+            res.status(404).json({ message: 'No prescriptions found for the specified doctor.' });
+        } else {
+            res.status(200).json(results);
+        }
+    }catch(error){
+        res.status(400).send(error);
+    }
+};
+
 const acceptContract = async(req,res)=>{
     try{
         const {doctorID} = req.params;
@@ -707,5 +737,6 @@ module.exports = {
     sendTextToPatientDoctor,
     acceptContract,
     rejectContract,
-    getdoctor
+    getdoctor,
+    viewPrescriptionsForDoctor
 }

@@ -162,11 +162,11 @@ function PatientDashboard() {
         maxWidth="sm"
         style={{
           height: '100%',
-          margin: 'auto',
           backgroundColor: '#f8f8f8',
           padding: '0em',
           borderRadius: '15px',
           boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+          margin: '3em auto',
         }}
       >
         <div className="container">

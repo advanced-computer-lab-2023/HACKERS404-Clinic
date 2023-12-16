@@ -14,6 +14,7 @@ const PackagesAndSubscriptions = () => {
     const [latestPackage, setLatestPackage] = useState(null);
     const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
     const [message, setMessage] = useState(null);
+    const [balance, setBalance] = useState(0);
     const { patientID } = useParams();
     const patientDashboard = `/patient-dashboard/${patientID}`;
     const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
@@ -36,6 +37,16 @@ const PackagesAndSubscriptions = () => {
                 const currentDate = new Date();
                 const endDate = addYears(currentDate, 1);
                 setSubscriptionEndDate(endDate);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+    }, [patientID]);
+
+    useEffect(() => {
+        axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
+            .then((res) => {
+                setBalance(res.data);
             })
             .catch((error) => {
                 console.error(error);
@@ -68,23 +79,30 @@ const PackagesAndSubscriptions = () => {
                     >
                         Packages & Subscriptions
                     </Button>
-                    <Button
-                      color= "inherit"
-                      style={{ marginLeft: 920 }}
-                      startIcon={<ExitToAppIcon />}
-                      component={RouterLink}
-                      to="/"
-                      onMouseOver={(e) => e.currentTarget.style.color = 'white'}
-                      onMouseOut={(e) => e.currentTarget.style.color = ''}
-                    >
-                      Back
-                    </Button>
+                    <div style={{ marginLeft: '720px', display: 'flex', alignItems: 'center' }}>
+                        <div>
+                            Wallet Balance: {balance} EGP
+                        </div>
+                        <div style={{ marginLeft: '20px'}}>
+                            <Button
+                              color= "inherit"
+                              startIcon={<ExitToAppIcon />}
+                              component={RouterLink}
+                              to="/"
+                              onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                              onMouseOut={(e) => e.currentTarget.style.color = ''}
+                            >
+                              Back
+                            </Button>
+                        </div>
+                    </div>
+
                 </Toolbar>
             </AppBar>
             
             <Grid container spacing={12}>
                 <Grid item xs={3}>
-                    <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '100px'}}>
+                    <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -163,22 +181,38 @@ const PackagesAndSubscriptions = () => {
                     <div style={{ marginTop: '80px' }}>
                         <HealthPackagesList />
                     </div>
-                    <div style={{ textAlign: 'center' }}>
-                        <hr />
-                        <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
-                        <div>
-                            {latestPackage ? (
-                                <>
-                                    <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
-                                    {subscriptionEndDate && (
-                                        <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
-                                    )}
-                                    <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
-                                </>
-                            ) : (
-                                <p>No subscribed health package found</p>
-                            )}
-                        </div>
+                    <div style={{ textAlign: 'center', marginTop: '15px', width: '100%' }}>
+                        <Paper style={{ 
+                            padding: '10px', 
+                            borderRadius: '10px', 
+                            backgroundColor: 'white', 
+                            marginRight: '15px',
+                        }}>
+                            <hr />
+                            <h2>Currently Subscribed Health Package:</h2>
+                            <div>
+                                {latestPackage ? (
+                                    <>
+                                        <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
+                                        {subscriptionEndDate && (
+                                            <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
+                                        )}
+                                        <Button 
+                                            variant="contained" 
+                                            color="secondary" 
+                                            style={{ width: '30%', marginTop: '10px', backgroundColor: 'red', color: 'white', transition: 'transform 0.3s' }}
+                                            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
+                                            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                                            onClick={() => cancelSubscription(latestPackage._id)}
+                                        >
+                                            Cancel Subscription
+                                        </Button>
+                                    </>
+                                ) : (
+                                    <p>No subscribed health package found</p>
+                                )}
+                            </div>
+                        </Paper>
                     </div>
                 </Grid>
             </Grid>
@@ -187,4 +221,3 @@ const PackagesAndSubscriptions = () => {
 };
 
 export default PackagesAndSubscriptions;
-

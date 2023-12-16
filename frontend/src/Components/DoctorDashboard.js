@@ -32,6 +32,7 @@ function DoctorDashboard() {
     const VideoCall1 = `/doctor-dashboard/${doctorID}/video`;
     const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
     const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
+    const pathToViewPrescriptionsForDoctor = `/doctor-dashboard/${doctorID}/viewDoctorPrescriptions`;
     const [notifications, setNotifications] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
     
@@ -201,6 +202,9 @@ function DoctorDashboard() {
           <a href={ViewFollowUpRequests} className="dashboard-button">
             <FollowUpRequestIcon className="dashboard-button-icon" ></FollowUpRequestIcon>
             <span className="dashboard-button-label">View FollowUp Requests</span>
+          </a>
+          <a href={pathToViewPrescriptionsForDoctor} className="dashboard-button">
+            <span className="dashboard-button-label">View Prescriptions</span>
           </a>
           <a href={ViewPharmacists} className="dashboard-button">
             <span className="dashboard-button-label">View Pharmacists</span>
