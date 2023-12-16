@@ -6,7 +6,7 @@ import { AuthContext } from '../App';
 import HealthPackage from '../HealthPackage';
 import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid, VideoCall } from '@mui/icons-material';
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid, VideoCall,PersonSearch } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {  AppBar, Typography, Button, Toolbar, Container,
@@ -14,7 +14,13 @@ import {  AppBar, Typography, Button, Toolbar, Container,
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import './Button.css'
-
+import PasswordIcon from '@mui/icons-material/Password';
+import UpdateIcon from '@mui/icons-material/Update';
+import MoreTimeIcon from '@mui/icons-material/MoreTime';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import GroupsIcon from '@mui/icons-material/Groups';
+import PersonIcon from '@mui/icons-material/Person';
+import Person from '@mui/icons-material/Person';
 
 function DoctorDashboard() {
     const { setIsAuthenticated } = useContext(AuthContext);
@@ -32,7 +38,6 @@ function DoctorDashboard() {
     const VideoCall1 = `/doctor-dashboard/${doctorID}/video`;
     const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
     const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
-    const pathToViewPrescriptionsForDoctor = `/doctor-dashboard/${doctorID}/viewDoctorPrescriptions`;
     const [notifications, setNotifications] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
     
@@ -178,21 +183,27 @@ function DoctorDashboard() {
         <div className="dashboard-buttons">
           {/* Dashboard buttons */}
           <a href={UpdateDoctorInfo} className="dashboard-button">
+          <UpdateIcon className="dashboard-button-icon" ></UpdateIcon>
             <span className="dashboard-button-label">Update Info</span>
           </a>
           <a href={Doctor_Patient_Lists} className="dashboard-button">
+          <PersonSearch className="dashboard-button-icon" ></PersonSearch>
             <span className="dashboard-button-label">My patients</span>
           </a>
           <a href={FilterAppointments} className="dashboard-button">
+          <FilterAltIcon className="dashboard-button-icon" ></FilterAltIcon>
             <span className="dashboard-button-label">Appointment Filter</span>
           </a>
           <a href={pathToViewAppointments} className="dashboard-button">
+          <GroupsIcon className="dashboard-button-icon" ></GroupsIcon>
             <span className="dashboard-button-label">View Appointments</span>
           </a>
           <a href={ChangeDoctorPassword} className="dashboard-button">
+          <PasswordIcon className="dashboard-button-icon" ></PasswordIcon>
             <span className="dashboard-button-label">Change Password</span>
           </a>
           <a href={AddAvailableAppointments} className="dashboard-button">
+          <MoreTimeIcon className="dashboard-button-icon" ></MoreTimeIcon>
             <span className="dashboard-button-label">Add Available Appointments</span>
           </a>
           <a href={VideoCall1} className="dashboard-button">
@@ -203,10 +214,8 @@ function DoctorDashboard() {
             <FollowUpRequestIcon className="dashboard-button-icon" ></FollowUpRequestIcon>
             <span className="dashboard-button-label">View FollowUp Requests</span>
           </a>
-          <a href={pathToViewPrescriptionsForDoctor} className="dashboard-button">
-            <span className="dashboard-button-label">View Prescriptions</span>
-          </a>
           <a href={ViewPharmacists} className="dashboard-button">
+          <PersonIcon className="dashboard-button-icon" ></PersonIcon>
             <span className="dashboard-button-label">View Pharmacists</span>
           </a>
 
