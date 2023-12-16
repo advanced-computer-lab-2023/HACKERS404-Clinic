@@ -10,6 +10,7 @@ import {
    List, ListItem, ListItemText, IconButton, Divider, Paper,Drawer} from '@mui/material';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import './Button.css';
 
 
@@ -203,6 +204,7 @@ function PatientDashboard() {
             <span className="dashboard-button-label">Video Call</span>
           </a>
           <a href={PacksAndSubs} className="dashboard-button">
+            <ShoppingCartIcon className="dashboard-button-icon" ></ShoppingCartIcon>
             <span className="dashboard-button-label">Packages & Subscriptions</span>
           </a>
           
