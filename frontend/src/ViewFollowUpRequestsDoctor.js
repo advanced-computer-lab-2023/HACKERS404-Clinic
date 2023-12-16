@@ -72,7 +72,7 @@ function ViewFollowUpRequestsDoctor() {
                     <Button
                       color= "inherit"
                      
-                      style={{ marginLeft: 1130 }}
+                      style={{ marginLeft: 980 }}
                       startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
