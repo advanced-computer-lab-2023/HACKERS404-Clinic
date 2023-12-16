@@ -122,15 +122,26 @@ function LinkPatient() {
                         <form onSubmit={handleLink}>
                             <Grid container spacing={3}>
                                 <Grid item xs={6}>
+                                    <label style={{ color: 'black', fontFamily: 'Arial, sans-serif', fontSize: '18px' }}>Email</label>
                                     <TextField label="Email" name="email" type="email" required onChange={e => setEmail(e.target.value)} fullWidth />
                                 </Grid>
                                 <Grid item xs={6}>
+                                    <label style={{ color: 'black', fontFamily: 'Arial, sans-serif', fontSize: '18px' }}>Mobile Phone</label>
                                     <TextField label="Mobile Phone" name="mobilePhone" required onChange={e => setMobilePhone(e.target.value)} fullWidth />
                                 </Grid>
                                 <Grid item xs={6}>
-                                    <TextField label="Relation" name="relation" required onChange={e => setRelation(e.target.value)} fullWidth />
+                                    <label style={{ color: 'black', fontFamily: 'Arial, sans-serif', fontSize: '18px' }}>Relation</label>
+                                    <FormControl required fullWidth>
+                                        <Select labelId="relation" name="relation" displayEmpty value={relation} onChange={(e) => setRelation(e.target.value)}>
+                                            <MenuItem value="Son">Son</MenuItem>
+                                            <MenuItem value="Daughter">Daughter</MenuItem>
+                                            <MenuItem value="Husband">Husband</MenuItem>
+                                            <MenuItem value="Wife">Wife</MenuItem>
+                                        </Select>
+                                    </FormControl>
                                 </Grid>
                                 <Grid item xs={6}>
+                                    <label style={{ color: 'black', fontFamily: 'Arial, sans-serif', fontSize: '18px' }}>National ID</label>
                                     <TextField label="National ID" name="nationalID" required onChange={e => setNationalID(e.target.value)} fullWidth />
                                 </Grid>
                                 <Grid item xs={12}>
