@@ -52,7 +52,7 @@ import Adminstrator from './Components/Adminstrator';
 import Patienttable from './Components/PatientTable';
 
 import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, ListItem, ListItemText} from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, LocalHospital, Person, ExitToApp } from '@mui/icons-material';
 import ChatWithPharmacist from './Components/ChatWithPharmacist';
 import AdminTable from './Components/AdminTable';
 
@@ -139,7 +139,7 @@ import AdminTable from './Components/AdminTable';
                 <Button
                   color="inherit"
                   style={{ marginLeft: 260 }}
-                  startIcon={<AddCircleOutline />}
+                  startIcon={<ExitToApp />}
                   component={RouterLink}
                   to={'/'}
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -158,8 +158,8 @@ import AdminTable from './Components/AdminTable';
                 </Button>
                 <Button
                   color="inherit"
-                  style={{ marginLeft: 330 }}
-                  startIcon={<AddCircleOutline />}
+                  style={{ marginLeft: 380 }}
+                  startIcon={<ExitToApp />}
                   component={RouterLink}
                   to={'/'}
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}
