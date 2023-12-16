@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AddCircleOutline, LocalPharmacy, Person,  LockReset  ,ExitToApp } from '@mui/icons-material';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import Confirmation from './Confirmation';
+
+
 
 function ResetPassword() {
   const [email, setEmail] = useState('');
@@ -11,6 +16,8 @@ function ResetPassword() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
   const [tempToken, setTempToken] = useState('');
+  const Confirmation = '/confirmation';
+
 
   const verifyOtp = async (event) => {
     event.preventDefault(); // Prevent default form submission
@@ -69,50 +76,140 @@ function ResetPassword() {
         setError(error.response?.data?.message || 'An error occurred during password reset. Please try again.');
     }
   };
-  
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto', padding: '20px' }}>
-      <h2>Reset Password</h2>
-      {!otpVerified ? (
-        <form onSubmit={verifyOtp}>
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
-            type="text"
-            placeholder="Enter OTP"
-            value={otp}
-            onChange={(e) => setOtp(e.target.value)}
-            required
-          />
-          <button type="submit">Verify OTP</button>
-        </form>
-      ) : (
-        <form onSubmit={handlePasswordReset}>
-          <input
-            type="password"
-            placeholder="New Password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Confirm New Password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-          />
-          <button type="submit">Reset Password</button>
-        </form>
-      )}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-    </div>
+   <div>
+
+        <AppBar style={{ backgroundColor: '#0066ff' }}>
+            <Toolbar>
+                <Button color="inherit" startIcon={<LockReset />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 1050 }}>
+                    Reset Password
+                </Button>
+                <Button
+                  color= "inherit"
+                  style={{ marginLeft: 130 }}
+                  startIcon={<ExitToApp />}
+                  component={RouterLink}
+                  to={Confirmation}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                  Back
+                </Button>
+            </Toolbar>
+        </AppBar>
+
+        <Container maxWidth="sm" style={{ margin: '110px auto',backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                {!otpVerified ? (<form onSubmit={verifyOtp}>
+                    <Grid container spacing={3} direction="column">
+                      <Grid item>
+                        
+                        <label htmlFor="email" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Email:</label>
+                        <br>
+                        </br>
+                        <TextField label="Enter your Email" value={email}    id="email"  type="email" required onChange={(e) => setEmail(e.target.value)} fullWidth />
+
+                      
+                      </Grid>
+
+                      <Grid item>
+                        
+                        <label htmlFor="text" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Verfication Code</label>
+                        <br>
+                        </br>
+                        <TextField label="Enter OTP" value={otp}     type="text" required onChange={(e) => setOtp(e.target.value)} fullWidth />
+
+                      
+                      </Grid>
+                      
+                      <Grid item>
+                        
+
+                        <button 
+                        type="submit" 
+                        style={{ 
+                            backgroundColor: '#0066ff', 
+                            color: 'white', 
+                            padding: '15px 32px', 
+                            textAlign: 'center', 
+                            textDecoration: 'none', 
+                            display: 'inline-block', 
+                            fontSize: '16px', 
+                            margin: '4px 0px', 
+                            cursor: 'pointer',
+                            transition: 'background-color 0.3s ease',
+                            borderRadius: '4px',
+
+                        }}
+                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                    >
+                        Verify OTP
+                    </button>
+                      </Grid>
+                    </Grid>
+                  </form>):(
+
+                        <form onSubmit={handlePasswordReset}>
+                        <Grid container spacing={3} direction="column">
+                          <Grid item>
+                            
+                            <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>New Password:</label>
+                            <br>
+                            </br>
+                            <TextField label="Enter new password" value={newPassword}      type="password" required onChange={(e) => setNewPassword(e.target.value)} fullWidth />
+
+                          
+                          </Grid>
+                          <Grid item>
+                            
+                            <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>New Password:</label>
+                            <br>
+                            </br>
+                            <TextField label="Confirm New Password" value={confirmPassword}      type="password" required onChange={(e) => setConfirmPassword(e.target.value)} fullWidth />
+
+                          
+                          </Grid>
+                          
+                          <Grid item>
+                            
+
+                            <button 
+                            type="submit" 
+                            style={{ 
+                                backgroundColor: '#0066ff', 
+                                color: 'white', 
+                                padding: '15px 32px', 
+                                textAlign: 'center', 
+                                textDecoration: 'none', 
+                                display: 'inline-block', 
+                                fontSize: '16px', 
+                                margin: '4px 0px', 
+                                cursor: 'pointer',
+                                transition: 'background-color 0.3s ease',
+                                borderRadius: '4px',
+
+                            }}
+                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                        >
+                            Reset Password
+                        </button>
+                          </Grid>
+                        </Grid>
+                        </form>
+
+                  )}
+                  
+                  
+                  <div>
+                    {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+                  </div>
+                </Container>
+
+
+    
+          </div>
   );
 }
 

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { ExitToApp } from '@mui/icons-material';
+import { AppBar, Typography, Button, Toolbar,  } from '@mui/material';
+import { ExitToApp, VideoCall } from '@mui/icons-material';
 
 
 
@@ -69,13 +69,24 @@ const Video = () => {
   };
 
   return (
-    <AppBar>
-      <Toolbar>  
-        <Button color="inherit" startIcon={<ExitToApp />} onClick={handleButtonClick}>
-          Back
-        </Button>
+   
+      <AppBar style={{ backgroundColor: '#0066ff' }}>
+      <Toolbar>
+          <Button color="inherit" startIcon={<VideoCall />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 1240 }}>
+              VideioCall
+          </Button>
+          
+          <Button
+            color= "inherit"
+            startIcon={<ExitToApp />}
+            onClick={handleButtonClick}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+          >
+            Back
+          </Button>
       </Toolbar>
-      </AppBar>
+  </AppBar>
   );
 };
 

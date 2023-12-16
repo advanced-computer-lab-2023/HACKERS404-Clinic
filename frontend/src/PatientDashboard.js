@@ -15,7 +15,6 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import './Button.css';
 
-import image from './Background.png';
 
 
 function PatientDashboard() {   
@@ -239,6 +238,8 @@ function PatientDashboard() {
             <span className="dashboard-button-label">Link patient</span>
           </a>
           <a href={VideioCall} className="dashboard-button">
+          <VideoCall className="dashboard-button-icon" ></VideoCall>
+
             <span className="dashboard-button-label">Video Call</span>
           </a>
           

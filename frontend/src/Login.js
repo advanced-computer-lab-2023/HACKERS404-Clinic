@@ -8,7 +8,6 @@ import { Link as RouterLink } from 'react-router-dom';
 
 import { AuthContext } from './App';
 
-const image = require('./Background.png');
 
 
 function Login() {
@@ -95,97 +94,76 @@ function Login() {
     };
 
     return (
-        <div style={{
-            position: 'absolute',
-            top: '64px',
-            left: 0,
-            height: '100%',
-            width: '100%',
-            backgroundImage: `url(${image})`, // Replace with the actual path to your image
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundColor: '#f8f8f8',
-        }}>
-            <AppBar style={{ backgroundColor: '#0066ff' }}>
-                <Toolbar>
-                    <Button color="inherit" startIcon={<Healing />}  style={{ flexGrow: 1,fontSize: '18px', marginRight: 900 }}>
-                    Virtual Clinic
-                    </Button>
-                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-doctor">
-                        Register Doctor
-                    </Button>
-                    <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient-doctor">
-                        Register Patient 
-                    </Button>
-                </Toolbar>
-            </AppBar>
-            <Container maxWidth="sm" style={{ marginLeft: 40, marginTop: 50, backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
-                 <form onSubmit={handleLogin}>
-                    <label htmlFor="username" style={{ fontSize: '18px', color: '#333' }}>Username</label>
-                    <br></br>
-                    <input 
-                        type="text" 
-                        id="username"
-                        placeholder="Username" 
-                        value={username} 
-                        onChange={(e) => setUsername(e.target.value)} 
-                        required
-                        style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
-                    />
-                    <br></br>
-                    <label htmlFor="password" style={{ fontSize: '18px', color: '#333' }}>Password</label>
-                    <br></br>
-                    <input 
-                        type="password" 
-                        id="password"
-                        placeholder="Password" 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)} 
-                        required
-                        style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
-                    />
-                    <br></br>
-                    <button 
-                        type="submit" 
-                        disabled={loading} 
-                        style={{ 
-                            backgroundColor: '#0066ff', 
-                            color: 'white', 
-                            padding: '15px 32px', 
-                            textAlign: 'center', 
-                            textDecoration: 'none', 
-                            display: 'inline-block', 
-                            fontSize: '16px', 
-                            margin: '4px 0px', 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.3s ease',
-                            borderRadius: '4px'
-                        }}
-                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'darkblue'}
-                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
-                    >
-                        {loading ? 'Logging in...' : 'Login'}
-                    </button>
-                    </form>
-                     <p style={{ marginTop: '20px', fontSize: '18px', color: '#66a3ff' }}>  {/* You can adjust the style as you see fit */}
-                     <RouterLink 
-                         to="/ForgotPassword" 
-                         style={{  color: '#0066ff' }}
-                         onMouseOver={(e) => e.currentTarget.style.color = 'darkblue'}
-                         onMouseOut={(e) => e.currentTarget.style.color = '#0066ff'}
-                     >
-                         Forgot password?
-                     </RouterLink>
+        <div >
+        <Container maxWidth="sm" style={{ margin: '150px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+             <form onSubmit={handleLogin}>
+             <label htmlFor="username" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Username</label>
+                <br></br>
+                <input 
+                    type="text" 
+                    id="username"
+                    placeholder="Username" 
+                    value={username} 
+                    onChange={(e) => setUsername(e.target.value)} 
+                    required
+                    style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
+                />
+                <br></br>
+                <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Password</label>
+                <br></br>
+                <input 
+                    type="password" 
+                    id="password"
+                    placeholder="Password" 
+                    value={password} 
+                    onChange={(e) => setPassword(e.target.value)} 
+                    required
+                    style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
+                />
+                <br></br>
+                <button 
+                    type="submit" 
+                    disabled={loading} 
+                    style={{ 
+                        backgroundColor: '#0066ff', 
+                        color: 'white', 
+                        padding: '15px 32px', 
+                        textAlign: 'center', 
+                        textDecoration: 'none', 
+                        display: 'inline-block', 
+                        fontSize: '16px', 
+                        margin: '4px 0px', 
+                        cursor: 'pointer',
+                        transition: 'background-color 0.3s ease',
+                        borderRadius: '4px',
+
+                    }}
+                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                >
+                    {loading ? 'Logging in...' : 'Login'}
+                </button>
+                </form>
+                 <p style={{ marginTop: '20px', fontSize: '20px', color: '#66a3ff' }}>  {/* You can adjust the style as you see fit */}
+                 <RouterLink 
+                     to="/ForgotPassword" 
+                     style={{  color: '#0066ff' }}
+                     onMouseOver={(e) => e.currentTarget.style.color = 'darkblue'}
+                     onMouseOut={(e) => e.currentTarget.style.color = '#0066ff'}
+                 >
+                     Forgot password?
+                 </RouterLink>
+                 </p>
+
+                 {error && 
+                     <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>
+                         {error}
                      </p>
-                     {error && 
-                         <p style={{ color: 'red', fontSize: '18px', marginTop: '20px' }}>
-                             {error}
-                         </p>
-                     }
-               </Container>
-            
-            
-        </div>
+                 }
+           </Container>
+        
+       
+    </div>
     );
 }
 

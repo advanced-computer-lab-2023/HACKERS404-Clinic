@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
-import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation , Link as RouterLink } from 'react-router-dom';
 
 
   import DoctorRegistration from './DoctorRegistration';
@@ -47,6 +47,11 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
   import ViewFollowUpRequestsDoctor from './ViewFollowUpRequestsDoctor';
 import ChatWithDoctor from './ChatWithDoctor';
 import ViewPharmacists from './Components/ViewPharmacists';
+import Adminstrator from './Components/Adminstrator.js';
+
+import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, ListItem, ListItemText} from '@mui/material';
+import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/icons-material';
+
 
 
 
@@ -66,7 +71,7 @@ import ViewPharmacists from './Components/ViewPharmacists';
     );
   };
   
-  const image = require('./Background.png');
+  const image = require('./Background.jpg');
 
   function ProtectedRoute({ children }) {
     const { isAuthenticated } = useContext(AuthContext);
@@ -95,7 +100,7 @@ import ViewPharmacists from './Components/ViewPharmacists';
   top: '0px',
   bottom: '0px', // Change 'top' to 'bottom'
   left: 0,
-  height: '130%',
+  height: '100%',
   width: '100%',
   backgroundImage: `url(${image})`,
   backgroundSize: 'cover',
@@ -103,6 +108,74 @@ import ViewPharmacists from './Components/ViewPharmacists';
   backgroundColor: '#f8f8f8',
   zIndex: 1, // Add this line
 }}>
+  <AppBar style={{ backgroundColor: '#0066ff' }}>
+        <Toolbar>
+          <Routes>
+            <Route path="/" element={
+              <><Button color="inherit" startIcon={<LocalPharmacy />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 930 }}>
+                  Virtual Clinic
+                </Button><Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-doctor"
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}>
+                    Register Doctor
+                  </Button><Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient-doctor"
+                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
+                    Register Patient
+                  </Button></>
+            }/>
+            <Route path="/register-patient-doctor" element={
+                <><Button
+                  color="inherit"
+                  startIcon={<Person />}
+                  style={{ fontSize: '18px', marginRight: 900 }}
+                >
+                  Register Patient
+                </Button>
+                <Button
+                  color="inherit"
+                  style={{ marginLeft: 260 }}
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={'/'}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                    Login
+                  </Button></>
+            }/>
+            <Route path="/register-doctor" element={
+                <><Button
+                  color="inherit"
+                  startIcon={<LocalHospital />}
+                  style={{ fontSize: '18px', marginRight: 800 }}
+                >
+                  Register Doctor
+                </Button>
+                <Button
+                  color="inherit"
+                  style={{ marginLeft: 330 }}
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={'/'}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                    Login
+                  </Button></>
+            }/>
+       
+
+             
+
+            
+           
+            
+
+            </Routes>
+           
+        </Toolbar>
+    </AppBar>
         {/* <Navigation /> */}
         <AuthProvider> 
           <Routes>
@@ -152,6 +225,8 @@ import ViewPharmacists from './Components/ViewPharmacists';
             <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor patientView={true}/>}/>
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false}/>}/>
             <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists/>} />
+            <Route path="/Admin-dashboard/adminstrator" element={<Adminstrator/>} />
+
           </Routes>
 
           </AuthProvider>

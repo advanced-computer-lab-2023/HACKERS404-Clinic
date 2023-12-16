@@ -3,7 +3,6 @@ import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-const image = require('./Background.png');
 
 function ChangepatientPasswordForm() {
   const [formData, setFormData] = useState({

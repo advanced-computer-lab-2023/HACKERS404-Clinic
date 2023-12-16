@@ -6,14 +6,14 @@ import { AuthContext } from '../App';
 import HealthPackage from '../HealthPackage';
 
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid } from '@mui/icons-material';
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid, VideoCall } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {  AppBar, Typography, Button, Toolbar, Container,
    List, ListItem, ListItemText, IconButton, Divider, Paper,Drawer} from '@mui/material';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
-//import '../Button.css'
+import './Button.css'
 
 
 function DoctorDashboard() {
@@ -29,7 +29,7 @@ function DoctorDashboard() {
     const navigate = useNavigate();
     const ChangeDoctorPassword = `/doctor-dashboard/${doctorID}/ChangeDoctorPasswordForm`;
     const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
-    const VideoCall = `/doctor-dashboard/${doctorID}/video`;
+    const VideoCall1 = `/doctor-dashboard/${doctorID}/video`;
     const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
     const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
     const [notifications, setNotifications] = useState([]);
@@ -194,7 +194,8 @@ function DoctorDashboard() {
           <a href={AddAvailableAppointments} className="dashboard-button">
             <span className="dashboard-button-label">Add Available Appointments</span>
           </a>
-          <a href={VideoCall} className="dashboard-button">
+          <a href={VideoCall1} className="dashboard-button">
+          <VideoCall className="dashboard-button-icon" ></VideoCall>
             <span className="dashboard-button-label">Video Call</span>
           </a>
           <a href={ViewFollowUpRequests} className="dashboard-button">
