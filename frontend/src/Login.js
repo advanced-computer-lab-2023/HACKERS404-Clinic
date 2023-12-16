@@ -52,7 +52,7 @@ function Login() {
                 // Navigate based on user type
                 switch(response.data.userType) {
                     case 'Admin':
-                        navigate(`/AdminDashboard`);
+                        navigate(`/AdminDashboard/${response.data.id2}`);
                         break;
                         case 'Doctor':
                             console.log('Contract status:', response.data.userType); // Print contract status

@@ -53,7 +53,7 @@ import Patienttable from './Components/PatientTable';
 
 import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, ListItem, ListItemText} from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/icons-material';
-
+import AdminTable from './Components/AdminTable';
 
 
 
@@ -187,7 +187,7 @@ import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/ico
             <Route path="/" element={<Login />} />
             <Route path="/patient-dashboard/:patientId/video" element={<VideoCall />} />
             <Route path="/doctor-dashboard/:doctorId/video" element={<VideoCall2 />} />
-            <Route path="/AdminDashboard" element={<AdminDashboard />} />
+            <Route path="/AdminDashboard/:adminid" element={<AdminDashboard />} />
             <Route path="/AdminDashboard/healthpackges" element={<HealthPackges />} />
             <Route path="/AdminDashboard/healthpackges/edit/:healthpackgesID" element={<HealthPackgesEdit />} />
             <Route path="/doctor-dashboard/:doctorID/UpdateDoctorInfo" element={<UpdateDoctorInfoComponent />} />
@@ -220,7 +220,7 @@ import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/ico
             <Route path="/ViewContract/:doctorID" element={<ContractPage />} />
             <Route path ="/doctor-dashboard/:doctorID/AddAvailableAppointments" element={<AddAvailableAppointments/>} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
-            <Route path="/AdminDashboard/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
+            <Route path="/AdminDashboard/:adminid/ChangePasswordforadmin" element={<ChangePasswordforadmin />} />
             <Route path="/patient-dashboard/:patientID/success" element={<PackageSuccess />} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/doctor/:doctorID/follow-up-requests" element={<ViewFollowUpRequestsDoctor />} />
@@ -228,8 +228,10 @@ import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/ico
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false}/>}/>
             <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists/>} />
             <Route path="/packages-and-subscriptions/:patientID" element={<PackagesAndSubscriptions />} />      
-            <Route path="/AdminDashboard/adminstrator" element={<Adminstrator/>} />
-            <Route path="/AdminDashboard/patient" element={<Patienttable/>} />
+            <Route path="/AdminDashboard/:adminid/adminstrator" element={<Adminstrator/>} />
+            <Route path="/AdminDashboard/:adminid/patient" element={<Patienttable/>} />
+            <Route path="/AdminDashboard/:adminid/admintable" element={<AdminTable/>} />
+
 
 
           </Routes>
