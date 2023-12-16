@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts, ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
 const AddAvailableAppointments = () => {
@@ -64,7 +64,7 @@ const AddAvailableAppointments = () => {
                     <Button
                       color= "inherit"
                       style={{ marginLeft: 130 }}
-                      startIcon={<AddCircleOutline />}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}

@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
-import { AppBar, Paper, IconButton, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
+
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, ExitToApp } from '@mui/icons-material';
 import './Table.css';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
@@ -72,7 +73,7 @@ function ViewFollowUpRequestsDoctor() {
                     <Button
                       color= "inherit"
                       style={{ marginLeft: 220 }}
-                      startIcon={<AddCircleOutline />}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}

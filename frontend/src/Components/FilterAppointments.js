@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, ExitToApp } from '@mui/icons-material';
 import '../Table.css';
 
 function FilterByDateAndTime() {
@@ -61,8 +61,8 @@ function FilterByDateAndTime() {
                     </Button>
                     <Button
                       color= "inherit"
-                      style={{ marginLeft: 130 }}
-                      startIcon={<AddCircleOutline />}
+                      style={{ marginLeft: 250 }}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}

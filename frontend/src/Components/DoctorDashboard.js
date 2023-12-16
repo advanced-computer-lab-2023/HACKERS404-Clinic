@@ -150,7 +150,7 @@ function DoctorDashboard() {
                <AppBar position="static">
                <Toolbar>
     {/* Other items */}
-    <IconButton color="inherit" onClick={() => setOpenNotifications(true)}>
+    <IconButton color="inherit"  onClick={() => setOpenNotifications(true)}>
         <NotificationsIcon />
     </IconButton>
     <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
@@ -159,7 +159,7 @@ function DoctorDashboard() {
     {/* Logout button or other items */}
 </Toolbar>
             </AppBar>
-            <NotificationSidebar />
+            <NotificationSidebar  />
                
 
             <Container

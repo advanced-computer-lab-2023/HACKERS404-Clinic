@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 
-import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,ExitToApp } from '@mui/icons-material';
 import '../Table.css';
 
 const ViewPharmacists = () => {
@@ -48,13 +48,13 @@ const ViewPharmacists = () => {
                     <Button
                         color="inherit"
                         startIcon={<PersonSearch />}
-                        style={{ fontSize: '18px', marginRight: 900 }}
+                        style={{ fontSize: '18px', marginRight: 1200 }}
                     >
                         Pharmacists
                     </Button>
                     <Button
                     color= "inherit"
-                    startIcon={<AddCircleOutline />}
+                    startIcon={<ExitToApp />}
                     component={RouterLink}
                     to={doctorDashboard}
                     onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -65,8 +65,8 @@ const ViewPharmacists = () => {
                 </Toolbar>
             </AppBar>
             <Grid container spacing={12}>
-            <Grid item xs={2}>
-            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
+            <Grid item xs={3}>
+            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
             <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -126,8 +126,8 @@ const ViewPharmacists = () => {
                 
               </Grid>
 
-              <Grid item xs={9}>
-                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
+              <Grid item xs={8.5}>
+                <Container  style={{  marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
                 <table style={{ width: '100%' }}>
                     <thead>
                       <tr >

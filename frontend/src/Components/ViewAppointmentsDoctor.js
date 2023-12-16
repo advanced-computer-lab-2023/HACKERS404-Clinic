@@ -1,7 +1,7 @@
 import React, { useEffect, useState ,setNotifications} from 'react';
 import axios from 'axios';
 import { AppBar,Table, Paper,Container,TableHead, List, ListItem, ListItemText,ListItemButton,TableBody, TableRow, Toolbar,TableCell, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions,Grid } from '@mui/material';
-import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart, ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -216,7 +216,7 @@ const handleCloseFollowUp = () => {
                     <Button
                       color= "inherit"
                       style={{ marginLeft: 240 }}
-                      startIcon={<AddCircleOutline />}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}
