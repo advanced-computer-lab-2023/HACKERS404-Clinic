@@ -51,7 +51,7 @@ function FamilyMembersView() {
                           <ListItemText primary="Navigate" />
                         </ListItemButton>              
                       </ListItem>   
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
                         <ListItemButton>
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>

@@ -196,9 +196,6 @@ function PatientDashboard() {
           <a href={PathToChangePatientPassword} className="dashboard-button">
             <span className="dashboard-button-label">Change Password</span>
           </a>
-          <a href={pathToLinkPatient} className="dashboard-button">
-            <span className="dashboard-button-label">Link patient</span>
-          </a>
           <a href={VideioCall} className="dashboard-button">
           <VideoCall className="dashboard-button-icon" ></VideoCall>
 
