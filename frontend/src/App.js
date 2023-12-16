@@ -48,7 +48,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation , Link as
   import PackagesAndSubscriptions from './PackagesAndSubscriptions';
 import ChatWithDoctor from './ChatWithDoctor';
 import ViewPharmacists from './Components/ViewPharmacists';
-import Adminstrator from './Components/Adminstrator.js';
+import Adminstrator from './Components/Adminstrator';
+import Patienttable from './Components/PatientTable';
 
 import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, ListItem, ListItemText} from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/icons-material';
@@ -226,8 +227,11 @@ import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/ico
             <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor patientView={true}/>}/>
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false}/>}/>
             <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists/>} />
-            <Route path="/Admin-dashboard/adminstrator" element={<Adminstrator/>} />
             <Route path="/packages-and-subscriptions/:patientID" element={<PackagesAndSubscriptions />} />      
+            <Route path="/AdminDashboard/adminstrator" element={<Adminstrator/>} />
+            <Route path="/AdminDashboard/patient" element={<Patienttable/>} />
+
+
           </Routes>
 
           </AuthProvider>

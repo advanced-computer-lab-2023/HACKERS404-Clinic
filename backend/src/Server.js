@@ -83,7 +83,10 @@ const { getDoctors,
   approveDoctor,
   rejectDoctor,
   changePasswordforadmin,
-  createAdmin } = require("./routes/Adminstrator");
+  createAdmin,    
+   removeDoctor,
+  removePatient ,
+  getPatients} = require("./routes/Adminstrator");
 
 const {addFamilyMember,
   makeAppointmentWithDoctor,
@@ -197,6 +200,7 @@ app.get("/home", async (req, res) => {
 });
 
 app.get("/api/adminstrator/doctors", getDoctors);
+
 app.post("/api/administrator/health-packages", addHealthPackage);
 app.put("/api/administrator/health-packages/:id", updateHealthPackage);
 app.delete("/api/administrator/health-packages/:id", deleteHealthPackage);
@@ -338,3 +342,9 @@ app.put("/doctor/acceptFollowUp/:appointmentID", acceptFollowUp);
 app.put("/doctor/revokeFollowUp/:appointmentID", revokeFollowUp);
 
 app.get('/generatePrescriptionPDF/:prescriptionID', generatePrescriptionPDF);
+
+app.delete('/adminstrator/removeDoctor/:id', removeDoctor);
+app.delete('/adminstrator/removePatient/:id', removePatient);
+
+app.get('/api/adminstrator/patients', getPatients);
+

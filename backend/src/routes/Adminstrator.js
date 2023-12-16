@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const HealthPackage = require('../model/HealthPackage');
 const User = require("../model/User.js");
 const Admin = require("../model/Admin.js");
+const Patient = require("../model/Patient.js");
 const UserModel = require("../model/User.js");
 const bcrypt = require('bcrypt');
 const getDoctors = async (req, res) => {
@@ -12,6 +13,56 @@ const getDoctors = async (req, res) => {
         res.status(200).json(allDoctors);
     } catch (error) {
         res.status(400).json({ error: error.message });
+    }
+};
+
+const getPatients = async (req, res) => {
+    try {
+        const filter = {};
+        const allPatients = await Patient.find(filter);
+        res.status(200).json(allPatients);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+};
+
+const removeDoctor = async (req, res) => {
+    try {
+       const doctorId = req.params.id; // Extract the doctor ID from the request parameters
+       const deleteddoctor = await Doctor.findByIdAndDelete(doctorId);
+       const user = await UserModel.findByIdAndDelete(  deleteddoctor.userData)
+ 
+       if (!deleteddoctor) {
+          return res.status(404).json({ message: 'Doctor not found' });
+       }
+ 
+       res.status(200).json({ message: 'Doctor removed Successfully' });
+    } catch (error) {
+       res.status(500).json({ error: error.message });
+    }
+ } 
+
+
+ 
+ const removePatient = async (req, res) => {
+    try {
+        const patientId = req.params.id; // Extract the patient ID from the request parameters
+        const deletedPatient = await Patient.findByIdAndDelete(patientId);
+
+        if (!deletedPatient) {
+            return res.status(404).json({ message: 'Patient not found' });
+        }
+
+        // Check if userData exists in deletedPatient before accessing it
+        const user = deletedPatient.userData ? await UserModel.findByIdAndDelete(deletedPatient.userData) : null;
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found for the deleted patient' });
+        }
+
+        res.status(200).json({ message: 'Patient removed Successfully' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
 };
 
@@ -183,5 +234,8 @@ module.exports = {
     getUnapprovedDoctors, 
     approveDoctor,
     rejectDoctor,
-    createAdmin
+    createAdmin,
+    removeDoctor,
+    removePatient,
+    getPatients
 };

@@ -5,7 +5,7 @@ import { AddCircleOutline, AdminPanelSettings,ExitToApp } from '@mui/icons-mater
 
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 
-function AdminDashboard() {
+function Adminstrator() {
     const [newAdminUsername, setNewAdminUsername] = useState('');
     const [newAdminPassword, setNewAdminPassword] = useState('');
     const [newAdminEmail, setNewAdminEmail] = useState('');
@@ -13,6 +13,7 @@ function AdminDashboard() {
     const admindashboard = `/AdminDashboard`;
     const healthpackges = `/AdminDashboard/healthpackges`;
     const changepassword = `/AdminDashboard/ChangePasswordforadmin`;
+    const Patient = '/AdminDashboard/patient';
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -52,12 +53,21 @@ function AdminDashboard() {
   
   return (
     <div>
-                
+                    {/* <h2>Remove User</h2>
+                    <TextField 
+                        fullWidth
+                        variant="outlined"
+                        margin="normal"
+                        label="Username" 
+                        value={removeUsername} 
+                        onChange={(e) => setRemoveUsername(e.target.value)} 
+                    />
+                    <Button variant="contained" color="secondary" onClick={handleRemoveUser}>Remove User</Button> */}
 
 
              <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Button color="inherit" startIcon={<AdminPanelSettings />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
+                    <Button color="inherit" startIcon={<AdminPanelSettings />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 1100 }}>
                        Adminstrator
                     </Button>
                     <Button
@@ -73,10 +83,10 @@ function AdminDashboard() {
                     </Button>
                 </Toolbar>
             </AppBar>
-            {/* <Grid container spacing={12}>
+            <Grid container spacing={12}>
 
-            <Grid item xs={3}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '70px', marginLeft: '100px'}}>
+            <Grid item xs={2}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -96,6 +106,11 @@ function AdminDashboard() {
                           <ListItemText primary="Adminstrator" />
                         </ListItemButton>
                       </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Patient} >
+                        <ListItemButton >
+                          <ListItemText primary="Patient" />
+                        </ListItemButton>
+                      </ListItem>
 
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={changepassword}>
                         <ListItemButton >
@@ -113,17 +128,16 @@ function AdminDashboard() {
               </Grid>
 
               <Grid item xs={6}>
-                <Container maxWidth="sm" style={{ marginTop: 150, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
-                    <Grid container spacing={3} direction="column">
-                    <Grid item>
+                <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 250, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                    <Grid container spacing={3} direction={'column'} >
+                    <Grid item >
                             <label htmlFor="Username" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Username</label>
-                            <br>
-                                </br>
+                           
                             <TextField 
                                 fullWidth
                                 variant="outlined"
-                                margin="normal"
-                                label="Username" 
+                                label="Enter Username" 
+                                id="Username" 
                                 type="text"
                                 value={newAdminUsername} 
                                 onChange={(e) => setNewAdminUsername(e.target.value)} 
@@ -131,37 +145,36 @@ function AdminDashboard() {
                             
                                 
                         </Grid>
-                            <Grid item>
+                        <Grid item>
                                 <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Password</label>
-                                <br>
-                                </br>
+                                
                                 <TextField 
                                 fullWidth
                                 variant="outlined"
-                                margin="normal"
                                 type="password" 
-                                label="Password" 
+                                label="Enter Password" 
+                                id="password"
                                 value={newAdminPassword} 
                                 onChange={(e) => setNewAdminPassword(e.target.value)} 
                             />
                             
                             
                         </Grid>
-                            <Grid item>
+                        <Grid item>
                             <label htmlFor="Email" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Email</label>
-                            <br>
-                            </br>
                             <TextField 
                                 fullWidth
                                 variant="outlined"
-                                margin="normal"
+                                id="Email"
                                 type="Email" 
-                                label="Email" 
+                                name="Email" 
+                                label="Enter Email"
                                 value={newAdminEmail} 
                                 onChange={(e) => setNewAdminEmail(e.target.value)} />
+                                
                             </Grid>
                                                 
-                     <Grid item>
+                            <Grid item >
 
                       <button 
                         type="submit" 
@@ -195,10 +208,10 @@ function AdminDashboard() {
                   </div>
                 </Container>
               </Grid>
-            </Grid> */}
+            </Grid>
       
     </div>
 );
 }
 
-export default AdminDashboard;
+export default Adminstrator;

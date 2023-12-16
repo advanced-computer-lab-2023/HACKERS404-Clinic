@@ -2,11 +2,12 @@ import React, { useState,useContext, useEffect } from 'react';
 import axios from 'axios';
 import Doctors from './Doctors';
 import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Tabs, Tab, Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
-import { AddCircleOutline, Accessibility,ExitToApp } from '@mui/icons-material';
+import { AddCircleOutline, AdminPanelSettings,ExitToApp ,PersonSearch} from '@mui/icons-material';
 
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 
 import { AuthContext } from './App';
+import Adminstrator from './Components/Adminstrator';
 function AdminDashboard() {
     const navigate = useNavigate();
     const { setIsAuthenticated } = useContext(AuthContext);
@@ -18,6 +19,9 @@ function AdminDashboard() {
     const [markup, setMarkup] = useState('');
     const [doctorMarkup, setDoctorMarkup] = useState('');
     const healthpackges = `/AdminDashboard/healthpackges`;
+    const Adminstrator = '/AdminDashboard/adminstrator';
+    const Patient = '/AdminDashboard/patient';
+
     const [doctors, setDoctors] = useState([]);
     
     useEffect(() => {
@@ -102,6 +106,9 @@ const handleChangePassword=()=>{
     localStorage.removeItem('passwordChanged');
     navigate('/AdminDashboard/ChangePasswordforadmin');
 }
+
+
+
   return (
     <div>
      
@@ -135,6 +142,13 @@ const handleChangePassword=()=>{
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={healthpackges}>
                         Health Packages
                     </Button>
+                    <Button color="inherit" startIcon={<AdminPanelSettings />} component={RouterLink} to={Adminstrator}>
+                        Adminstrator
+                    </Button>
+                    <Button color="inherit" startIcon={<PersonSearch />} component={RouterLink} to={Patient}>
+                            View Patient
+                    </Button>
+                    
                 <Box p={3}>
                     <h2>Add Administrator</h2>
                     <TextField 
