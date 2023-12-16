@@ -6,7 +6,8 @@ import { AuthContext } from '../App';
 import HealthPackage from '../HealthPackage';
 import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid, VideoCall,PersonSearch } from '@mui/icons-material';
+
+import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid,LocalHospital, VideoCall,Notifications, PersonSearch } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {  AppBar, Typography, Button, Toolbar, Container,
@@ -215,7 +216,7 @@ function DoctorDashboard() {
             <span className="dashboard-button-label">View FollowUp Requests</span>
           </a>
           <a href={ViewPharmacists} className="dashboard-button">
-          <PersonIcon className="dashboard-button-icon" ></PersonIcon>
+          <PersonSearch className="dashboard-button-icon" ></PersonSearch>
             <span className="dashboard-button-label">View Pharmacists</span>
           </a>
 
@@ -226,12 +227,12 @@ function DoctorDashboard() {
 
       <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                    <Button variant="h6" style={{ marginRight: 800 }} startIcon={<LocalHospital />}>
                         Doctor Dashboard
-                    </Typography>
-                    <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
+                    </Button>
+                    <Button variant="h6" color="inherit" component="span" startIcon={<Notifications />} style={{ cursor: 'pointer', marginRight:10, marginLeft:190}} onClick={() => setOpenNotifications(true)}>
                         Notifications
-                    </Typography>
+                    </Button>
                     <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                         Logout
                     </Button>
