@@ -6,8 +6,7 @@ import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, ExitToApp } from '@mui/icons-material';
 import './Table.css';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
 function ViewFollowUpRequestsDoctor() {
     const { doctorID } = useParams();
@@ -64,7 +63,7 @@ function ViewFollowUpRequestsDoctor() {
                     <Button
                         color="inherit"
                         startIcon={<FollowUpRequestIcon />}
-                        style={{ fontSize: '18px', marginRight: 900 }}
+                        style={{ fontSize: '18px'}}
                     >
                         Follow Up Requests
                     </Button>
@@ -72,7 +71,8 @@ function ViewFollowUpRequestsDoctor() {
 
                     <Button
                       color= "inherit"
-                      style={{ marginLeft: 220 }}
+                     
+                      style={{ marginLeft: 1130 }}
                       startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={DoctorDashboard}
@@ -133,6 +133,11 @@ function ViewFollowUpRequestsDoctor() {
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewFollowUpRequests}>
                       <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                           <ListItemText primary="View Follow Up Requests" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={AddAvailableAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="Add Available Appointments" />
                         </ListItemButton>
                       </ListItem>
                     </List>
