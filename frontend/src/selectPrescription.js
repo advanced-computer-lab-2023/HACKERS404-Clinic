@@ -11,6 +11,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import MedicationIcon from '@mui/icons-material/Medication';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
 function PrescriptionDetails() {
     const [prescriptions, setPrescriptions] = useState([]);
@@ -54,7 +55,7 @@ function PrescriptionDetails() {
                     <Button
                         color="inherit"
                         style={{marginLeft: 230 }}
-                       // startIcon={<ExitToApp />}
+                        startIcon={<ExitToAppIcon />}
                         component={RouterLink}
                         to={viewPrescriptions}
                         onMouseOver={(e) => e.currentTarget.style.color = 'white'}

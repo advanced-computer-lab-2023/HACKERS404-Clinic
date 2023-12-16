@@ -8,6 +8,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
+import GroupsIcon from '@mui/icons-material/Groups';
 
 function ViewAppointmentsDoctor() {
     const [appointments, setAppointments] = useState([]);
@@ -210,7 +211,7 @@ const handleCloseFollowUp = () => {
                 <Toolbar>
                     <Button
                         color="inherit"
-                        startIcon={<PersonSearch />}
+                        startIcon={<GroupsIcon />}
                         style={{ fontSize: '18px', marginRight: 900 }}
                     >
                         View Appointments

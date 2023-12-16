@@ -8,6 +8,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
 
 function ViewDoctorPatients() {
@@ -64,7 +65,7 @@ function ViewDoctorPatients() {
           <Button
             color="inherit"
             style={{ marginLeft: 320 }}
-            startIcon={<AddCircleOutline />}
+            startIcon={<ExitToAppIcon />}
             component={RouterLink}
             to={DoctorDashboard}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}

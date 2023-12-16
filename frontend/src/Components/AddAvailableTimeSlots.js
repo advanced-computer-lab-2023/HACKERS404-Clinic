@@ -3,6 +3,7 @@ import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts, ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
+import MoreTimeIcon from '@mui/icons-material/MoreTime';
 
 const AddAvailableAppointments = () => {
   const [availableSlots, setTimeslots] = useState('');  // Updated variable name
@@ -59,7 +60,7 @@ const AddAvailableAppointments = () => {
     <div>
       <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Button color="inherit" startIcon={<ManageAccounts />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 920 }}>
+                    <Button color="inherit" startIcon={<MoreTimeIcon />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 920 }}>
                         Add Available Appointments
                     </Button>
                     <Button

@@ -5,6 +5,7 @@ import { PersonSearch, AddCircleOutline } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import AddHealthRecords from '../AddHealthRecords';
 import AddPrescription from './AddPrescriptionDoctor';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
 const SelectPatient = () => {
   const { doctorID, patientID } = useParams();
@@ -60,7 +61,7 @@ const SelectPatient = () => {
           <Button
             color="inherit"
             style={{ marginLeft: 320 }}
-            startIcon={<AddCircleOutline />}
+            startIcon={<ExitToAppIcon />}
             component={RouterLink}
             to={`/doctor-dashboard/${doctorID}`}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}

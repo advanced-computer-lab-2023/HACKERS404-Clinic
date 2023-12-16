@@ -4,6 +4,7 @@ import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, ExitToApp } from '@mui/icons-material';
 import '../Table.css';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
 
 function FilterByDateAndTime() {
   const [date, setDate] = useState('');
@@ -55,7 +56,7 @@ function FilterByDateAndTime() {
                 <Toolbar>
                     <Button
                         color="inherit"
-                        startIcon={<PersonSearch />}
+                        startIcon={<FilterAltIcon />}
                         style={{ fontSize: '18px', marginRight: 900 }}
                     >
                         Filter Appointments
