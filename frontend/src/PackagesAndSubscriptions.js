@@ -63,6 +63,9 @@ const PackagesAndSubscriptions = () => {
 
             // Reset subscription end date to null
             setSubscriptionEndDate(null);
+
+            
+                window.location.reload();
         } catch (error) {
             console.error('Error cancelling subscription:', error);
         }

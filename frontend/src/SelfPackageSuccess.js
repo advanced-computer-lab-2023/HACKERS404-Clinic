@@ -35,17 +35,47 @@ function PackageSuccess() {
 
     // Redirect to patient dashboard after 5 seconds
     const redirectTimeout = setTimeout(() => {
-      navigate(`/patient-dashboard/${patientID}`);
-    }, 5000);
+      navigate(`/packages-and-subscriptions/${patientID}`);
+    }, 3000);
 
     // Clean up the timeout when the component unmounts
     return () => clearTimeout(redirectTimeout);
   }, [patientID, navigate]);
 
+  const style = {
+    container: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '100vh',
+      backgroundColor: '#e8f5e9', // light green background
+    },
+    box: {
+      backgroundColor: 'white',
+      borderRadius: '20px',
+      padding: '20px',
+      textAlign: 'center',
+    },
+    toolbar: {
+      backgroundColor: '#4caf50', // green toolbar
+      color: 'white',
+      padding: '10px',
+      marginBottom: '20px',
+      width: '100%',
+      textAlign: 'center',
+    },
+  };
+
   return (
-    <div>
-      <h1>Payment Successful</h1>
-      <p>Your subscription will be activated shortly.</p>
+    <div style={style.container}>
+      <div style={style.toolbar}>
+        <h1>Confirmation</h1>
+      </div>
+      <div style={style.box}>
+        <h1>Payment Successful</h1>
+        <p>Your subscription will be activated shortly.</p>
+      </div>
     </div>
   );
 }

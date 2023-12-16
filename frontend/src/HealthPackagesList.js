@@ -53,7 +53,9 @@ function HealthPackagesList() {
       const res = await axios.post(`http://localhost:8000/patient/purchasePackage/${patientID}/${healthPackageID}`);
       // Handle success case
       setMessage({ text: 'Payment Successful', color: 'green' });
-      navigate(`/patient-dashboard/${patientID}`);
+      setTimeout(() => {
+        window.location.reload(); // Refresh the page after 1 second
+      }, 2000);
       console.log(res);
   
       // Now, make the subscription API call
@@ -69,6 +71,9 @@ function HealthPackagesList() {
       if (error.response && error.response.status === 400) {
         // Handle insufficient balance case
         setMessage({ text: 'Insufficient Balance', color: 'red' });
+        setTimeout(() => {
+          window.location.reload(); // Refresh the page after 1 second
+        }, 3000);
       } else {
         console.error('Error:', error.message);
       }
@@ -88,61 +93,79 @@ function HealthPackagesList() {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-      {message && <p style={{ color: message.color }}>{message.text}</p>}
-      {healthPackages.map((healthPackage, index) => {
-        const buttonColor = index === 0 ? '#964b00' : index === 1 ? '#12af92' : index === 2 ? '#FFB300' : 'inherit';
-        return (
-          <div 
-            key={healthPackage._id} 
-            style={{ 
-              flex: '1', 
-              textAlign: 'center', 
-              backgroundColor: 'white', 
-              borderRadius: '5px', 
-              border: `2px solid ${buttonColor}`, 
-              padding: '10px' ,
-              marginRight: '15px'
-            }}
-          >
-            {/* Display health package details here */}
-            <h3><strong>{healthPackage.name}</strong></h3>
-            <p><strong>Price:</strong> {healthPackage.price} EGP</p>
-            <p><strong>Doctor Session Discount:</strong> {healthPackage.doctorSessionDiscount}%</p>
-            <p><strong>Medicine Discount:</strong> {healthPackage.medicineDiscount}%</p>
-            <p><strong>Family Member Discount:</strong> {healthPackage.familyMemberDiscount}%</p>
-            <button
-              onClick={(e) => {
-                subscribe(healthPackage._id);
-                e.target.style.backgroundColor = 'silver';
-              }}
-              style={{
-                backgroundColor: buttonColor,
-                width: '90%',
-                color: 'white',
-                padding: '10px',
-                borderRadius: '5px',
-                border: 'none',
-                cursor: 'pointer',
-                marginRight: '10px',
-                transition: 'transform 0.3s ease',
-              }}
-              onMouseOver={(e) => {
-                e.target.style.transform = 'scale(1.1)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.transform = 'scale(1)';
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      {message && 
+        <div style={{ 
+          backgroundColor: 'white', 
+          padding: '10px', 
+          borderRadius: '5px', 
+          width: '96%', 
+          textAlign: 'center',
+          marginBottom: '20px',
+          marginRight: '15px',
+          border: '2px dashed black'
+        }}>
+          <p style={{ color: message.color }}>
+            {message.text}
+          </p>
+        </div>
+      }
+      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+        {healthPackages.map((healthPackage, index) => {
+          const buttonColor = index === 0 ? '#964b00' : index === 1 ? '#12af92' : index === 2 ? '#FFB300' : 'inherit';
+          return (
+            <div 
+              key={healthPackage._id} 
+              style={{ 
+                flex: '1', 
+                textAlign: 'center', 
+                backgroundColor: 'white', 
+                borderRadius: '5px', 
+                border: `2px solid ${buttonColor}`, 
+                padding: '10px' ,
+                marginRight: '15px'
               }}
             >
-              Subscribe
-            </button>
-          </div>
-        );
-      })}
-      {/* Add the payment method selection container here */}
-      <div id="payment-method-selection"></div>
+              {/* Display health package details here */}
+              <h3><strong>{healthPackage.name}</strong></h3>
+              <p><strong>Price:</strong> {healthPackage.price} EGP</p>
+              <p><strong>Doctor Session Discount:</strong> {healthPackage.doctorSessionDiscount}%</p>
+              <p><strong>Medicine Discount:</strong> {healthPackage.medicineDiscount}%</p>
+              <p><strong>Family Member Discount:</strong> {healthPackage.familyMemberDiscount}%</p>
+              <button
+                onClick={(e) => {
+                  subscribe(healthPackage._id);
+                  e.target.style.backgroundColor = 'silver';
+                }}
+                style={{
+                  backgroundColor: buttonColor,
+                  width: '90%',
+                  color: 'white',
+                  padding: '10px',
+                  borderRadius: '5px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  marginRight: '10px',
+                  transition: 'transform 0.3s ease',
+                }}
+                onMouseOver={(e) => {
+                  e.target.style.transform = 'scale(1.1)';
+                }}
+                onMouseOut={(e) => {
+                  e.target.style.transform = 'scale(1)';
+                }}
+              >
+                Subscribe
+              </button>
+            </div>
+          );
+        })}
+        {/* Add the payment method selection container here */}
+        <div id="payment-method-selection"></div>
+      </div>
     </div>
   );
 }
 
 export default HealthPackagesList;
+
