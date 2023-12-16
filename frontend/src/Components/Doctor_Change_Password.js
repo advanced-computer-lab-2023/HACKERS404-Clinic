@@ -127,6 +127,11 @@ function ChangeDoctorPasswordForm() {
                           <ListItemText primary="View Follow Up Requests" />
                         </ListItemButton>
                       </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={AddAvailableAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="Add Available Appointments" />
+                        </ListItemButton>
+                      </ListItem>
                     </List>
                   </Paper>
                 
