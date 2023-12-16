@@ -1,0 +1,100 @@
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { Table, TableHead, TableBody, TableRow, TableCell, Button } from '@mui/material';
+import { AddCircleOutline } from '@mui/icons-material';
+import { useParams, Link as RouterLink } from "react-router-dom";
+import { TextField } from '@mui/material';
+import {MenuItem} from '@mui/material';
+
+  const Prescriptions = () => {
+    const [prescriptions, setPrescriptions] = useState([]);
+    const [searchDate, setSearchDate] = useState("");
+    const {doctorID} = useParams();
+    const pathToSelectPrescription = `/doctor-dashboard/${doctorID}/selectPrescription`;
+    const pathToDoctorDashboard = `/doctor-dashboard/${doctorID}`;
+
+    useEffect(() => {
+      // Fetch the list of prescriptions from the backend API.
+      axios.get(`http://localhost:8000/doctor/viewPrescriptionsForDoctor/${doctorID}`).then(response => {
+        setPrescriptions(response.data);
+      }).catch(error => {
+        console.error("error fetching data:", error)
+      });
+    }, [doctorID]);
+
+  
+  const handleSearch = (event) => {
+    setSearchDate(event.target.value);
+  }
+
+  // const handleShowFilled = (event) => {
+  //   setShowFilled(event.target.value);
+  // }
+
+  // const handleSearchDoctor = (event) => {
+  //   setSearchDoctor(event.target.value);
+  // }
+
+  // const filteredPrescriptions = prescriptions.filter(prescription => {
+  //   if (showFilled === "all") {
+  //     return true;
+  //   } else if (showFilled === "filled") {
+  //     return prescription.filled;
+  //   } else {
+  //     return !prescription.filled;
+  //   }
+  // }).filter(prescription => prescription.date === searchDate)
+  //   .filter(prescription => prescription.doctorID.toLowerCase().includes(searchDoctor.toLowerCase()));
+
+  return (
+    <div>
+
+      hello world
+      <h1>Prescriptions</h1>
+      {/* ... (search and filter components) */}
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>Patient</TableCell>
+            <TableCell>Doctor</TableCell>
+            <TableCell>Date</TableCell>
+            <TableCell>Diagnosis</TableCell>
+            <TableCell>Medication</TableCell>
+            <TableCell>Filled</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {prescriptions.map((prescription) => (
+            <TableRow key={prescription._id}>
+              <TableCell>{prescription.patientName}</TableCell>
+              <TableCell>{prescription.doctorName}</TableCell>
+              <TableCell>{prescription.date}</TableCell>
+              <TableCell>{prescription.diagnosis}</TableCell>
+              <TableCell>
+                {prescription.medication.map((medication, index) => (
+                  <div key={index}>
+                    <div>Medicine: {medication.medicine}</div>
+                    <div>Dosage: {medication.dosage}</div>
+                  </div>
+                ))}
+              </TableCell>
+              <TableCell>{prescription.filled ? "Yes" : "No"}</TableCell>
+              <TableCell>
+                <Button
+                  color="primary"
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={`/doctor-dashboard/${doctorID}/selectPrescription/${prescription._id}`}
+                >
+                  Select Prescription
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      
+    </div>
+  );
+};
+export default Prescriptions;

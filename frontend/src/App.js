@@ -55,6 +55,8 @@ import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, Lis
 import { AddCircleOutline, LocalPharmacy, LocalHospital, Person, ExitToApp } from '@mui/icons-material';
 import ChatWithPharmacist from './Components/ChatWithPharmacist';
 import AdminTable from './Components/AdminTable';
+import DoctorPrescription from './Components/DoctorPrescription';
+
 
 
 
@@ -234,6 +236,7 @@ import AdminTable from './Components/AdminTable';
             <Route path="/AdminDashboard/:adminid/adminstrator" element={<Adminstrator/>} />
             <Route path="/AdminDashboard/:adminid/patient" element={<Patienttable/>} />
             <Route path="/AdminDashboard/:adminid/admintable" element={<AdminTable/>} />
+            <Route path='/doctor-dashboard/:doctorID/viewDoctorPrescriptions' element={<DoctorPrescription/>}/>
 
 
 

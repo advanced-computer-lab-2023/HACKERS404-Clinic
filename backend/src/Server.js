@@ -146,7 +146,8 @@ const {filterAppointmentsByDateOrStatusDoctor,
   sendTextToPatientDoctor,
   rejectContract,
   acceptContract,
-  getdoctor} = require("./routes/DoctorController");
+  getdoctor,
+viewPrescriptionsForDoctor} = require("./routes/DoctorController");
 
 const { createSubscription,
   getSubscription,
@@ -225,6 +226,7 @@ app.post("/patient/create-checkout-session-for-family", createCheckoutSessionFor
 app.post("/namefilter",filterbyname);
 app.put("/updateUser/:id", updateDoctorInfo);
 app.get("/patient/viewPrescriptions/:patientID", viewPrescriptions);
+app.get("/doctor/viewPrescriptionsForDoctor/:doctorID", viewPrescriptionsForDoctor);
 app.get("/patient/viewHealthRecords/:patientID",viewHealthRecords);
 app.post("/doctor/makePrescription/:patientID/:doctorID", makePrescription);
 app.put("/doctor/ChangePassword/:doctorID",changePassword);
