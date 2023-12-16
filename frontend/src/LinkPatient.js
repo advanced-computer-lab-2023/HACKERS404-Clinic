@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { AppBar, Typography, Button, Toolbar, Container, MenuItem, Select, FormControl, Paper, Grid, ListItemButton, List, ListItem, ListItemText } from '@mui/material';
+import { AppBar, Typography, Button, Toolbar, Container, MenuItem, Select, FormControl, Paper, Grid, ListItemButton, List, ListItem, ListItemText, TextField } from '@mui/material';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { ExitToApp } from '@mui/icons-material';
 
@@ -120,46 +120,44 @@ function LinkPatient() {
                 <Grid item xs={8.5}>
                     <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
                         <form onSubmit={handleLink}>
-                            <label htmlFor="email">Email:&nbsp;</label>
-                            <input
-                                type="email"
-                                id="email"
-                                placeholder="Email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
-                            <br /><br />
-                            <label htmlFor="mobilephone">Mobile Phone:&nbsp;</label>
-                            <input
-                                type="text"
-                                id="mobilePhone"
-                                placeholder="Mobile Phone"
-                                value={mobilePhone}
-                                onChange={(e) => setMobilePhone(e.target.value)}
-                            />
-                            <br /><br />
-                            <label htmlFor="relation">Relation:&nbsp;</label>
-                            <FormControl required>
-                                <Select labelId="relation" name="relation" displayEmpty value={relation} onChange={(e) => setRelation(e.target.value)}>
-                                    <MenuItem value="Son">Son</MenuItem>
-                                    <MenuItem value="Daughter">Daughter</MenuItem>
-                                    <MenuItem value="Husband">Husband</MenuItem>
-                                    <MenuItem value="Wife">Wife</MenuItem>
-                                </Select>
-                            </FormControl>
-                            <br /><br />
-                            <label htmlFor="nationalID">NationalID:&nbsp;</label>
-                            <input
-                                type="text"
-                                id="nationalID"
-                                placeholder="National ID"
-                                value={nationalID}
-                                onChange={(e) => setNationalID(e.target.value)}
-                            />
-                            <br /><br />
-                            <Button color='primary' variant='contained' type='submit'>
-                                Link Patients
-                            </Button>
+                            <Grid container spacing={3}>
+                                <Grid item xs={6}>
+                                    <TextField label="Email" name="email" type="email" required onChange={e => setEmail(e.target.value)} fullWidth />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <TextField label="Mobile Phone" name="mobilePhone" required onChange={e => setMobilePhone(e.target.value)} fullWidth />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <TextField label="Relation" name="relation" required onChange={e => setRelation(e.target.value)} fullWidth />
+                                </Grid>
+                                <Grid item xs={6}>
+                                    <TextField label="National ID" name="nationalID" required onChange={e => setNationalID(e.target.value)} fullWidth />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <button
+                                        type="submit"
+                                        variant="contained"
+                                        style={{
+                                            backgroundColor: '#0066ff',
+                                            color: 'white',
+                                            padding: '15px 32px',
+                                            textAlign: 'center',
+                                            textDecoration: 'none',
+                                            display: 'inline-block',
+                                            fontSize: '16px',
+                                            margin: '4px 0px',
+                                            cursor: 'pointer',
+                                            transition: 'background-color 0.3s ease',
+                                            borderRadius: '4px',
+
+                                        }}
+                                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                                    >
+                                        Link
+                                    </button>
+                                </Grid>
+                            </Grid>
                         </form>
                     </Container>
                 </Grid>
