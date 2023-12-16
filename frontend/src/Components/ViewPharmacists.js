@@ -30,6 +30,17 @@ const ViewPharmacists = () => {
         getPharmacists();
     }, []);
 
+    const redirectToChatWithPharmacist = async(pharmacistUserId, pharmacistid) => {
+      console.log(`Came here with ${pharmacistUserId} and ${pharmacistid}`);
+      let doctorUserID;
+      await axios.get(`http://localhost:8000/getDoctorUserID/${doctorID}`)
+      .then((response) => {
+        doctorUserID = response.data.doctorUserID;
+      })
+      .catch((error) => console.error(error));
+      window.location.href = `/doctor-dashboard/${doctorID}/viewPharmacists/chatWithPharmacist/${doctorUserID}/${pharmacistUserId}/${pharmacistid}`;
+    };
+
     return (
         <div>
             <AppBar style={{ backgroundColor: '#0066ff' }}>
@@ -142,6 +153,7 @@ const ViewPharmacists = () => {
                        
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0000ff'}
+                        onClick={() => {redirectToChatWithPharmacist(pharmacist.userData, pharmacist._id);}}
 
                     >
                         Chat

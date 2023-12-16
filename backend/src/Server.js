@@ -267,6 +267,17 @@ app.get("/getAllPharmacists", async(req, res) => {
   }
 });
 
+const DoctorModel = require("./model/Doctor");
+app.get("/getDoctorUserID/:doctorID", async(req, res) => {
+  try{
+    const {doctorID} = req.params;
+    const doctor = await DoctorModel.findById(doctorID);
+    res.status(200).json({doctorUserID: doctor.userData});
+  }catch(error){
+    res.status(400).json(error);
+  }
+});
+
 
 const ChatRoomModel = require("./model/ChatRoom");
 app.get("/getMessagesFromChatRoom", async(req, res) => {
