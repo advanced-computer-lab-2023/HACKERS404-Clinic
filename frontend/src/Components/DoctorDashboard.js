@@ -227,7 +227,7 @@ function DoctorDashboard() {
 
       <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Button variant="h6" style={{ marginRight: 800 }} startIcon={<LocalHospital />}>
+                    <Button variant="h6" style={{fontSize: '18px', marginRight: 755 }} startIcon={<LocalHospital />}>
                         Doctor Dashboard
                     </Button>
                     <Button variant="h6" color="inherit" component="span" startIcon={<Notifications />} style={{ cursor: 'pointer', marginRight:10, marginLeft:190}} onClick={() => setOpenNotifications(true)}>

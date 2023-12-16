@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from './App';
 import React, { useEffect, useState, useContext } from 'react';
-import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes, VideoCall } from '@mui/icons-material';
+import { ExitToApp, Accessibility, Person,EditAttributes, VideoCall, Notifications } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
@@ -133,12 +133,13 @@ function PatientDashboard() {
             <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
                     
-                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                    <Button variant="h6" style={{ fontSize: '18px',marginRight: 590 }} startIcon={<Person />}>
                         Patient Dashboard
-                    </Typography>
-                    <Typography variant="h6" color="inherit" component="span" style={{ cursor: 'pointer' }} onClick={() => setOpenNotifications(true)}>
-        Notifications
-    </Typography>
+                    </Button>
+                   
+                    <Button variant="h6" color="inherit" component="span" startIcon={<Notifications />} style={{ cursor: 'pointer', marginRight:0, marginLeft:190}} onClick={() => setOpenNotifications(true)}>
+                        Notifications
+                    </Button>
                     <Button color="inherit" startIcon={<EditAttributes />} component={RouterLink} to={pathToEditInfo}>
                         Edit Patient Info
                     </Button>
