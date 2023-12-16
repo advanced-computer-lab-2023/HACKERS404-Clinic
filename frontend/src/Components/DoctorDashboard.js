@@ -172,7 +172,7 @@ function DoctorDashboard() {
             <Container
         maxWidth="sm"
         style={{
-          margin: '100px auto',
+          margin: '50px auto',
 
           backgroundColor: '#f8f8f8',
           padding: '0em',
