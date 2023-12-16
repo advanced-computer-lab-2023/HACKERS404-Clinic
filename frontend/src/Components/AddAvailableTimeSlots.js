@@ -58,7 +58,7 @@ const AddAvailableAppointments = () => {
     <div>
       <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Button color="inherit" startIcon={<ManageAccounts />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
+                    <Button color="inherit" startIcon={<ManageAccounts />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 920 }}>
                         Add Available Appointments
                     </Button>
                     <Button
@@ -77,7 +77,7 @@ const AddAvailableAppointments = () => {
             <Grid container spacing={12}>
 
             <Grid item xs={3}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '70px', marginLeft: '100px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -138,7 +138,7 @@ const AddAvailableAppointments = () => {
               </Grid>
 
               <Grid item xs={6}>
-                <Container maxWidth="sm" style={{ marginTop: 150, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
                   <form onSubmit={handleAddAppointment}>
                     <Grid container spacing={3} direction="column">
                     

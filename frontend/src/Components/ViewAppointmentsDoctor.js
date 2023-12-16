@@ -211,11 +211,11 @@ const handleCloseFollowUp = () => {
                         startIcon={<PersonSearch />}
                         style={{ fontSize: '18px', marginRight: 900 }}
                     >
-                        viewAppointments
+                        View Appointments
                     </Button>
                     <Button
                       color= "inherit"
-                      style={{ marginLeft: 130 }}
+                      style={{ marginLeft: 240 }}
                       startIcon={<AddCircleOutline />}
                       component={RouterLink}
                       to={DoctorDashboard}
@@ -228,7 +228,7 @@ const handleCloseFollowUp = () => {
             </AppBar>
             <Grid container spacing={12}>
             <Grid item xs={3}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '70px', marginLeft: '100px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -287,8 +287,8 @@ const handleCloseFollowUp = () => {
                   </Paper>
                 
               </Grid>
-                <Grid item xs={9}>
-                    <Container style={{ marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+                <Grid item xs={8.5}>
+                    <Container style={{ marginTop: '100px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
                     <TextField
                         label="Status"
                         variant="outlined"
@@ -363,7 +363,7 @@ const handleCloseFollowUp = () => {
                                             backgroundColor: '#1976D2', // Blue color
                                             color: 'white',
                                             borderRadius: '4px',
-                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                            padding: '10px 20px' // Adjust the padding to change the height and width of the button
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#2196F3'} // Lighter blue on hover
                                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
@@ -381,7 +381,7 @@ const handleCloseFollowUp = () => {
                                             backgroundColor: '#1976D2', // Red color
                                             color: 'white',
                                             borderRadius: '4px',
-                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                            padding: '10px 20px' // Adjust the padding to change the height and width of the button
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
@@ -398,7 +398,7 @@ const handleCloseFollowUp = () => {
                                             backgroundColor: '#1976D2', // Red color
                                             color: 'white',
                                             borderRadius: '4px',
-                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                            padding: '10px 20px' // Adjust the padding to change the height and width of the button
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
@@ -416,7 +416,7 @@ const handleCloseFollowUp = () => {
                                             backgroundColor: '#1976D2', // Red color
                                             color: 'white',
                                             borderRadius: '4px',
-                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                            padding: '10px 20px' // Adjust the padding to change the height and width of the button
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
