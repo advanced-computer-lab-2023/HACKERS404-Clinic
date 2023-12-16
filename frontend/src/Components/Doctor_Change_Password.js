@@ -3,6 +3,7 @@ import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts , ExitToApp} from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
+import PasswordIcon from '@mui/icons-material/Password';
 
 function ChangeDoctorPasswordForm() {
   const [formData, setFormData] = useState({
@@ -60,7 +61,7 @@ function ChangeDoctorPasswordForm() {
     <div>
       <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Button color="inherit" startIcon={<ManageAccounts />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
+                    <Button color="inherit" startIcon={<PasswordIcon />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
                         Change your password
                     </Button>
                     <Button
