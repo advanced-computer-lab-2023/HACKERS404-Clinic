@@ -17,8 +17,6 @@ const Patienttable = () => {
   const AdminTable = `/AdminDashboard/${adminid}/admintable`;
   const DoctorRegistration= '/admin/doctor-registrations';
   const Doctor='/admin/doctors';
-  
-  const RemoveUser='/admin/remove-user';
   const Patient = `/AdminDashboard/${adminid}/patient`;
     
   const [patients, setPatients] = useState([]);
@@ -101,14 +99,7 @@ const Patienttable = () => {
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
-
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={RemoveUser}>
-                        <ListItemButton>
-                          <ListItemText primary="Remove User" />
-                        </ListItemButton>
-                      </ListItem>
-                      
-
+            
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
                         <ListItemButton > 
                           <ListItemText primary="Adminstrator" />
