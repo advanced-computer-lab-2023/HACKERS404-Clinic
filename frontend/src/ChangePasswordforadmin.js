@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
+import { ExitToApp, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
 function ChangePasswordforadmin() {
@@ -71,7 +71,7 @@ function ChangePasswordforadmin() {
                     <Button
                       color= "inherit"
                       style={{ marginLeft: 130 }}
-                      startIcon={<AddCircleOutline />}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={admindashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}
