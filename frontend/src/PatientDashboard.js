@@ -161,7 +161,8 @@ function PatientDashboard() {
              <Container
         maxWidth="sm"
         style={{
-          margin: '100px auto',
+          height: '100%',
+          margin: 'auto',
           backgroundColor: '#f8f8f8',
           padding: '0em',
           borderRadius: '15px',
