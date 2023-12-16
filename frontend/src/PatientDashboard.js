@@ -12,8 +12,13 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import './Button.css';
-
-
+import PasswordIcon from '@mui/icons-material/Password';
+import AddLinkIcon from '@mui/icons-material/AddLink';
+import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import MedicationIcon from '@mui/icons-material/Medication';
+import GroupAddIcon from '@mui/icons-material/GroupAdd';
+import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
 function PatientDashboard() {   
     const { setIsAuthenticated } = useContext(AuthContext);
@@ -173,27 +178,35 @@ function PatientDashboard() {
         <div className="dashboard-buttons">
           {/* Dashboard buttons */}
           <a href={pathToAddFamilyMember} className="dashboard-button">
+          <GroupAddIcon className="dashboard-button-icon" ></GroupAddIcon>
             <span className="dashboard-button-label">Add FamilyMemeber</span>
           </a>
           <a href={pathToViewFamilyMembers} className="dashboard-button">
+          <FamilyRestroomIcon className="dashboard-button-icon" ></FamilyRestroomIcon>
             <span className="dashboard-button-label">View Family Members</span>
           </a>
           <a href={pathToViewDoctors} className="dashboard-button">
+          <MedicationIcon className="dashboard-button-icon" ></MedicationIcon>
             <span className="dashboard-button-label">View Doctor</span>
           </a>
           <a href={pathToViewPrescriptions} className="dashboard-button">
+          <MedicationIcon className="dashboard-button-icon" ></MedicationIcon>
             <span className="dashboard-button-label">View Prescription</span>
           </a>
           <a href={pathToViewAppointments} className="dashboard-button">
+          <AccessTimeIcon className="dashboard-button-icon" ></AccessTimeIcon>
             <span className="dashboard-button-label">View Appointments</span>
           </a>
           <a href={pathToLinkPatient} className="dashboard-button">
+          <AddLinkIcon className="dashboard-button-icon" ></AddLinkIcon>
             <span className="dashboard-button-label">Link patient</span>
           </a>
           <a href={PathToHealthRecords} className="dashboard-button">
+          <HealthAndSafetyIcon className="dashboard-button-icon" ></HealthAndSafetyIcon>
             <span className="dashboard-button-label">View HealthRecords</span>
           </a>
           <a href={PathToChangePatientPassword} className="dashboard-button">
+          <PasswordIcon className="dashboard-button-icon" ></PasswordIcon>
             <span className="dashboard-button-label">Change Password</span>
           </a>
           <a href={VideioCall} className="dashboard-button">
