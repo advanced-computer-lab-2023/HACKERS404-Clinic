@@ -108,8 +108,12 @@ const getDoctorsPatients = async (req, res) => {
             let patientData;
             if (allAppointments[i].familyMemberID) {
                 patientData = await FamilyMemberModel.findById(allAppointments[i].familyMemberID);
+                if(patientData === null)
+                    continue;
             } else {
                 patientData = await PatientModel.findById(allAppointments[i].patientID);
+                if(patientData === null)
+                    continue;
             }
 
             const doctorData = await DoctorModel.findById(allAppointments[i].doctorID);
@@ -130,6 +134,7 @@ const getDoctorsPatients = async (req, res) => {
 
         res.status(200).json(result);
     } catch (error) {
+        console.log(`Came Here with Error: ${error.message}`);
         res.status(400).send(error);
     }
 };
