@@ -228,7 +228,7 @@ const handleCloseFollowUp = () => {
             </AppBar>
             <Grid container spacing={12}>
             <Grid item xs={3}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '100px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>

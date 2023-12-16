@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { TextField, Button, FormControlLabel, Checkbox } from '@mui/material';
+import { TextField, Button, Typography, Container, Grid ,Checkbox,FormControlLabel} from '@mui/material';
 
 function AddPrescription({ patientID, doctorID }) {
   const [date, setDate] = useState('');
@@ -9,6 +9,7 @@ function AddPrescription({ patientID, doctorID }) {
   const [dosage, setDosage] = useState('');
   const [filled, setFilled] = useState(false);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleDateChange = (event) => {
     setDate(event.target.value);
@@ -58,44 +59,64 @@ function AddPrescription({ patientID, doctorID }) {
   };
 
   return (
-    <div>
+    
+      <Grid item xs={6}>
+        <Container maxWidth="sm" style={{ marginTop: -400, marginLeft: -120, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
       <h2>Add Prescription</h2>
       <form onSubmit={handleAddPrescription}>
-        <TextField
-          label="Date"
-          type="date"
-          fullWidth
-          value={date}
-          onChange={handleDateChange}
+      <Grid container spacing={3} direction="column">
+      <Grid item>
+        <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Date</label>
+        <br></br>
+        <TextField label="Date" type="date" fullWidth value={date} onChange={handleDateChange}/>
+      </Grid>
+      <Grid item>
+        <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Diagnosis</label>
+        <br></br>
+        <TextField label="Diagnosis" fullWidth value={diagnosis}  onChange={handleDiagnosisChange}/>
+      </Grid>
+      <Grid item>
+        <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Medicine</label>
+        <br></br>
+        <TextField label="Medicine"  fullWidth     value={medicine}      onChange={handleMedicineChange}/>
+      </Grid>
+      <Grid item>
+        <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Dosage</label>
+        <br></br>
+        <TextField label="Dosage"   fullWidth  value={dosage}  onChange={handleDosageChange}
         />
-        <TextField
-          label="Diagnosis"
-          fullWidth
-          value={diagnosis}
-          onChange={handleDiagnosisChange}
-        />
-        <TextField
-          label="Medicine"
-          fullWidth
-          value={medicine}
-          onChange={handleMedicineChange}
-        />
-        <TextField
-          label="Dosage"
-          fullWidth
-          value={dosage}
-          onChange={handleDosageChange}
-        />
-        <FormControlLabel
+      </Grid>
+      <FormControlLabel
           control={<Checkbox checked={filled} onChange={handleFilledChange} />}
           label="Filled"
         />
-        <Button type="submit" variant="contained" color="primary">
-          Add Prescription
-        </Button>
+        <Grid item>
+        <Button
+                type="submit"
+                disabled={loading}
+                variant="contained"
+                color="primary"
+                style={{
+                  padding: '15px 32px',
+                  textAlign: 'center',
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                  fontSize: '16px',
+                  margin: '4px 0px',
+                  borderRadius: '4px',
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
+              >
+                {loading ? 'Adding' : 'Add Pescription'}
+              </Button>
+              </Grid>
+        </Grid>
       </form>
       {error && <p>Error: {error}</p>}
-    </div>
+      </Container>
+      </Grid>
+    
   );
 }
 
