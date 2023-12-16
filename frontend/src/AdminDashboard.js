@@ -10,6 +10,7 @@ import { AuthContext } from './App';
 import Adminstrator from './Components/Adminstrator';
 function AdminDashboard() {
     const navigate = useNavigate();
+    const {adminid} = useParams();
     const { setIsAuthenticated } = useContext(AuthContext);
     const [newAdminUsername, setNewAdminUsername] = useState('');
     const [newAdminPassword, setNewAdminPassword] = useState('');
@@ -19,8 +20,9 @@ function AdminDashboard() {
     const [markup, setMarkup] = useState('');
     const [doctorMarkup, setDoctorMarkup] = useState('');
     const healthpackges = `/AdminDashboard/healthpackges`;
-    const Adminstrator = '/AdminDashboard/adminstrator';
-    const Patient = '/AdminDashboard/patient';
+    const Adminstrator = `/AdminDashboard/${adminid}/adminstrator`;
+    const Patient = `/AdminDashboard/${adminid}/patient`;
+    const AdminTable = `/AdminDashboard/${adminid}/admintable`;
 
     const [doctors, setDoctors] = useState([]);
     
@@ -104,7 +106,7 @@ function AdminDashboard() {
 };
 const handleChangePassword=()=>{
     localStorage.removeItem('passwordChanged');
-    navigate('/AdminDashboard/ChangePasswordforadmin');
+    navigate(`/AdminDashboard$/{adminid}/ChangePasswordforadmin`);
 }
 
 
@@ -147,6 +149,10 @@ const handleChangePassword=()=>{
                     </Button>
                     <Button color="inherit" startIcon={<PersonSearch />} component={RouterLink} to={Patient}>
                             View Patient
+                    </Button>
+
+                    <Button color="inherit" startIcon={<PersonSearch />} component={RouterLink} to={AdminTable}>
+                            View Admin
                     </Button>
                     
                 <Box p={3}>

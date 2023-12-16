@@ -4,7 +4,7 @@ import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 import HealthPackagesList from '../HealthPackagesList';
 import { AuthContext } from '../App';
 import HealthPackage from '../HealthPackage';
-
+import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
 import React, { useEffect, useState, useContext } from 'react';
 import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes,Grid, VideoCall } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -165,7 +165,7 @@ function DoctorDashboard() {
             <Container
         maxWidth="sm"
         style={{
-          margin: '50px auto',
+          margin: '100px auto',
 
           backgroundColor: '#f8f8f8',
           padding: '0em',
@@ -199,6 +199,7 @@ function DoctorDashboard() {
             <span className="dashboard-button-label">Video Call</span>
           </a>
           <a href={ViewFollowUpRequests} className="dashboard-button">
+            <FollowUpRequestIcon className="dashboard-button-icon" ></FollowUpRequestIcon>
             <span className="dashboard-button-label">View FollowUp Requests</span>
           </a>
           <a href={ViewPharmacists} className="dashboard-button">

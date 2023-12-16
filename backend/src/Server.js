@@ -86,7 +86,9 @@ const { getDoctors,
   createAdmin,    
    removeDoctor,
   removePatient ,
-  getPatients} = require("./routes/Adminstrator");
+  getPatients,
+  removeAdmin,
+  getAdmin} = require("./routes/Adminstrator");
 
 const {addFamilyMember,
   makeAppointmentWithDoctor,
@@ -358,4 +360,9 @@ app.delete('/adminstrator/removeDoctor/:id', removeDoctor);
 app.delete('/adminstrator/removePatient/:id', removePatient);
 
 app.get('/api/adminstrator/patients', getPatients);
+
+app.delete('/adminstrator/removeAdmin/:id', removeAdmin);
+
+app.get('/api/adminstrator/admin/:id', getAdmin);
+
 

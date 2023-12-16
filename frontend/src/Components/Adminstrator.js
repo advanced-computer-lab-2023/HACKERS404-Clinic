@@ -6,14 +6,18 @@ import { AddCircleOutline, AdminPanelSettings,ExitToApp } from '@mui/icons-mater
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 
 function Adminstrator() {
+    const { adminid } = useParams();
     const [newAdminUsername, setNewAdminUsername] = useState('');
     const [newAdminPassword, setNewAdminPassword] = useState('');
     const [newAdminEmail, setNewAdminEmail] = useState('');
     const [removeUsername, setRemoveUsername] = useState('');
-    const admindashboard = `/AdminDashboard`;
+    const AdminDashboard = `/AdminDashboard/${adminid}`;
+    const admindashboard = `/AdminDashboard/${adminid}`;
     const healthpackges = `/AdminDashboard/healthpackges`;
-    const changepassword = `/AdminDashboard/ChangePasswordforadmin`;
-    const Patient = '/AdminDashboard/patient';
+    const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
+    const Patient = `/AdminDashboard/${adminid}/patient`;
+    const AdminTable = `/AdminDashboard/${adminid}/admintable`;
+
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -109,6 +113,11 @@ function Adminstrator() {
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Patient} >
                         <ListItemButton >
                           <ListItemText primary="Patient" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={AdminTable} >
+                        <ListItemButton >
+                          <ListItemText primary="Admin" />
                         </ListItemButton>
                       </ListItem>
 

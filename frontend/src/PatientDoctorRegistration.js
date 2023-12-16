@@ -68,7 +68,7 @@ function PatientDoctorRegistration() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth required >
-            <Select  onChange={handleChange} displayEmpty value={formData.gender}>
+            <Select labelId="gender-label" name="gender" onChange={handleChange} displayEmpty value={formData.gender}>
               <MenuItem value=""><em>Select Gender</em></MenuItem>
               <MenuItem value="male">Male</MenuItem>
               <MenuItem value="female">Female</MenuItem>

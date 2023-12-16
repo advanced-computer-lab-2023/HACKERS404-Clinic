@@ -8,12 +8,13 @@ import '../Table.css';
 
 
 const Patienttable = () => {
-  const { userid } = useParams();
-  const AdminDashboard = `/AdminDashboard`;
-  const admindashboard = `/AdminDashboard`;
+  const { adminid } = useParams();
+  const AdminDashboard = `/AdminDashboard/${adminid}`;
+  const admindashboard = `/AdminDashboard/${adminid}`;
   const healthpackges = `/AdminDashboard/healthpackges`;
-  const changepassword = `/AdminDashboard/ChangePasswordforadmin`;
-  const Adminstrator = '/AdminDashboard/adminstrator';
+  const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
+  const Adminstrator = `/AdminDashboard/${adminid}/adminstrator`;
+  const AdminTable = `/AdminDashboard/${adminid}/admintable`;
 
   const [patients, setPatients] = useState([]);
   const [error, setError] = useState(null);
@@ -99,6 +100,11 @@ const Patienttable = () => {
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Adminstrator}>
                         <ListItemButton >
                           <ListItemText primary="Adminstrator" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={AdminTable} >
+                        <ListItemButton >
+                          <ListItemText primary="Admin" />
                         </ListItemButton>
                       </ListItem>
 

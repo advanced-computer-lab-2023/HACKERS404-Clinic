@@ -16,6 +16,33 @@ const getDoctors = async (req, res) => {
     }
 };
 
+const getAdmin = async (req, res) => {
+    try {
+        const excludeAdminId = req.params.id; // Get the ID to exclude from the request parameters
+        const filter = { _id: { $ne: excludeAdminId } };
+        const allAdmin = await Admin.find(filter);
+        res.status(200).json(allAdmin);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+};
+
+const removeAdmin = async (req, res) => {
+    try {
+       const AdminId = req.params.id; // Extract the doctor ID from the request parameters
+       const deletedAdmin = await Admin.findByIdAndDelete(AdminId);
+       const user = await UserModel.findByIdAndDelete(  deletedAdmin.userData)
+ 
+       if (!deletedAdmin) {
+          return res.status(404).json({ message: 'Admin not found' });
+       }
+ 
+       res.status(200).json({ message: 'Admin removed Successfully' });
+    } catch (error) {
+       res.status(500).json({ error: error.message });
+    }
+ } 
+
 const getPatients = async (req, res) => {
     try {
         const filter = {};
@@ -237,5 +264,7 @@ module.exports = {
     createAdmin,
     removeDoctor,
     removePatient,
-    getPatients
+    getPatients,
+    removeAdmin,
+    getAdmin
 };
