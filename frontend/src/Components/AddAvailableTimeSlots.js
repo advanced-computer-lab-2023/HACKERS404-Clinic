@@ -23,6 +23,7 @@ const AddAvailableAppointments = () => {
   const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
   const VideoCall = `/doctor-dashboard/${doctorID}/video`;
   const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
+  const pathToViewPrescriptionsForDoctor = `/doctor-dashboard/${doctorID}/viewDoctorPrescriptions`;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -77,64 +78,68 @@ const AddAvailableAppointments = () => {
             <Grid container spacing={12}>
 
             <Grid item xs={3}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
+            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
-                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                       <ListItemButton  style={{backgroundColor: '#000000', padding: '5px 10px'}}>
                           <ListItemText primary="Navigate" />
                         </ListItemButton>              
                       </ListItem>   
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorDashboard}>
-                        <ListItemButton>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={UpdateDoctorInfo}>
-                        <ListItemButton>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="Update Info" />
                         </ListItemButton>
                       </ListItem>
 
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor_Patient_Lists}>
-                        <ListItemButton>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="View My Patients" />
                         </ListItemButton>
                       </ListItem>
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={FilterAppointments}>
-                        <ListItemButton>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="Filter Appointment" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewAppointments}>
-                        <ListItemButton>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={pathToViewAppointments}>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="View Appointments" />
                         </ListItemButton>
                       </ListItem>
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeDoctorPassword}>
-                        <ListItemButton >
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={pathToViewPrescriptionsForDoctor}>
+                        <ListItemButton style={{ padding: '5px 10px'}}>
+                          <ListItemText primary="Prescriptions" />
                         </ListItemButton>
                       </ListItem>
 
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
-                        <ListItemButton>
+                        <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="Video Call" />
                         </ListItemButton>
                       </ListItem>
 
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewFollowUpRequests}>
-                        <ListItemButton>
+                      <ListItemButton style={{padding: '5px 10px'}}>
                           <ListItemText primary="View Follow Up Requests" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={AddAvailableAppointments}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1',padding: '5px 10px'}}>
                           <ListItemText primary="Add Available Appointments" />
                         </ListItemButton>
                       </ListItem>
                     </List>
                   </Paper>
-                
               </Grid>
 
               <Grid item xs={6}>
