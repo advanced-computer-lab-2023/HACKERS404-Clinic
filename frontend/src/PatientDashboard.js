@@ -12,7 +12,6 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import './Button.css';
-<<<<<<< Updated upstream
 import PasswordIcon from '@mui/icons-material/Password';
 import AddLinkIcon from '@mui/icons-material/AddLink';
 import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
@@ -20,9 +19,6 @@ import MedicationIcon from '@mui/icons-material/Medication';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-=======
-
->>>>>>> Stashed changes
 
 function PatientDashboard() {   
     const { setIsAuthenticated } = useContext(AuthContext);
