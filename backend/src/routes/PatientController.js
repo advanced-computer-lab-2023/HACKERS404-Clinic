@@ -584,6 +584,7 @@ const viewPrescriptions = async(req, res) => {
         let myPrescriptions = await PrescritptionModel.find({patientID: patientID});
         let results = [];
         for(let i = 0; i < myPrescriptions.length; i++){
+           
             const patientName = (await PatientModel.findById(myPrescriptions[i].patientID)).name;
             const doctorName = (await DoctorModel.findById(myPrescriptions[i].doctorID)).name;
             const newPres = {

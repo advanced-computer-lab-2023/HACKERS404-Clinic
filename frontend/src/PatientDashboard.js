@@ -161,11 +161,12 @@ function PatientDashboard() {
              <Container
         maxWidth="sm"
         style={{
-          margin: '100px auto',
+          height: '100%',
           backgroundColor: '#f8f8f8',
           padding: '0em',
           borderRadius: '15px',
           boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+          margin: '3em auto',
         }}
       >
         <div className="container">
@@ -194,9 +195,6 @@ function PatientDashboard() {
           </a>
           <a href={PathToChangePatientPassword} className="dashboard-button">
             <span className="dashboard-button-label">Change Password</span>
-          </a>
-          <a href={pathToLinkPatient} className="dashboard-button">
-            <span className="dashboard-button-label">Link patient</span>
           </a>
           <a href={VideioCall} className="dashboard-button">
           <VideoCall className="dashboard-button-icon" ></VideoCall>
