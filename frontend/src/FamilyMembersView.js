@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { Table, TableHead, TableBody, TableRow, TableCell, Button, Toolbar, AppBar, Grid, Container, ListItemButton, List, ListItem, ListItemText, Paper } from '@mui/material';
+import { useParams, Link as RouterLink } from 'react-router-dom';
+import { ExitToApp, PersonSearch } from '@mui/icons-material';
 
 function FamilyMembersView() {
     const [familyMemberData, setFamilyMemberData] = useState([]);
     const {patientID} = useParams();
+    const patientDashboard = `/patient-dashboard/${patientID}`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/viewRegisteredFamilyMembers/${patientID}`)
@@ -18,34 +20,118 @@ function FamilyMembersView() {
     }, []);
 
     return (
-        <div>
-            <div style={{ overflowX: 'auto' }}>
-                <h1>Registered Family Members</h1>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            <TableCell><b>Member ID</b></TableCell>
-                            <TableCell><b>Name</b></TableCell>
-                            <TableCell><b>National ID</b></TableCell>
-                            <TableCell><b>Age</b></TableCell>
-                            <TableCell><b>Gender</b></TableCell>
-                            <TableCell><b>Relation</b></TableCell>
+        <div style={{ overflowX: 'auto', overflowY:'auto' }}>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
+                <Toolbar>
+                    <Button
+                        color="inherit"
+                        startIcon={<PersonSearch />}
+                        style={{ fontSize: '16px', marginRight: 900 }}
+                    >
+                        View Family Members
+                    </Button>
+                    <Button
+                    color= "inherit"
+                    startIcon={<ExitToApp />}
+                    component={RouterLink}
+                    to={patientDashboard}
+                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                    onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                    Back
+                </Button>
+                </Toolbar>
+            </AppBar>
+            <Grid container spacing={3}>
+            <Grid item xs={3}>
+            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
+            <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigate" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="Update Info" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="View My Patients" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="Filter Appointment" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="View Appointments" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                        <ListItemButton>
+                          <ListItemText primary="Video Call" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                      <ListItemButton>
+                          <ListItemText primary="View Follow Up Requests" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink}>
+                      <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="View Family Members" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Paper>
+                
+              </Grid>
+              <Grid item xs={8.5}>
+                <Container style={{  marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>
+                <Table style={{ width: '100%' }}>
+                <TableHead>
+                    <TableRow>
+                        <TableCell><b>Member ID</b></TableCell>
+                        <TableCell><b>Name</b></TableCell>
+                        <TableCell><b>National ID</b></TableCell>
+                        <TableCell><b>Age</b></TableCell>
+                        <TableCell><b>Gender</b></TableCell>
+                        <TableCell><b>Relation</b></TableCell>
+                    </TableRow>
+                </TableHead>
+                <TableBody>
+                    {familyMemberData.map(familyMember => (
+                        <TableRow key={familyMember._id}>
+                            <TableCell>{familyMember._id}</TableCell>
+                            <TableCell>{familyMember.name}</TableCell>
+                            <TableCell>{familyMember.nationalID}</TableCell>
+                            <TableCell>{familyMember.age}</TableCell>
+                            <TableCell>{familyMember.gender}</TableCell>
+                            <TableCell>{familyMember.relation}</TableCell>
                         </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {familyMemberData.map(familyMember => (
-                            <TableRow key={familyMember._id}>
-                                <TableCell>{familyMember._id}</TableCell>
-                                <TableCell>{familyMember.name}</TableCell>
-                                <TableCell>{familyMember.nationalID}</TableCell>
-                                <TableCell>{familyMember.age}</TableCell>
-                                <TableCell>{familyMember.gender}</TableCell>
-                                <TableCell>{familyMember.relation}</TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </div>
+                    ))}
+                </TableBody>
+            </Table>
+                </Container>
+              </Grid>
+            </Grid>
         </div>
     );
 }
