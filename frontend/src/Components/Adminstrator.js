@@ -88,10 +88,10 @@ const AdminTable = `/AdminDashboard/${adminid}/admintable`;
                     </Button>
                 </Toolbar>
             </AppBar>
-            <Grid container spacing={12}>
+            <Grid container spacing={3}>
 
             <Grid item xs={2}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '70px',marginRight: '-80px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -105,11 +105,7 @@ const AdminTable = `/AdminDashboard/${adminid}/admintable`;
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={RemoveUser}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
-                          <ListItemText primary="Remove User" />
-                        </ListItemButton>
-                      </ListItem>
+                    
 
 
 
@@ -157,7 +153,7 @@ const AdminTable = `/AdminDashboard/${adminid}/admintable`;
               </Grid>
 
               <Grid item xs={6}>
-                <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 250, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 300, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
                     <Grid container spacing={3} direction={'column'} >
                     <Grid item >
                             <label htmlFor="Username" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Username</label>

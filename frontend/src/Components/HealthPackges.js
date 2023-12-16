@@ -28,7 +28,6 @@ function HealthPackges() {
   const Patient = `/AdminDashboard/${adminid}/patient`;
   const DoctorRegistration= '/admin/doctor-registrations';
   const Doctor='/admin/doctors';
-  const RemoveUser='/admin/remove-user';
   const AdminTable = `/AdminDashboard/${adminid}/admintable`;
 
   const fetchHealthPackges = async () => {
@@ -118,13 +117,6 @@ function HealthPackges() {
                               <ListItemText primary="Dashboard" />
                             </ListItemButton>
                           </ListItem>
-    
-                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={RemoveUser}>
-                            <ListItemButton>
-                              <ListItemText primary="Remove User" />
-                            </ListItemButton>
-                          </ListItem>
-                          
     
                           <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
                             <ListItemButton> 

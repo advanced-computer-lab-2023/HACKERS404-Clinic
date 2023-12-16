@@ -86,7 +86,7 @@ const Patienttable = () => {
     </AppBar>
 
     <Grid container spacing={3}>
-    <Grid item xs={1.4}>
+    <Grid item xs={1.5}>
                   <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                   <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
@@ -110,12 +110,12 @@ const Patienttable = () => {
                       
 
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}> 
+                        <ListItemButton > 
                           <ListItemText primary="Adminstrator" />
                         </ListItemButton>
                       </ListItem>
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Patient} >
-                        <ListItemButton >
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                           <ListItemText primary="Patient" />
                         </ListItemButton>
                       </ListItem>

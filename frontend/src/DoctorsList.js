@@ -70,7 +70,7 @@ function DoctorsList() {
         </AppBar>
     
         <Grid container spacing={3}>
-        <Grid item xs={1.4}>
+        <Grid item xs={2}>
                       <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
                       <List> 
                         <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
@@ -86,15 +86,11 @@ function DoctorsList() {
                             </ListItemButton>
                           </ListItem>
     
-                          <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={RemoveUser}>
-                            <ListItemButton>
-                              <ListItemText primary="Remove User" />
-                            </ListItemButton>
-                          </ListItem>
+                         
                           
     
                           <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
-                            <ListItemButton style={{backgroundColor: '#56cdf1'}}> 
+                            <ListItemButton > 
                               <ListItemText primary="Adminstrator" />
                             </ListItemButton>
                           </ListItem>
@@ -109,7 +105,7 @@ function DoctorsList() {
                             </ListItemButton>
                           </ListItem>
                           <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor}>
-                                <ListItemButton>
+                                <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                                     <ListItemText primary="Doctor" />
                                 </ListItemButton>
                             </ListItem>
@@ -136,8 +132,8 @@ function DoctorsList() {
                     
                   </Grid>
     
-                  <Grid item xs={10.5}>
-    <Container style={{ maxWidth: '2000px', marginTop: 100, marginRight: 30, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+                  <Grid item xs={8.5}>
+    <Container style={{ maxWidth: '2000px', marginTop: 100, marginLeft: 100, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
         <table style={{ marginRight: 10, width: '100%' }}>
             <thead>
                 <tr>

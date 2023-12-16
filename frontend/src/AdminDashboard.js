@@ -4,7 +4,7 @@ import Doctors from './Doctors';
 import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Tabs, Tab, Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
 import { AssignmentInd,LocalHospital,RemoveCircleOutline,AddCircleOutline, AdminPanelSettings,ExitToApp ,PersonSearch, Drawer} from '@mui/icons-material';
 
-import { LocalHospital as LocalHospitalIcon, AssignmentInd as AssignmentIndIcon, AddCircleOutline as AddCircleOutlineIcon, ExitToApp as ExitToAppIcon, PersonRemove as PersonRemoveIcon, AdminPanelSettings as AdminPanelSettingsIcon, Visibility as VisibilityIcon, PersonSearch as PersonSearchIcon } from '@mui/icons-material';
+import { LocalHospital as LocalHospitalIcon, AssignmentInd as AssignmentIndIcon, AddCircleOutline as AddCircleOutlineIcon, ExitToApp as ExitToAppIcon, PersonRemove as PersonRemoveIcon, AdminPanelSettings as AdminPanelSettingsIcon, Visibility as VisibilityIcon, PersonSearch as PersonSearchIcon,Password as PasswordIcon } from '@mui/icons-material';
 
 import { Link as RouterLink, useParams, useNavigate,Link } from 'react-router-dom';
 
@@ -31,6 +31,7 @@ function AdminDashboard() {
     const Adminstrator = `/AdminDashboard/${adminid}/adminstrator`;
     const Patient = `/AdminDashboard/${adminid}/patient`;
     const AdminTable = `/AdminDashboard/${adminid}/admintable`;
+    const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
 
     const [doctors, setDoctors] = useState([]);
     
@@ -127,9 +128,7 @@ return (
                 <Typography variant="h6" style={{ flexGrow: 1 }}>
                   Admin Dashboard
                 </Typography>
-                <Button color="inherit" startIcon={<ExitToApp />} onClick={handleChangePassword}>
-                    Change Password
-                </Button>
+               
                 <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                     Logout
                 </Button>
@@ -154,9 +153,7 @@ return (
                         <Link to={`/AdminDashboard/healthpackges`} className="dashboard-button">
                             <AddCircleOutlineIcon /> <span className="dashboard-button-label">Health Packages</span>
                         </Link>
-                        <Link to={`/admin/remove-user`} className="dashboard-button">
-                            <PersonRemoveIcon /> <span className="dashboard-button-label">Remove User</span>
-                        </Link>
+                    
                         <Link to={Adminstrator} className="dashboard-button">
                             <AdminPanelSettingsIcon /> <span className="dashboard-button-label">Administrator</span>
                         </Link>
@@ -165,6 +162,9 @@ return (
                         </Link>
                         <Link to={`/AdminDashboard/${adminid}/admintable`} className="dashboard-button">
                             <PersonSearchIcon /> <span className="dashboard-button-label">View Admin</span>
+                        </Link>
+                        <Link to={changepassword} className="dashboard-button">
+                            <PasswordIcon /> <span className="dashboard-button-label">Change Password</span>
                         </Link>
                     </div>
         </Container>
