@@ -12,6 +12,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import './Button.css';
+<<<<<<< Updated upstream
 import PasswordIcon from '@mui/icons-material/Password';
 import AddLinkIcon from '@mui/icons-material/AddLink';
 import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
