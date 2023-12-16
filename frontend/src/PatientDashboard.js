@@ -140,9 +140,6 @@ function PatientDashboard() {
                     <Button variant="h6" color="inherit" component="span" startIcon={<Notifications />} style={{ cursor: 'pointer', marginRight:0, marginLeft:190}} onClick={() => setOpenNotifications(true)}>
                         Notifications
                     </Button>
-                    <Button color="inherit" startIcon={<EditAttributes />} component={RouterLink} to={pathToEditInfo}>
-                        Edit Patient Info
-                    </Button>
                     <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
                     Logout
                     </Button>
@@ -219,9 +216,10 @@ function PatientDashboard() {
             <ShoppingCartIcon className="dashboard-button-icon" ></ShoppingCartIcon>
             <span className="dashboard-button-label">Packages & Subscriptions</span>
           </a>
-          
-         
-
+          <a href={pathToEditInfo} className="dashboard-button">
+            <EditAttributes className="dashboard-button-icon" ></EditAttributes>
+            <span className="dashboard-button-label">Upload/Remove Documents</span>
+          </a>
           <label>Wallet Balance:<br></br> {balance} EGP</label>
         </div>
       </div>

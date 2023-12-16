@@ -1,147 +1,185 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 // import { styled } from '@mui/material/styles';
-import { Button, TextField, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { Button, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody, AppBar, Toolbar, Paper, ListItemButton, List, ListItem, ListItemText, Container } from '@mui/material';
+import { AddCircleOutline, ExitToApp, CloudUpload } from '@mui/icons-material';
+import { useParams, Link as RouterLink } from 'react-router-dom';
 // import { CloudUpload } from '@mui/icons-material';
 
-// const VisuallyHiddenInput = styled('input')({
-//     clip: 'rect(0 0 0 0)',
-//     clipPath: 'inset(50%)',
-//     height: 1,
-//     overflow: 'hidden',
-//     position: 'absolute',
-//     bottom: 0,
-//     left: 0,
-//     whiteSpace: 'nowrap',
-//     width: 1,
-//   });
-
 function PatientEditInfo() {
-  const [formData, setFormData] = useState({
-    username: '',
-    name: '',
-    email: '',
-    dateOfBirth: '',
-    mobileNumber: '',
-    emergencyContactFullName: '',
-    emergencyContactMobileNumber: '',
-    medicalHistory: '',
-    allergies: ''
-  });
-
   const { patientID } = useParams();
+  const patientDashboard = `/patient-dashboard/${patientID}`;
+  const addFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
+  const viewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
+  const viewPrescriptions = `/patient-dashboard/${patientID}/viewPrescriptions`;
+  const viewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
+  const linkPatient = `/patient-dashboard/${patientID}/linkPatient`;
+  const viewHealthRecords = `/patient-dashboard/${patientID}/viewHealthRecords`;
+  const changePassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
+  const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
+  const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
+  const uploadRemoveDocuments = `/patient-dashboard/${patientID}/editInfo`;
 
   const [file, setFile] = useState();
   const [uploadedFiles, setUploadedFiles] = useState([]);
 
   useEffect(() => {
     axios.get(`http://localhost:8000/patient/getUploadedFiles/${patientID}`)
-    .then((res) => {
-      setUploadedFiles(res.data);
-    })
-    .catch(error => console.error(error));
+      .then((res) => {
+        setUploadedFiles(res.data);
+      })
+      .catch(error => console.error(error));
   });
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
-
-  const uploadFiles = async(event) => {
+  const uploadFiles = async (event) => {
     const form = new FormData();
     form.append('file', file);
     await axios.post(`http://localhost:8000/uploadFile/${patientID}`, form)
-    .then(res => {})
-    .catch(error => console.error(error));
+      .then(res => { })
+      .catch(error => console.error(error));
   };
 
-  const deleteFile = async(fileName) => {
+  const deleteFile = async (fileName) => {
     await axios.post(`http://localhost:8000/patient/deleteFile/${patientID}/${fileName}`)
-    .then(res => {})
-    .catch(error => console.error(error));
+      .then(res => { })
+      .catch(error => console.error(error));
   }
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    try {
-      const response = await axios.post('To be Decided', formData);
-      console.log('Data saved:', response.data);
-    } catch (error) {
-      console.error('Error saving data:', error);
-    }
-  };
-
   return (
-    <form onSubmit={handleSubmit}>
-      <Typography variant="h4" gutterBottom>Edit Your Information</Typography>
-      <Grid container spacing={3} direction="column">
-        <Grid item>
-          <TextField label="Username" name="username" onChange={handleChange} fullWidth />
+    <div>
+      <AppBar style={{ backgroundColor: '#0066ff' }}>
+        <Toolbar>
+          <Button
+            color="inherit"
+            style={{ fontSize: '16px', marginRight: 800 }}
+          >
+            Upload/Remove Documents
+          </Button>
+          <Button
+            color="inherit"
+            startIcon={<ExitToApp />}
+            component={RouterLink}
+            to={patientDashboard}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+          >
+            Back
+          </Button>
+        </Toolbar>
+      </AppBar>
+      <Grid container spacing={12}>
+        <Grid item xs={3}>
+          <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
+            <List>
+              <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
+                <ListItemButton style={{ backgroundColor: '#000000' }}>
+                  <ListItemText primary="Navigate" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
+                <ListItemButton>
+                  <ListItemText primary="Dashboard" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={addFamilyMember}>
+                <ListItemButton>
+                  <ListItemText primary="Add Family Member" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewFamilyMembers}>
+                <ListItemButton>
+                  <ListItemText primary="View Family Members" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewDoctors}>
+                <ListItemButton>
+                  <ListItemText primary="View Doctors" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPrescriptions}>
+                <ListItemButton>
+                  <ListItemText primary="View Perscription" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewAppointments}>
+                <ListItemButton>
+                  <ListItemText primary="View Appointments" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={linkPatient}>
+                <ListItemButton>
+                  <ListItemText primary="Link Patient" />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewHealthRecords}>
+                <ListItemButton>
+                  <ListItemText primary="View Health Records" />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={changePassword}>
+                <ListItemButton>
+                  <ListItemText primary="Change Password" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
+                <ListItemButton>
+                  <ListItemText primary="View Packages and Subscription" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={uploadRemoveDocuments}>
+                <ListItemButton style={{ backgroundColor: '#56cdf1' }}>
+                  <ListItemText primary="Upload/Remove Documents" />
+                </ListItemButton>
+              </ListItem>
+            </List>
+          </Paper>
         </Grid>
-        <Grid item>
-          <TextField label="Name" name="name" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="Email" name="email" type="email" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="Date of Birth" name="dateOfBirth" type="date" onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
-        </Grid>
-        <Grid item>
-          <TextField label="Mobile Number" name="mobileNumber" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="Emergency Contact Name" name="emergencyContactFullName" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="Emergency Contact Number" name="emergencyContactMobileNumber" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="Medical History" name="medicalHistory" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <TextField label="allergies" name="allergies" onChange={handleChange} fullWidth />
-        </Grid>
-        <Grid item>
-          <input type='file' onChange={(e) => setFile(e.target.files[0])}/>
-          <Button variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
-        </Grid>
-        <Grid>
-          {(uploadedFiles && uploadedFiles.length === 0) ? (<p>No Documents Uploaded</p>) : (
-            <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>
-                  Uploaded Documents
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {uploadedFiles?.map((fileName) => (
-                <TableRow key={fileName.split("_")[0]}>
-                  <TableCell>
-                    {fileName.substring(fileName.indexOf("_") + 1)}
-                  </TableCell>
-                  <TableCell>
-                    <Button color='primary' variant='contained' value={fileName} onClick={e => deleteFile(e.target.value)}>
-                      Remove
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          )}
-        </Grid>
-        <Grid item>
-          <Button type="submit" variant="contained" color="primary">Save Changes</Button>
+        <Grid item xs={8.5}>
+          <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
+            <form>
+              <Grid container spacing={3} direction="column">
+                <Grid item>
+                  <input type='file' onChange={(e) => setFile(e.target.files[0])} />
+                  <Button startIcon={<CloudUpload />} variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
+                </Grid>
+                <Grid>
+                  {(uploadedFiles && uploadedFiles.length === 0) ? (<p>No Documents Uploaded</p>) : (
+                    <Table>
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>
+                            Uploaded Documents
+                          </TableCell>
+                          <TableCell>
+                            Remove Documents
+                          </TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {uploadedFiles?.map((fileName) => (
+                          <TableRow key={fileName.split("_")[0]}>
+                            <TableCell>
+                              {fileName.substring(fileName.indexOf("_") + 1)}
+                            </TableCell>
+                            <TableCell>
+                              <Button color='primary' variant='contained' value={fileName} onClick={e => deleteFile(e.target.value)}>
+                                Remove
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  )}
+                </Grid>
+              </Grid>
+            </form>
+          </Container>
         </Grid>
       </Grid>
-    </form>
+    </div>
   );
 }
 
