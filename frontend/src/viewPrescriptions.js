@@ -2,21 +2,21 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { AddCircleOutline } from '@mui/icons-material';
 import { useParams, Link as RouterLink } from "react-router-dom";
-import { AppBar, Toolbar, Button, Grid, Container, ListItem, ListItemButton, ListItemText, Paper, List,Table,TableHead,TableBody,TableRow,TableCell } from '@mui/material';
+import { AppBar, Toolbar, Button, Grid, Container, ListItem, ListItemButton, ListItemText, Paper, List, Table, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
 import MedicationIcon from '@mui/icons-material/Medication';
 
 import { TextField } from '@mui/material';
-import {MenuItem} from '@mui/material';
+import { MenuItem } from '@mui/material';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
-  const Prescriptions = () => {
+const Prescriptions = () => {
     const [prescriptions, setPrescriptions] = useState([]);
     const [searchDate, setSearchDate] = useState("");
-    const {patientID} = useParams();
+    const { patientID } = useParams();
     const patientDashboard = `/patient-dashboard/${patientID}`;
     const addFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
     const viewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
@@ -27,32 +27,33 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
     const changePassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
     const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
     const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
+    const uploadRemoveDocuments = `/patient-dashboard/${patientID}/editInfo`;
 
     useEffect(() => {
-      // Fetch the list of prescriptions from the backend API.
-      axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
-        setPrescriptions(response.data);
-      }).catch(error => {
-        console.error("error fetching data:", error)
-      });
+        // Fetch the list of prescriptions from the backend API.
+        axios.get(`http://localhost:8000/patient/viewPrescriptions/${patientID}`).then(response => {
+            setPrescriptions(response.data);
+        }).catch(error => {
+            console.error("error fetching data:", error)
+        });
     }, [patientID]);
 
-  
-  const handleSearch = (event) => {
-    setSearchDate(event.target.value);
-  }
 
-  return (
-    <div>
-      <AppBar style={{ backgroundColor: '#0066ff' }}>
+    const handleSearch = (event) => {
+        setSearchDate(event.target.value);
+    }
+
+    return (
+        <div>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                <Button color="inherit" startIcon={<MedicationIcon />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
+                    <Button color="inherit" startIcon={<MedicationIcon />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 950 }}>
                         View Prescription
                     </Button>
-                        
+
                     <Button
                         color="inherit"
-                        style={{marginLeft: 230 }}
+                        style={{ marginLeft: 230 }}
                         startIcon={<ExitToAppIcon />}
                         component={RouterLink}
                         to={patientDashboard}
@@ -124,13 +125,18 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
                                     <ListItemText primary="View Packages and Subscription" />
                                 </ListItemButton>
                             </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={uploadRemoveDocuments}>
+                                <ListItemButton>
+                                    <ListItemText primary="Upload/Remove Documents" />
+                                </ListItemButton>
+                            </ListItem>
                         </List>
                     </Paper>
                 </Grid>
                 <Grid item xs={8.5}>
                     <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
                         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
-                           
+
                         </div>
                         <Table>
                             <TableHead>
@@ -153,7 +159,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
                                     <TableCell>
                                         <b>Filled</b>
                                     </TableCell>
-                                    
+
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -165,33 +171,33 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
                                         <TableCell>{prescription.diagnosis}</TableCell>
                                         <TableCell>
                                             {prescription.medication.map((medication, index) => (
-                                            <div key={index}>
-                                                <div>Medicine: {medication.medicine}</div>
-                                                <div>Dosage: {medication.dosage}</div>
-                                            </div>
+                                                <div key={index}>
+                                                    <div>Medicine: {medication.medicine}</div>
+                                                    <div>Dosage: {medication.dosage}</div>
+                                                </div>
                                             ))}
                                         </TableCell>
                                         <TableCell>{prescription.filled ? "Yes" : "No"}</TableCell>
                                         <TableCell>
-                <Button
-                  color="primary"
-                  startIcon={<AddCircleOutline />}
-                  component={RouterLink}
-                  to={`/patient-dashboard/${patientID}/selectPrescription/${prescription._id}`}
-                >
-                  Select Prescription
-                </Button>
-              </TableCell>        
+                                            <Button
+                                                color="primary"
+                                                startIcon={<AddCircleOutline />}
+                                                component={RouterLink}
+                                                to={`/patient-dashboard/${patientID}/selectPrescription/${prescription._id}`}
+                                            >
+                                                Select Prescription
+                                            </Button>
+                                        </TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
-                        
+
                     </Container>
                 </Grid>
             </Grid>
-      
-    </div>
-  );
+
+        </div>
+    );
 };
 export default Prescriptions;

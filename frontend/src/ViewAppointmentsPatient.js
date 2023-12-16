@@ -28,6 +28,7 @@ function ViewAppointmentsPatient() {
     const changePassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
     const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
     const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
+    const uploadRemoveDocuments = `/patient-dashboard/${patientID}/editInfo`;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -218,6 +219,11 @@ function ViewAppointmentsPatient() {
                             <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
                                 <ListItemButton>
                                     <ListItemText primary="View Packages and Subscription" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={uploadRemoveDocuments}>
+                                <ListItemButton>
+                                    <ListItemText primary="Upload/Remove Documents" />
                                 </ListItemButton>
                             </ListItem>
                         </List>
