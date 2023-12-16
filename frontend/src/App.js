@@ -45,6 +45,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation , Link as
   import VideoCall from './Components/VideoCall';
   import VideoCall2 from './Components/VideoCall2';
   import ViewFollowUpRequestsDoctor from './ViewFollowUpRequestsDoctor';
+  import PackagesAndSubscriptions from './PackagesAndSubscriptions';
 import ChatWithDoctor from './ChatWithDoctor';
 import ViewPharmacists from './Components/ViewPharmacists';
 import Adminstrator from './Components/Adminstrator.js';
@@ -226,7 +227,7 @@ import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/ico
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false}/>}/>
             <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists/>} />
             <Route path="/Admin-dashboard/adminstrator" element={<Adminstrator/>} />
-
+            <Route path="/packages-and-subscriptions/:patientID" element={<PackagesAndSubscriptions />} />      
           </Routes>
 
           </AuthProvider>

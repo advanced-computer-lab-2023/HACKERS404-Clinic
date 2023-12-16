@@ -1,9 +1,6 @@
 import axios from 'axios';
-import { format, addYears } from 'date-fns'; // Import format and addYears from date-fns
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
-import HealthPackagesList from './HealthPackagesList';
 import { AuthContext } from './App';
-import HealthPackage from './HealthPackage';
 import React, { useEffect, useState, useContext } from 'react';
 import { ExitToApp, Accessibility, AddCircleOutline,EditAttributes, VideoCall } from '@mui/icons-material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -33,9 +30,7 @@ function PatientDashboard() {
     const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
     const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
     const VideioCall = `/patient-dashboard/${patientID}/video`;
-    const [latestPackage, setLatestPackage] = useState(null);
-    const [message, setMessage] = useState(null);
-    const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
+    const PacksAndSubs = `/packages-and-subscriptions/${patientID}`;
     const [notifications, setNotifications] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [openNotifications, setOpenNotifications] = useState(false);
@@ -55,11 +50,7 @@ function PatientDashboard() {
         }
     };
 
-
-  
-      
-    
-      useEffect(() => {
+    useEffect(() => {
         const fetchNotifications = async () => {
             try {
                 const response = await axios.get(`http://localhost:8000/patient/getNotifications/${patientID}`);
@@ -75,26 +66,11 @@ function PatientDashboard() {
     
         return () => clearInterval(intervalId); // Clear interval on component unmount
     }, [patientID]);
-    
-
 
     useEffect(() => {
       axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
           .then((res) => {
               setBalance(res.data);
-          })
-          .catch((error) => {
-              console.error(error);
-          });
-
-      axios.get(`http://localhost:8000/patient/viewSubscribedPackages/${patientID}`)
-          .then((res) => {
-              setLatestPackage(res.data);
-
-              // Calculate subscription end date (1 year from current date)
-              const currentDate = new Date();
-              const endDate = addYears(currentDate, 1);
-              setSubscriptionEndDate(endDate);
           })
           .catch((error) => {
               console.error(error);
@@ -116,23 +92,7 @@ function PatientDashboard() {
             console.error('Logout failed:', error);
         });
     };
-    const cancelSubscription = async (healthPackageID) => {
-      try {
-          await axios.post('http://localhost:8000/patient/cancelSubscription', {
-              patientID,
-              healthPackageID,
-          });
-          setMessage({ text: 'Subscription Cancelled', color: 'green' });
 
-          // Reset subscription end date to null
-          setSubscriptionEndDate(null);
-      } catch (error) {
-          console.error('Error cancelling subscription:', error);
-      }
-  };
-
-
- 
   const NotificationSidebar = () => (
     <Drawer anchor="right" open={openNotifications} onClose={() => setOpenNotifications(false)}>
       <Paper style={{ width: 300, padding: '16px' }} elevation={3}>
@@ -242,6 +202,9 @@ function PatientDashboard() {
 
             <span className="dashboard-button-label">Video Call</span>
           </a>
+          <a href={PacksAndSubs} className="dashboard-button">
+            <span className="dashboard-button-label">Packages & Subscriptions</span>
+          </a>
           
          
 
@@ -249,26 +212,7 @@ function PatientDashboard() {
         </div>
       </div>
       </Container>
-            <div>
-                <HealthPackagesList />
-            </div>
-            <div style={{ textAlign: 'center' }}>
-                <hr />
-                <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
-                <div>
-                    {latestPackage ? (
-                        <>
-                            <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
-                            {subscriptionEndDate && (
-                                <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
-                            )}
-                            <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
-                        </>
-                    ) : (
-                        <p>No subscribed health package found</p>
-                    )}
-                </div>
-            </div>
+            
         </div>
     );
 }
