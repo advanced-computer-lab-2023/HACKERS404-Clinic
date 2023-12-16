@@ -653,7 +653,7 @@ const viewDoctorsBasedOnSpecialtyAndSessionPrice = async(req, res) => {
                 sessionPrice = parseInt(`${(allDoctors[i].hourlyRate * 1.1) - (allDoctors[i].hourlyRate * 1.1) * 0.8}`);
             }
             else{
-                sessionPrice = 1000;
+                sessionPrice = allDoctors[i].hourlyRate;
             }
             const doctorDetails = {
                 name: allDoctors[i].name,

@@ -29,11 +29,11 @@ function ViewAppointmentsPatient() {
     const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
     const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
 
-      useEffect(() => {
+    useEffect(() => {
         const fetchData = async () => {
             try {
                 const appointmentsResponse = await axios.get(`http://localhost:8000/patient/viewAppointments/${patientID}`);
-               // const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
+                // const familyAppointmentsResponse = await axios.get(`http://localhost:8000/patient/getfamilymemeberappointments/${patientID}`);
 
                 // Combine appointments from both sources
                 const allAppointments = [...appointmentsResponse.data];
@@ -56,35 +56,35 @@ function ViewAppointmentsPatient() {
     };
 
     const handleCancel = async (id) => {
-        try{
+        try {
             await axios.get(`http://localhost:8000/patient/cancelAppointment/${id}/${patientID}`).catch(error => console.log(error));
             alert("Appointment cancelled successfully.");
             window.location.reload();
 
             const appointment = appointments.find(app => app._id === id);
-    
+
             if (appointment && appointment.patientID) {
                 const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${appointment.doctorID}`);
-                
+
             }
-        }catch(error){
+        } catch (error) {
             //
         }
     }
 
     const handlePostpone = async (id) => {
-        try{
+        try {
             await axios.put(`http://localhost:8000/patient/postponeAppointment/${id}`).catch(error => console.log(error));
             alert("Appointment postponed successfully.");
             window.location.reload();
 
             const appointment = appointments.find(app => app._id === id);
-    
+
             if (appointment && appointment.patientID) {
                 const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${appointment.doctorID}`);
-                
+
             }
-        }catch(error){
+        } catch (error) {
             //
         }
     }
@@ -103,26 +103,26 @@ function ViewAppointmentsPatient() {
                 date: followUpDate,
                 onSite: isOnSite === 'true' // Convert the isOnSite value to a boolean
             });
-    
-           
+
+
             if (selectedAppointment && selectedAppointment.doctorID) {
                 const response = await axios.get(`http://localhost:8000/doctor/getNotifications/${selectedAppointment.doctorID}`);
-              
+
             }
-    
+
             setSelectedAppointment(null);
             setFollowUpDate('');
-            alert("Follow-up appointment requested successfully."); 
+            alert("Follow-up appointment requested successfully.");
             window.location.reload();
 
         } catch (error) {
             console.log('Error requesting follow-up:', error);
         }
     };
-    
+
     const handleOnSiteChange = (event) => {
         setIsOnSite(event.target.value);
-        console.log(event.target.value); 
+        console.log(event.target.value);
     };
 
     const filteredAppointmentsData = appointments.filter((appointment) => {
@@ -148,197 +148,196 @@ function ViewAppointmentsPatient() {
                         View Appointments
                     </Button>
                     <Button
-                    color= "inherit"
-                    startIcon={<ExitToApp />}
-                    component={RouterLink}
-                    to={patientDashboard}
-                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
-                    onMouseOut={(e) => e.currentTarget.style.color = ''}
-                >
-                    Back
-                </Button>
+                        color="inherit"
+                        startIcon={<ExitToApp />}
+                        component={RouterLink}
+                        to={patientDashboard}
+                        onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                        onMouseOut={(e) => e.currentTarget.style.color = ''}
+                    >
+                        Back
+                    </Button>
                 </Toolbar>
             </AppBar>
             <Grid container spacing={12}>
-            <Grid item xs={3}>
-            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
-            <List> 
-                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
-                       <ListItemButton  style={{backgroundColor: '#000000'}}>
-                          <ListItemText primary="Navigate" />
-                        </ListItemButton>              
-                      </ListItem>   
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
-                        <ListItemButton>
-                          <ListItemText primary="Dashboard" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={addFamilyMember}>
-                        <ListItemButton>
-                          <ListItemText primary="Add Family Member" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewFamilyMembers}>
-                      <ListItemButton>
-                          <ListItemText primary="View Family Members" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewDoctors}>
-                        <ListItemButton>
-                          <ListItemText primary="View Doctors" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPrescriptions}>
-                        <ListItemButton>
-                          <ListItemText primary="View Perscription" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewAppointments}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
-                          <ListItemText primary="View Appointments" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={linkPatient}>
-                        <ListItemButton>
-                          <ListItemText primary="Link Patient" />
-                        </ListItemButton>
-                      </ListItem>
+                <Grid item xs={3}>
+                    <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
+                        <List>
+                            <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
+                                <ListItemButton style={{ backgroundColor: '#000000' }}>
+                                    <ListItemText primary="Navigate" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
+                                <ListItemButton>
+                                    <ListItemText primary="Dashboard" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={addFamilyMember}>
+                                <ListItemButton>
+                                    <ListItemText primary="Add Family Member" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewFamilyMembers}>
+                                <ListItemButton>
+                                    <ListItemText primary="View Family Members" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewDoctors}>
+                                <ListItemButton>
+                                    <ListItemText primary="View Doctors" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPrescriptions}>
+                                <ListItemButton>
+                                    <ListItemText primary="View Perscription" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewAppointments}>
+                                <ListItemButton style={{ backgroundColor: '#56cdf1' }}>
+                                    <ListItemText primary="View Appointments" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={linkPatient}>
+                                <ListItemButton>
+                                    <ListItemText primary="Link Patient" />
+                                </ListItemButton>
+                            </ListItem>
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewHealthRecords}>
-                        <ListItemButton>
-                          <ListItemText primary="View Health Records" />
-                        </ListItemButton>
-                      </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewHealthRecords}>
+                                <ListItemButton>
+                                    <ListItemText primary="View Health Records" />
+                                </ListItemButton>
+                            </ListItem>
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={changePassword}>
-                      <ListItemButton>
-                          <ListItemText primary="Change Password" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
-                      <ListItemButton>
-                          <ListItemText primary="View Packages and Subscription" />
-                        </ListItemButton>
-                      </ListItem>
-                    </List>
-                  </Paper>
-                
-              </Grid>
-              <Grid item xs={8.5}>
-                <Container style={{  marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>
-                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
-                <TextField
-                    label="Status"
-                    variant="outlined"
-                    size="small"
-                    value={statusFilter}
-                    onChange={handleStatusFilterChange}
-                    style={{ marginRight: '16px' }}
-                />
-                <TextField
-                    label="Date"
-                    variant="outlined"
-                    size="small"
-                    type="datetime-local"
-                    value={dateFilter}
-                    onChange={handleDateFilterChange}
-                    style={{ marginRight: '16px' }}
-                />
-            </div>
-            <Table>
-                <TableHead>
-                    <TableRow>
-                        <TableCell>
-                            <b>Patient Name</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>Doctor Name</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>Date</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>On Site</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>Location</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>Status</b>
-                        </TableCell>
-                        <TableCell>
-                            <b>Type</b>
-                        </TableCell>
-                        <TableCell colSpan={3} align="center">
-                            <b>Actions</b>
-                        </TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {filteredAppointmentsData.map((appointment) => (
-                        <TableRow key={appointment._id}>
-                            <TableCell>{appointment.patientName}</TableCell>
-                            <TableCell>{appointment.doctorName}</TableCell>
-                            <TableCell>{appointment.date}</TableCell>
-                            <TableCell>{(appointment.onSite)? "Yes" : "No"}</TableCell>
-                            <TableCell>{appointment.location}</TableCell>
-                            <TableCell>{appointment.status}</TableCell>
-                            <TableCell>{appointment.type}</TableCell>
-                            <TableCell>
-                                {(appointment.status == "Cancelled")? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id, appointment.patientID)}>
-                                        Cancel Appointment
-                                    </Button>}
-                            </TableCell>
-                            <TableCell>
-                                {(appointment.status == "Postponed" || appointment.status == "Cancelled")? "-" :
-                                    <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
-                                        Postpone Appointment
-                                    </Button>}
-                            </TableCell>
-                            <TableCell>
-                                {appointment.status === 'Completed' ? (
-                                    <Button onClick={() => handleFollowUp(appointment)}>
-                                        Request Follow Up
-                                    </Button>
-                                ) : "-"}
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-            <Dialog open={!!selectedAppointment} onClose={() => setSelectedAppointment(null)}>
-    <DialogTitle>Follow-Up Date</DialogTitle>
-    <DialogContent>
-        <TextField
-            label="Follow-Up Date"
-            variant="outlined"
-            type="datetime-local"
-            value={followUpDate}
-            onChange={handleFollowUpDateChange}
-        />
-        <FormControl component="fieldset">
-            <FormLabel component="legend">On Site</FormLabel>
-            <RadioGroup row aria-label="onSite" name="row-radio-buttons-group" value={isOnSite} onChange={handleOnSiteChange}>
-                <FormControlLabel value="true" control={<Radio />} label="Yes" />
-                <FormControlLabel value="false" control={<Radio />} label="No" />
-            </RadioGroup>
-        </FormControl>
-    </DialogContent>
-    <DialogActions>
-        <Button onClick={() => setSelectedAppointment(null)} color="primary">
-            Cancel
-        </Button>
-        <Button onClick={handleSaveFollowUp} color="primary">
-            Save
-        </Button>
-    </DialogActions>
-</Dialog>
-                </Container>
-              </Grid>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={changePassword}>
+                                <ListItemButton>
+                                    <ListItemText primary="Change Password" />
+                                </ListItemButton>
+                            </ListItem>
+                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
+                                <ListItemButton>
+                                    <ListItemText primary="View Packages and Subscription" />
+                                </ListItemButton>
+                            </ListItem>
+                        </List>
+                    </Paper>
+                </Grid>
+                <Grid item xs={8.5}>
+                    <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+                            <TextField
+                                label="Status"
+                                variant="outlined"
+                                size="small"
+                                value={statusFilter}
+                                onChange={handleStatusFilterChange}
+                                style={{ marginRight: '16px' }}
+                            />
+                            <TextField
+                                label="Date"
+                                variant="outlined"
+                                size="small"
+                                type="datetime-local"
+                                value={dateFilter}
+                                onChange={handleDateFilterChange}
+                                style={{ marginRight: '16px' }}
+                            />
+                        </div>
+                        <Table>
+                            <TableHead>
+                                <TableRow>
+                                    <TableCell>
+                                        <b>Patient Name</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>Doctor Name</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>Date</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>On Site</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>Location</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>Status</b>
+                                    </TableCell>
+                                    <TableCell>
+                                        <b>Type</b>
+                                    </TableCell>
+                                    <TableCell colSpan={3} align="center">
+                                        <b>Actions</b>
+                                    </TableCell>
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
+                                {filteredAppointmentsData.map((appointment) => (
+                                    <TableRow key={appointment._id}>
+                                        <TableCell>{appointment.patientName}</TableCell>
+                                        <TableCell>{appointment.doctorName}</TableCell>
+                                        <TableCell>{appointment.date}</TableCell>
+                                        <TableCell>{(appointment.onSite) ? "Yes" : "No"}</TableCell>
+                                        <TableCell>{appointment.location}</TableCell>
+                                        <TableCell>{appointment.status}</TableCell>
+                                        <TableCell>{appointment.type}</TableCell>
+                                        <TableCell>
+                                            {(appointment.status == "Cancelled") ? "-" :
+                                                <Button color="primary" component={RouterLink} onClick={() => handleCancel(appointment._id, appointment.patientID)}>
+                                                    Cancel Appointment
+                                                </Button>}
+                                        </TableCell>
+                                        <TableCell>
+                                            {(appointment.status == "Postponed" || appointment.status == "Cancelled") ? "-" :
+                                                <Button color="primary" component={RouterLink} onClick={() => handlePostpone(appointment._id)}>
+                                                    Postpone Appointment
+                                                </Button>}
+                                        </TableCell>
+                                        <TableCell>
+                                            {appointment.status === 'Completed' ? (
+                                                <Button onClick={() => handleFollowUp(appointment)}>
+                                                    Request Follow Up
+                                                </Button>
+                                            ) : "-"}
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                        <Dialog open={!!selectedAppointment} onClose={() => setSelectedAppointment(null)}>
+                            <DialogTitle>Follow-Up Date</DialogTitle>
+                            <DialogContent>
+                                <TextField
+                                    label="Follow-Up Date"
+                                    variant="outlined"
+                                    type="datetime-local"
+                                    value={followUpDate}
+                                    onChange={handleFollowUpDateChange}
+                                />
+                                <FormControl component="fieldset">
+                                    <FormLabel component="legend">On Site</FormLabel>
+                                    <RadioGroup row aria-label="onSite" name="row-radio-buttons-group" value={isOnSite} onChange={handleOnSiteChange}>
+                                        <FormControlLabel value="true" control={<Radio />} label="Yes" />
+                                        <FormControlLabel value="false" control={<Radio />} label="No" />
+                                    </RadioGroup>
+                                </FormControl>
+                            </DialogContent>
+                            <DialogActions>
+                                <Button onClick={() => setSelectedAppointment(null)} color="primary">
+                                    Cancel
+                                </Button>
+                                <Button onClick={handleSaveFollowUp} color="primary">
+                                    Save
+                                </Button>
+                            </DialogActions>
+                        </Dialog>
+                    </Container>
+                </Grid>
             </Grid>
         </div>
     );
 }
-                                
+
 export default ViewAppointmentsPatient;
