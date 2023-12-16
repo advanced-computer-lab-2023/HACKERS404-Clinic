@@ -103,7 +103,7 @@ function DoctorRegistrationsADMIN() {
                           
     
                           <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
-                            <ListItemButton style={{backgroundColor: '#56cdf1'}}> 
+                            <ListItemButton> 
                               <ListItemText primary="Adminstrator" />
                             </ListItemButton>
                           </ListItem>
@@ -128,7 +128,7 @@ function DoctorRegistrationsADMIN() {
                             </ListItemButton>
                           </ListItem>
                             <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorRegistration}>
-                                <ListItemButton>
+                                <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                                     <ListItemText primary="Doctor Registration" />
                                 </ListItemButton>
                             </ListItem>
