@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import FollowUpRequestIcon from '@mui/icons-material/ForwardToInbox';
-import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AppBar, Paper, IconButton, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, Person, LocalHospital, PersonSearch, ManageAccounts, AddShoppingCart } from '@mui/icons-material';
 import './Table.css';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+
 
 function ViewFollowUpRequestsDoctor() {
     const { doctorID } = useParams();

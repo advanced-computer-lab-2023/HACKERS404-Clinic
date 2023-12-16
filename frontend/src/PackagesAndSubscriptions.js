@@ -43,7 +43,7 @@ const PackagesAndSubscriptions = () => {
 
     return (
         <div>
-            <div>
+            <div style={{ marginTop: '80px' }}>
                 <HealthPackagesList />
             </div>
             <div style={{ textAlign: 'center' }}>
