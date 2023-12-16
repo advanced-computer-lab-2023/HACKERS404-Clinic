@@ -180,7 +180,8 @@ function ViewFollowUpRequestsDoctor() {
                                             backgroundColor: '#1976D2', // Blue color
                                             color: 'white',
                                             borderRadius: '4px',
-                                            padding: '10px 30px' // Adjust the padding to change the height and width of the button
+                                            padding: '10px 30px', // Adjust the padding to change the height and width of the button
+                                            marginRight: '5px' // Add some margin to the right
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#2196F3'} // Lighter blue on hover
                                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#1976D2'}
