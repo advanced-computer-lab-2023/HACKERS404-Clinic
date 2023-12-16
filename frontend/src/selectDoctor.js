@@ -50,7 +50,7 @@ function DoctorDetails() {
                         color="inherit"
                         startIcon={<ExitToApp />}
                         component={RouterLink}
-                        to={patientDashboard}
+                        to={viewDoctors}
                         onMouseOver={(e) => e.currentTarget.style.color = 'white'}
                         onMouseOut={(e) => e.currentTarget.style.color = ''}
                     >
