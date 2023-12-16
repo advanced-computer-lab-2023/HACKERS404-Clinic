@@ -11,19 +11,20 @@ function Adminstrator() {
     const [newAdminPassword, setNewAdminPassword] = useState('');
     const [newAdminEmail, setNewAdminEmail] = useState('');
     const [removeUsername, setRemoveUsername] = useState('');
-    const AdminDashboard = `/AdminDashboard/${adminid}`;
-    const admindashboard = `/AdminDashboard/${adminid}`;
-    const healthpackges = `/AdminDashboard/healthpackges`;
-    const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
-    const Patient = `/AdminDashboard/${adminid}/patient`;
-    const AdminTable = `/AdminDashboard/${adminid}/admintable`;
+
 
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+const DoctorRegistration= '/admin/doctor-registrations';
+const Doctor='/admin/doctors';
+const AdminDashboard = `/AdminDashboard/${adminid}`;
+const admindashboard = `/AdminDashboard/${adminid}`;
+const healthpackges = `/AdminDashboard/healthpackges`;
+const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
+const Patient = `/AdminDashboard/${adminid}/patient`;
 
-
-    
-  
+const RemoveUser='/admin/remove-user';
+const AdminTable = `/AdminDashboard/${adminid}/admintable`;
     const handleAddAdmin = async () => {
         setLoading(true);
         try {
@@ -90,7 +91,7 @@ function Adminstrator() {
             <Grid container spacing={12}>
 
             <Grid item xs={2}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '70px',marginRight: '-80px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -104,6 +105,13 @@ function Adminstrator() {
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={RemoveUser}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="Remove User" />
+                        </ListItemButton>
+                      </ListItem>
+
+
 
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} >
                         <ListItemButton style={{backgroundColor: '#56cdf1'}}>
@@ -120,17 +128,29 @@ function Adminstrator() {
                           <ListItemText primary="Admin" />
                         </ListItemButton>
                       </ListItem>
+                      <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor}>
+                            <ListItemButton>
+                                <ListItemText primary="Doctor" />
+                            </ListItemButton>
+                        </ListItem>
+                        <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={healthpackges}>
+                        <ListItemButton>
+                          <ListItemText primary="HealthPackges" />
+                        </ListItemButton>
+                      </ListItem>
+                        <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorRegistration}>
+                            <ListItemButton>
+                                <ListItemText primary="Doctor Registration" />
+                            </ListItemButton>
+                        </ListItem>
 
+                       
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={changepassword}>
                         <ListItemButton >
                           <ListItemText primary="Change Password" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={healthpackges}>
-                        <ListItemButton>
-                          <ListItemText primary="HealthPackges" />
-                        </ListItemButton>
-                      </ListItem>
+                      
                     </List>
                   </Paper>
                 

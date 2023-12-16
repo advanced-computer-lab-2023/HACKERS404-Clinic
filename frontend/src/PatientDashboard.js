@@ -19,6 +19,9 @@ import MedicationIcon from '@mui/icons-material/Medication';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+=======
+
+>>>>>>> Stashed changes
 
 function PatientDashboard() {   
     const { setIsAuthenticated } = useContext(AuthContext);

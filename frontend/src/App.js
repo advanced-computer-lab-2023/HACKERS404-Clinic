@@ -50,6 +50,10 @@ import ChatWithDoctor from './ChatWithDoctor';
 import ViewPharmacists from './Components/ViewPharmacists';
 import Adminstrator from './Components/Adminstrator';
 import Patienttable from './Components/PatientTable';
+import AddAdministrator from './AddAdministrator';
+import RemoveUser from './RemoveUser';
+import DoctorsList from './DoctorsList';
+import DoctorRegistrations from './DoctorRegistrationsADMIN';
 
 import { AppBar, Toolbar, Typography, Button, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, LocalHospital, Person, ExitToApp } from '@mui/icons-material';
@@ -228,6 +232,7 @@ function App() {
             <Route path="/patient-dashboard/:patientID/success" element={<PackageSuccess />} />
             <Route path="/patient-dashboard/:patientID/ViewHealthRecords" element={<ViewUploadedDocuments />} />
             <Route path="/doctor/:doctorID/follow-up-requests" element={<ViewFollowUpRequestsDoctor />} />
+<<<<<<< Updated upstream
             <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor patientView={true} />} />
             <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false} />} />
             <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists />} />
@@ -238,6 +243,19 @@ function App() {
             <Route path="/AdminDashboard/:adminid/admintable" element={<AdminTable />} />
             <Route path='/doctor-dashboard/:doctorID/viewDoctorPrescriptions' element={<DoctorPrescription />} />
 
+=======
+            <Route path="/patient-dashboard/:patientID/selectDoctor/:doctorID/chatWithDoctor" element={<ChatWithDoctor patientView={true}/>}/>
+            <Route path="/doctor-dashboard/:doctorID/Doctor_Patient_Lists/:patientID/chatWithPatient" element={<ChatWithDoctor patientView={false}/>}/>
+            <Route path="/doctor-dashboard/:doctorID/viewPharmacists" element={<ViewPharmacists/>} />
+            <Route path="/packages-and-subscriptions/:patientID" element={<PackagesAndSubscriptions />} />      
+            <Route path="/AdminDashboard/:adminid/adminstrator" element={<Adminstrator/>} />
+            <Route path="/AdminDashboard/:adminid/patient" element={<Patienttable/>} />
+            <Route path="/AdminDashboard/:adminid/admintable" element={<AdminTable/>} />
+            <Route path="/admin/add-administrator" element={<AddAdministrator />} />
+            <Route path="/admin/remove-user" element={<RemoveUser />} />
+            <Route path="/admin/doctors" element={<DoctorsList />} />
+            <Route path="/admin/doctor-registrations" element={<DoctorRegistrations />} />
+>>>>>>> Stashed changes
 
 
           </Routes>

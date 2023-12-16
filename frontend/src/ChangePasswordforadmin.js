@@ -8,15 +8,25 @@ function ChangePasswordforadmin() {
   const [formData, setFormData] = useState({
     email:'',newPassword: ''
   }); 
+  const { adminid } = useParams();
+  const [doctors, setDoctors] = useState([]);
+  const [doctorMarkup, setDoctorMarkup] = useState('');
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const admindashboard = `/AdminDashboard`;
+  const DoctorRegistration= '/admin/doctor-registrations';
+  const Doctor='/admin/doctors';
+  const AdminDashboard = `/AdminDashboard/${adminid}`;
+  const admindashboard = `/AdminDashboard/${adminid}`;
   const healthpackges = `/AdminDashboard/healthpackges`;
-  const changepassword = `/AdminDashboard/ChangePasswordforadmin`;
-
+  const changepassword = `/AdminDashboard/${adminid}/ChangePasswordforadmin`;
+  const Patient = `/AdminDashboard/${adminid}/patient`;
+  const AdminTable = `/AdminDashboard/${adminid}/admintable`;
+  
+  const RemoveUser='/admin/remove-user';
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData({
@@ -77,28 +87,62 @@ function ChangePasswordforadmin() {
                   <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '70px', marginLeft: '100px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
-                       <ListItemButton  style={{backgroundColor: '#000000'}}>
-                          <ListItemText primary="Navigate" />
-                        </ListItemButton>              
-                      </ListItem>   
-                      
+                   <ListItemButton  style={{backgroundColor: '#000000'}}>
+                      <ListItemText primary="Navigate" />
+                    </ListItemButton>              
+                  </ListItem>   
+                  
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={admindashboard}>
-                        <ListItemButton>
-                          <ListItemText primary="Dashboard" />
-                        </ListItemButton>
-                      </ListItem>
+                  <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={admindashboard}>
+                    <ListItemButton>
+                      <ListItemText primary="Dashboard" />
+                    </ListItemButton>
+                  </ListItem>
 
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={changepassword}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
-                          <ListItemText primary="Change Password" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={healthpackges}>
+                  <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={RemoveUser}>
+                    <ListItemButton>
+                      <ListItemText primary="Remove User" />
+                    </ListItemButton>
+                  </ListItem>
+
+                  <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} >
+                    <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                      <ListItemText primary="Adminstrator" />
+                    </ListItemButton>
+                  </ListItem>
+                  <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Patient} >
+                    <ListItemButton >
+                      <ListItemText primary="Patient" />
+                    </ListItemButton>
+                  </ListItem>
+                  <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={AdminTable} >
+                    <ListItemButton >
+                      <ListItemText primary="Admin" />
+                    </ListItemButton>
+                  </ListItem>
+                  <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor}>
                         <ListItemButton>
-                          <ListItemText primary="HealthPackges" />
+                            <ListItemText primary="Doctor" />
                         </ListItemButton>
-                      </ListItem>
+                    </ListItem>
+                    <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={healthpackges}>
+                    <ListItemButton>
+                      <ListItemText primary="HealthPackges" />
+                    </ListItemButton>
+                  </ListItem>
+                    <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorRegistration}>
+                        <ListItemButton>
+                            <ListItemText primary="Doctor Registration" />
+                        </ListItemButton>
+                    </ListItem>
+
+                   
+                  <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={changepassword}>
+                    <ListItemButton >
+                      <ListItemText primary="Change Password" />
+                    </ListItemButton>
+                  </ListItem>
+                  
                     </List>
                   </Paper>
                 

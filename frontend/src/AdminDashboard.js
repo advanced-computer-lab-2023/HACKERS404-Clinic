@@ -2,12 +2,20 @@ import React, { useState,useContext, useEffect } from 'react';
 import axios from 'axios';
 import Doctors from './Doctors';
 import { AppBar, Toolbar, Typography, Button, Container, TextField, Grid, Tabs, Tab, Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, } from '@mui/material';
-import { AddCircleOutline, AdminPanelSettings,ExitToApp ,PersonSearch} from '@mui/icons-material';
+import { AssignmentInd,LocalHospital,RemoveCircleOutline,AddCircleOutline, AdminPanelSettings,ExitToApp ,PersonSearch, Drawer} from '@mui/icons-material';
 
-import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
+import { LocalHospital as LocalHospitalIcon, AssignmentInd as AssignmentIndIcon, AddCircleOutline as AddCircleOutlineIcon, ExitToApp as ExitToAppIcon, PersonRemove as PersonRemoveIcon, AdminPanelSettings as AdminPanelSettingsIcon, Visibility as VisibilityIcon, PersonSearch as PersonSearchIcon } from '@mui/icons-material';
+
+import { Link as RouterLink, useParams, useNavigate,Link } from 'react-router-dom';
 
 import { AuthContext } from './App';
 import Adminstrator from './Components/Adminstrator';
+
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteIcon from '@mui/icons-material/Delete';
+
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import './Button.css';
 function AdminDashboard() {
     const navigate = useNavigate();
     const {adminid} = useParams();
@@ -50,14 +58,14 @@ function AdminDashboard() {
     };
     const handleReject = async (id) => {
         try {
-          await axios.put(`http://localhost:8000/api/adminstrator/reject-doctor/${id}`);
-          console.log('Doctor rejected successfully');
-          // Remove the rejected doctor from the doctors array
-          setDoctors(doctors.filter(doctor => doctor._id !== id));
+        await axios.put(`http://localhost:8000/api/adminstrator/reject-doctor/${id}`);
+        console.log('Doctor rejected successfully');
+        // Remove the rejected doctor from the doctors array
+        setDoctors(doctors.filter(doctor => doctor._id !== id));
         } catch (error) {
-          console.error('Error rejecting doctor:', error);
+        console.error('Error rejecting doctor:', error);
         }
-      };
+    };
 
     const handleAddAdmin = async () => {
         try {
@@ -86,10 +94,10 @@ function AdminDashboard() {
     };
 
     const handleChange = (event, newValue) => {
-      setValue(newValue);
-  };
+    setValue(newValue);
+};
 
-  const handleLogout = () => {
+const handleLogout = () => {
     axios.get('http://localhost:8000/logout')
     .then((response) => {
         if (response.data.success) {
@@ -111,164 +119,59 @@ const handleChangePassword=()=>{
 
 
 
-  return (
+
+return (
     <div>
-     
-        <AppBar position="static">
-            
-    <Toolbar>
-        <Typography variant="h6" style={{ flexGrow: 1 }}>
-            Welcome to the Admin Dashboard
-        </Typography>
-        <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
-            Logout
-        </Button>
+        <AppBar style={{ backgroundColor: '#0066ff' }}>
+            <Toolbar>
+                <Typography variant="h6" style={{ flexGrow: 1 }}>
+                  Admin Dashboard
+                </Typography>
                 <Button color="inherit" startIcon={<ExitToApp />} onClick={handleChangePassword}>
                     Change Password
                 </Button>
-    </Toolbar>
-</AppBar>
-
-        <Container style={{ marginTop: '2em', padding: '2em' }}>
-            <h1>Admin Dashboard</h1>
-            <AppBar position="static" color="default">
-                <Tabs value={value} onChange={handleChange} indicatorColor="primary" textColor="primary" variant="fullWidth">
-                    <Tab label="Add Administrator" />
-                    <Tab label="Remove User" />
-                    <Tab label="Doctors" />
-                    <Tab label="Doctors Registrations" />
-                </Tabs>
-            </AppBar>
-           
-            <TabPanel value={value} index={0}>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={healthpackges}>
-                        Health Packages
-                    </Button>
-                    <Button color="inherit" startIcon={<AdminPanelSettings />} component={RouterLink} to={Adminstrator}>
-                        Adminstrator
-                    </Button>
-                    <Button color="inherit" startIcon={<PersonSearch />} component={RouterLink} to={Patient}>
-                            View Patient
-                    </Button>
-
-                    <Button color="inherit" startIcon={<PersonSearch />} component={RouterLink} to={AdminTable}>
-                            View Admin
-                    </Button>
-                    
-                <Box p={3}>
-                    <h2>Add Administrator</h2>
-                    <TextField 
-                        fullWidth
-                        variant="outlined"
-                        margin="normal"
-                        label="Username" 
-                        value={newAdminUsername} 
-                        onChange={(e) => setNewAdminUsername(e.target.value)} 
-                    />
-                    <TextField 
-                        fullWidth
-                        variant="outlined"
-                        margin="normal"
-                        type="password" 
-                        label="Password" 
-                        value={newAdminPassword} 
-                        onChange={(e) => setNewAdminPassword(e.target.value)} 
-                    />
-                    
-                    <TextField 
-                        fullWidth
-                        variant="outlined"
-                        margin="normal"
-                        type="Email" 
-                        label="Email" 
-                        value={newAdminEmail} 
-                        onChange={(e) => setNewAdminEmail(e.target.value)} />
-                    <Button variant="contained" color="primary" onClick={handleAddAdmin}>Add Administrator</Button>
-                  
-                </Box>
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-                <Box p={3}>
-                    <h2>Remove User</h2>
-                    <TextField 
-                        fullWidth
-                        variant="outlined"
-                        margin="normal"
-                        label="Username" 
-                        value={removeUsername} 
-                        onChange={(e) => setRemoveUsername(e.target.value)} 
-                    />
-                    <Button variant="contained" color="secondary" onClick={handleRemoveUser}>Remove User</Button>
-                </Box>
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-                 <Doctors />
-            </TabPanel>
-            <TabPanel value={value} index={3}>
-            <Box p={3}>
-                <h2>Doctor Registrations</h2>
-                <TableContainer component={Paper}>
-                    <Table>
-                        <TableHead>
-                            <TableRow>
-                                <TableCell>Name</TableCell>
-                                <TableCell>Email</TableCell>
-                                <TableCell>Specialty</TableCell>
-                                <TableCell>Actions</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-    {doctors.map(doctor => (
-        <TableRow key={doctor._id}>
-            <TableCell>{doctor.name}</TableCell>
-            <TableCell>{doctor.email}</TableCell>
-            <TableCell>{doctor.specialty}</TableCell>
-            <TableCell>
-                <TextField 
-                    fullWidth
-                    variant="outlined"
-                    margin="normal"
-                    label="Markup" 
-                    value={doctorMarkup} 
-                    onChange={(e) => setDoctorMarkup(e.target.value)} 
-                />
-                <Button variant="contained" color="primary" onClick={() => handleApprove(doctor._id)} style={{ width: '50%' }}>
-                    Approve
+                <Button color="inherit" startIcon={<ExitToApp />} onClick={handleLogout}>
+                    Logout
                 </Button>
-                <Button variant="contained" color="secondary" onClick={() => handleReject(doctor._id)} style={{ width: '50%' }}>
-                    Reject
-                </Button>
-            </TableCell>
-        </TableRow>
-    ))}
-</TableBody>
-                    </Table>
-                </TableContainer>
-            </Box>
-        </TabPanel>
+            </Toolbar>
+        </AppBar>
+
+        <Container style={{ marginTop: '8em' }}>
+            <Container maxWidth="sm" style={{   
+                margin: '0px auto',
+                backgroundColor: '#f8f8f8',
+                padding: '2em',
+                borderRadius: '15px',
+                boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+            }}>
+           <div className="dashboard-buttons">
+                        <Link to="/admin/doctors" className="dashboard-button">
+                        <PersonSearchIcon /> <span className="dashboard-button-label">View Doctors</span>
+                        </Link>
+                        <Link to="/admin/doctor-registrations" className="dashboard-button">
+                            <AssignmentIndIcon /> <span className="dashboard-button-label">Doctors Registrations</span>
+                        </Link>
+                        <Link to={`/AdminDashboard/healthpackges`} className="dashboard-button">
+                            <AddCircleOutlineIcon /> <span className="dashboard-button-label">Health Packages</span>
+                        </Link>
+                        <Link to={`/admin/remove-user`} className="dashboard-button">
+                            <PersonRemoveIcon /> <span className="dashboard-button-label">Remove User</span>
+                        </Link>
+                        <Link to={Adminstrator} className="dashboard-button">
+                            <AdminPanelSettingsIcon /> <span className="dashboard-button-label">Administrator</span>
+                        </Link>
+                        <Link to={`/AdminDashboard/${adminid}/patient`} className="dashboard-button">
+                        <PersonSearchIcon /> <span className="dashboard-button-label">View Patient</span>
+                        </Link>
+                        <Link to={`/AdminDashboard/${adminid}/admintable`} className="dashboard-button">
+                            <PersonSearchIcon /> <span className="dashboard-button-label">View Admin</span>
+                        </Link>
+                    </div>
+        </Container>
         </Container>
     </div>
 );
 }
 
-function TabPanel(props) {
-const { children, value, index, ...other } = props;
-
-return (
-    <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-    >
-        {value === index && (
-            <Box>
-                <Typography>{children}</Typography>
-            </Box>
-        )}
-    </div>
-);
-}
 
 export default AdminDashboard;
