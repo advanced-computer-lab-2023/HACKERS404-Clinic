@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid, FormControl, InputLabel, Select, MenuItem, AppBar, Toolbar, Paper, ListItemButton, List, ListItem, ListItemText, Container } from '@mui/material';
+import { ExitToApp } from '@mui/icons-material';
 
 function AddFamilyMemberForm() {
   const { patientID } = useParams();
@@ -51,6 +52,16 @@ function AddFamilyMemberForm() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Add Family Member
           </Typography>
+          <Button
+            color="inherit"
+            startIcon={<ExitToApp />}
+            component={RouterLink}
+            to={patientDashboard}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+          >
+            Back
+          </Button>
         </Toolbar>
       </AppBar>
       <Grid container spacing={12}>
