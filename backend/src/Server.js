@@ -253,7 +253,15 @@ app.use('/patient', patientNotificationRoutes);
 app.use('/doctor', doctorNotificationRoutes);
 app.put('/doctor/acceptContract/:doctorID',acceptContract);
 app.put('/doctor/rejectContract/:doctorID',rejectContract);
-app.get('/api/doctors/:doctorID',getdoctor)
+app.get('/api/doctors/:doctorID',getdoctor);
+app.get("/getAllPharmacists", async(req, res) => {
+  try{
+    const pharmacists = await mongoose.connection.db.collection("pharmacists").find({}).toArray();
+    res.status(200).json(pharmacists);
+  }catch(error){
+    res.status(400).json(error);
+  }
+});
 
 
 const ChatRoomModel = require("./model/ChatRoom");

@@ -31,6 +31,7 @@ function DoctorDashboard() {
     const AddAvailableAppointments = `/doctor-dashboard/${doctorID}/AddAvailableAppointments`;
     const VideoCall = `/doctor-dashboard/${doctorID}/video`;
     const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
+    const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
     const [notifications, setNotifications] = useState([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
     
@@ -198,6 +199,9 @@ function DoctorDashboard() {
           </a>
           <a href={ViewFollowUpRequests} className="dashboard-button">
             <span className="dashboard-button-label">View FollowUp Requests</span>
+          </a>
+          <a href={ViewPharmacists} className="dashboard-button">
+            <span className="dashboard-button-label">View Pharmacists</span>
           </a>
 
           <label>Wallet Balance:<br></br> {balance} EGP</label>
