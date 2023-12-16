@@ -15,6 +15,17 @@ const PackagesAndSubscriptions = () => {
     const [subscriptionEndDate, setSubscriptionEndDate] = useState(null);
     const [message, setMessage] = useState(null);
     const { patientID } = useParams();
+    const patientDashboard = `/patient-dashboard/${patientID}`;
+    const pathToAddFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
+    const pathToViewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
+    const pathToViewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
+    const pathToViewPrescriptions = `/patient-dashboard/${patientID}/viewPrescriptions`;
+    const pathToViewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
+    const pathToLinkPatient = `/patient-dashboard/${patientID}/linkPatient`;
+    const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
+    const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
+    const VideoCall = `/patient-dashboard/${patientID}/video`;
+    const Packandsub = `/packages-and-subscriptions/${patientID}`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/viewSubscribedPackages/${patientID}`)
@@ -70,28 +81,110 @@ const PackagesAndSubscriptions = () => {
                     </Button>
                 </Toolbar>
             </AppBar>
-            <div style={{ marginTop: '80px' }}>
-                <HealthPackagesList />
-            </div>
-            <div style={{ textAlign: 'center' }}>
-                <hr />
-                <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
-                <div>
-                    {latestPackage ? (
-                        <>
-                            <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
-                            {subscriptionEndDate && (
-                                <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
+            
+            <Grid container spacing={12}>
+                <Grid item xs={3}>
+                    <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '100px'}}>
+                    <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigate" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToAddFamilyMember}>
+                        <ListItemButton>
+                          <ListItemText primary="Add Family Memeber" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewFamilyMembers}>
+                        <ListItemButton>
+                          <ListItemText primary="View Family Members" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewDoctors}>
+                        <ListItemButton>
+                          <ListItemText primary="View Doctor" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="View Appointments" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToAddFamilyMember}>
+                        <ListItemButton>
+                          <ListItemText primary="Add Family Memeber" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewPrescriptions}>
+                        <ListItemButton>
+                          <ListItemText primary="View Prescriptions" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={PathToHealthRecords}>
+                        <ListItemButton>
+                          <ListItemText primary="View Health Records" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToLinkPatient}>
+                        <ListItemButton>
+                          <ListItemText primary="Link Patient" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={PathToChangePatientPassword}>
+                        <ListItemButton>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
+                        <ListItemButton>
+                          <ListItemText primary="Video Call" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={Packandsub}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="Packages & Subscriptions" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                    </Paper>
+                </Grid>
+                <Grid item xs={9}>
+                    <div style={{ marginTop: '80px' }}>
+                        <HealthPackagesList />
+                    </div>
+                    <div style={{ textAlign: 'center' }}>
+                        <hr />
+                        <h2 style={{ textAlign: 'center' }}>Currently Subscribed Health Package:</h2>
+                        <div>
+                            {latestPackage ? (
+                                <>
+                                    <HealthPackage key={latestPackage._id} healthPackage={latestPackage} />
+                                    {subscriptionEndDate && (
+                                        <p>Subscription End Date: {format(subscriptionEndDate, 'MMMM d, yyyy')}</p>
+                                    )}
+                                    <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
+                                </>
+                            ) : (
+                                <p>No subscribed health package found</p>
                             )}
-                            <button onClick={() => cancelSubscription(latestPackage._id)}>Cancel Subscription</button>
-                        </>
-                    ) : (
-                        <p>No subscribed health package found</p>
-                    )}
-                </div>
-            </div>
+                        </div>
+                    </div>
+                </Grid>
+            </Grid>
         </div>
     );
 };
 
 export default PackagesAndSubscriptions;
+

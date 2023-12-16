@@ -102,8 +102,7 @@ function HealthPackagesList() {
               borderRadius: '5px', 
               border: `2px solid ${buttonColor}`, 
               padding: '10px' ,
-              marginRight: '15px',
-              marginLeft: '15px' // Add margin to create spacing between the boxes
+              marginRight: '15px'
             }}
           >
             {/* Display health package details here */}

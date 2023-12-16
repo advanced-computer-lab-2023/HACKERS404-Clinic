@@ -23,6 +23,7 @@ function ChangepatientPasswordForm() {
   const PathToHealthRecords = `/patient-dashboard/${patientID}/ViewHealthRecords`;
   const PathToChangePatientPassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
   const VideoCall = `/patient-dashboard/${patientID}/video`;
+  const Packandsub = `/packages-and-subscriptions/${patientID}`;
 
   const [loading, setLoading] = useState(false);
   
@@ -142,6 +143,11 @@ function ChangepatientPasswordForm() {
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
                         <ListItemButton>
                           <ListItemText primary="Video Call" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={Packandsub}>
+                        <ListItemButton>
+                          <ListItemText primary="Packages & Subscriptions" />
                         </ListItemButton>
                       </ListItem>
                     </List>
