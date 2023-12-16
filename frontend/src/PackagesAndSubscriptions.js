@@ -79,11 +79,11 @@ const PackagesAndSubscriptions = () => {
                     >
                         Packages & Subscriptions
                     </Button>
-                    <div style={{ marginLeft: '850px', display: 'flex', alignItems: 'center' }}>
+                    <div style={{ marginLeft: '720px', display: 'flex', alignItems: 'center' }}>
                         <div>
                             Wallet Balance: {balance} EGP
                         </div>
-                        <div>
+                        <div style={{ marginLeft: '20px'}}>
                             <Button
                               color= "inherit"
                               startIcon={<ExitToAppIcon />}
@@ -102,7 +102,7 @@ const PackagesAndSubscriptions = () => {
             
             <Grid container spacing={12}>
                 <Grid item xs={3}>
-                    <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '100px'}}>
+                    <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
