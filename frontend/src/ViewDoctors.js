@@ -207,6 +207,9 @@ function ViewDoctors() {
                                     <TableCell>
                                         <b>Session Price EGP</b>
                                     </TableCell>
+                                    <TableCell>
+                                        <b>Select</b>
+                                    </TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
