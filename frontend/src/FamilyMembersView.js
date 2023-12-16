@@ -8,6 +8,14 @@ function FamilyMembersView() {
     const [familyMemberData, setFamilyMemberData] = useState([]);
     const {patientID} = useParams();
     const patientDashboard = `/patient-dashboard/${patientID}`;
+    const addFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
+    const viewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
+    const viewPrescriptions = `/patient-dashboard/${patientID}/viewPrescriptions`;
+    const viewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
+    const linkPatient = `/patient-dashboard/${patientID}/linkPatient`;
+    const viewHealthRecords = `/patient-dashboard/${patientID}/viewHealthRecords`;
+    const changePassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
+    const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/viewRegisteredFamilyMembers/${patientID}`)
@@ -56,47 +64,51 @@ function FamilyMembersView() {
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={addFamilyMember}>
                         <ListItemButton>
-                          <ListItemText primary="Update Info" />
-                        </ListItemButton>
-                      </ListItem>
-
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="View My Patients" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Filter Appointment" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="View Appointments" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Change Password" />
-                        </ListItemButton>
-                      </ListItem>
-
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Video Call" />
-                        </ListItemButton>
-                      </ListItem>
-
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                      <ListItemButton>
-                          <ListItemText primary="View Follow Up Requests" />
+                          <ListItemText primary="Add Family Member" />
                         </ListItemButton>
                       </ListItem>
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink}>
                       <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                           <ListItemText primary="View Family Members" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewDoctors}>
+                        <ListItemButton>
+                          <ListItemText primary="View Doctors" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPrescriptions}>
+                        <ListItemButton>
+                          <ListItemText primary="View Perscription" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewAppointments}>
+                        <ListItemButton>
+                          <ListItemText primary="View Appointments" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={linkPatient}>
+                        <ListItemButton>
+                          <ListItemText primary="Link Patient" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewHealthRecords}>
+                        <ListItemButton>
+                          <ListItemText primary="View Health Records" />
+                        </ListItemButton>
+                      </ListItem>
+
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={changePassword}>
+                      <ListItemButton>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
+                      <ListItemButton>
+                          <ListItemText primary="View Packages and Subscription" />
                         </ListItemButton>
                       </ListItem>
                     </List>
