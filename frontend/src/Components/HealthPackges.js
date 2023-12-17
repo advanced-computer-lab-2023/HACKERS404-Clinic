@@ -117,7 +117,7 @@ function HealthPackges() {
                               <ListItemText primary="Dashboard" />
                             </ListItemButton>
                           </ListItem>
-    
+
                           <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}component={RouterLink} to={Adminstrator}>
                             <ListItemButton> 
                               <ListItemText primary="Adminstrator" />
@@ -226,6 +226,63 @@ function HealthPackges() {
               </tbody>
             </table>
           </Container>
+          <Paper style={{ padding: '16px', marginTop: '16px', marginBottom: '16px', borderRadius: '15px' }}>
+          <form onSubmit={handleSubmit}>
+  <Grid container spacing={3} direction="column">
+    <Grid item>
+      <label htmlFor="Name" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Name</label>
+      <br />
+      <TextField label="Enter the name" name="name" required onChange={handleChange} fullWidth />
+    </Grid>
+    <Grid item>
+      <label htmlFor="Price" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Price</label>
+      <br />
+      <TextField label="Enter the price" name="price" type="number" required onChange={handleChange} fullWidth />
+    </Grid>
+    <Grid item>
+      <label htmlFor="Doctor Session Discount" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Doctor Session Discount</label>
+      <br />
+      <TextField label="Enter the doctor session discount" name="doctorSessionDiscount" type="number" required onChange={handleChange} fullWidth />
+    </Grid>
+    <Grid item>
+      <label htmlFor="Medicine Discount" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Medicine Discount</label>
+      <br />
+      <TextField label="Enter the medicine discount" name="medicineDiscount" type="number" required onChange={handleChange} fullWidth />
+    </Grid>
+    <Grid item>
+      <label htmlFor="Family Member Discount" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Family Member Discount</label>
+      <br />
+      <TextField label="Enter the family member discount" name="familyMemberDiscount" type="number" required onChange={handleChange} fullWidth />
+    </Grid>
+    <Grid item>
+    <button 
+  type="submit" 
+  style={{ 
+    backgroundColor: '#56cdf1', 
+    color: 'black', 
+    padding: '15px 100px', 
+    textAlign: 'center', 
+    textDecoration: 'none', 
+    display: 'inline-block', 
+    fontSize: '16px', 
+    margin: '4px 0px', 
+    cursor: 'pointer',
+    transition: 'background-color 0.3s ease',
+    borderRadius: '4px',
+  }}
+  onClick={(e) => {
+    e.currentTarget.style.backgroundColor = 'lightblue';
+    setTimeout(() => {
+      window.location.reload();
+    }, 100); // 1500 milliseconds = 1.5 seconds
+  }}
+>
+  Add Health Package
+</button>
+    </Grid>
+  </Grid>
+</form>
+    </Paper>
         </Grid>
       </Grid>
     </div>
