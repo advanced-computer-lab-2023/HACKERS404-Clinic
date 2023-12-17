@@ -181,7 +181,7 @@ function ViewDoctorPatients() {
                       color="primary"
                       startIcon={<AddCircleOutline />}
                       component={RouterLink}
-                      to={`/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patient._id}`}
+                      to={`/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patient._id}?patientName=${patient.name}`}
                     >
                       Select Patient
                     </Button></td>

@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { AppBar, Toolbar, Button, Grid } from '@mui/material';
 import { PersonSearch, AddCircleOutline } from '@mui/icons-material';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams, useSearchParams } from 'react-router-dom';
 import AddHealthRecords from '../AddHealthRecords';
 import AddPrescription from './AddPrescriptionDoctor';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
 const SelectPatient = () => {
   const { doctorID, patientID } = useParams();
+  const [searchParams] = useSearchParams();
+  const patientName = searchParams.get('patientName');
   const [files, setFiles] = useState([]);
   const [medicalHistory, setMedicalHistory] = useState([]);
   const [error, setError] = useState(null);
@@ -122,7 +124,7 @@ const SelectPatient = () => {
               <AddPrescription patientID={patientID} doctorID={doctorID} />
             </Grid>
             <Grid item xs={12}>
-              <Button color='primary' variant='contained' onClick={e => window.location.href = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patientID}/chatWithPatient`}>
+              <Button color='primary' variant='contained' onClick={e => window.location.href = `/doctor-dashboard/${doctorID}/Doctor_Patient_Lists/${patientID}/chatWithPatient?patientName=${patientName}`}>
                 Chat With Patient
               </Button>
             </Grid>

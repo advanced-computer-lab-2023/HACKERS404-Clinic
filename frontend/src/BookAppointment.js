@@ -99,7 +99,7 @@ function BookAppointment({ myself }) {
     //
     return (
         <div>
-            <AppBar>
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
                     <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
                         Book Appointment
