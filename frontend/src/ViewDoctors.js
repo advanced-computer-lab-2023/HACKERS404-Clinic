@@ -85,7 +85,7 @@ function ViewDoctors() {
                     <Button
                         color="inherit"
                         startIcon={<ExitToApp />}
-                        style={{marginLeft: 300}}
+                        style={{ marginLeft: 300 }}
                         component={RouterLink}
                         to={patientDashboard}
                         onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -228,9 +228,22 @@ function ViewDoctors() {
                                         <TableCell>{doctor.specialty}</TableCell>
                                         <TableCell>{doctor.sessionPrice}</TableCell>
                                         <TableCell>
-                                            <Button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctor.doctorID}?sessionPrice=${doctor.sessionPrice}`}>
+                                            <button color="primary" startIcon={<AddCircleOutline />} component={RouterLink} onClick={(e) => window.location.href=`/patient-dashboard/${patientID}/selectDoctor/${doctor.doctorID}?sessionPrice=${doctor.sessionPrice}`} style={{
+                                                backgroundColor: '#56cdf1',
+                                                color: 'black',
+                                                padding: '15px 32px',
+                                                textAlign: 'center',
+                                                textDecoration: 'none',
+                                                display: 'inline-block',
+                                                fontSize: '16px',
+                                                margin: '4px 0px',
+                                                cursor: 'pointer',
+                                                transition: 'background-color 0.3s ease',
+                                                borderRadius: '4px',
+
+                                            }}>
                                                 Select Doctor
-                                            </Button>
+                                            </button>
                                         </TableCell>
                                     </TableRow>
                                 ))}
