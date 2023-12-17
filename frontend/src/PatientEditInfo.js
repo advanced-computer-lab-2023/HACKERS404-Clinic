@@ -32,6 +32,7 @@ function PatientEditInfo() {
   });
 
   const uploadFiles = async (event) => {
+    event.preventDefault();
     const form = new FormData();
     form.append('file', file);
     await axios.post(`http://localhost:8000/uploadFile/${patientID}`, form)
@@ -145,10 +146,23 @@ function PatientEditInfo() {
               <Grid container spacing={3} direction="column">
                 <Grid item>
                   <label >Upload Document</label>
-                  <TextField type="file" onChange={(e) => setFile(e.target.files[0])} fullWidth/>
+                  <TextField type="file" onChange={(e) => setFile(e.target.files[0])} fullWidth />
                   <br /><br />
                   {/* <input type='file' onChange={(e) => setFile(e.target.files[0])} /> */}
-                  <Button startIcon={<CloudUpload />} variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
+                  <button startIcon={<CloudUpload />} variant='contained' color='primary' onClick={uploadFiles} style={{
+                    backgroundColor: '#56cdf1',
+                    color: 'black',
+                    padding: '15px 32px',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    display: 'inline-block',
+                    fontSize: '16px',
+                    margin: '4px 0px',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.3s ease',
+                    borderRadius: '4px',
+
+                  }}>Upload</button>
                   <br /><br />
                 </Grid>
                 <Grid>
@@ -171,9 +185,22 @@ function PatientEditInfo() {
                               {fileName.substring(fileName.indexOf("_") + 1)}
                             </TableCell>
                             <TableCell>
-                              <Button color='primary' variant='contained' value={fileName} onClick={e => deleteFile(e.target.value)}>
+                              <button color='primary' variant='contained' value={fileName} onClick={e => {e.preventDefault(); deleteFile(e.target.value);}} style={{
+                                backgroundColor: '#56cdf1',
+                                color: 'black',
+                                padding: '15px 32px',
+                                textAlign: 'center',
+                                textDecoration: 'none',
+                                display: 'inline-block',
+                                fontSize: '16px',
+                                margin: '4px 0px',
+                                cursor: 'pointer',
+                                transition: 'background-color 0.3s ease',
+                                borderRadius: '4px',
+
+                              }}>
                                 Remove
-                              </Button>
+                              </button>
                             </TableCell>
                           </TableRow>
                         ))}
