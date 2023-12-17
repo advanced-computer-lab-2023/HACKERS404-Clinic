@@ -176,7 +176,7 @@ function LinkPatient() {
 
                                         }}
                                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
-                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
+                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#56cdf1'}
                                     >
                                         Link
                                     </button>
