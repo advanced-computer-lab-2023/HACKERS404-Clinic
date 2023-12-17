@@ -173,8 +173,8 @@ function DoctorDetails() {
                                             <b>Available Slots</b>
                                         </TableCell>
                                         <TableCell colSpan={2} align="center">
-                                        <b>Actions</b>
-                                    </TableCell>
+                                            <b>Actions</b>
+                                        </TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
@@ -185,14 +185,40 @@ function DoctorDetails() {
                                                     {date}
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment?location=${doctors[0].affiliation}&&sessionPrice=${sessionPrice}&&date=${date}`}>
+                                                    <button color='primary' variant='contained' component={RouterLink} onClick={(e) => window.location.href=`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookSelfAppointment?location=${doctors[0].affiliation}&&sessionPrice=${sessionPrice}&&date=${date}`} style={{
+                                                        backgroundColor: '#56cdf1',
+                                                        color: 'black',
+                                                        padding: '15px 32px',
+                                                        textAlign: 'center',
+                                                        textDecoration: 'none',
+                                                        display: 'inline-block',
+                                                        fontSize: '16px',
+                                                        margin: '4px 0px',
+                                                        cursor: 'pointer',
+                                                        transition: 'background-color 0.3s ease',
+                                                        borderRadius: '4px',
+
+                                                    }}>
                                                         Book For Myself
-                                                    </Button>
+                                                    </button>
                                                 </TableCell>
                                                 <TableCell>
-                                                    <Button color='primary' variant='contained' component={RouterLink} to={`/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment?location=${doctors[0].affiliation}&&sessionPrice=${sessionPrice}&&date=${date}`}>
+                                                    <button color='primary' variant='contained' component={RouterLink} onClick={(e) => window.location.href = `/patient-dashboard/${patientID}/selectDoctor/${doctorID}/bookFamilyAppointment?location=${doctors[0].affiliation}&&sessionPrice=${sessionPrice}&&date=${date}`} style={{
+                                                        backgroundColor: '#56cdf1',
+                                                        color: 'black',
+                                                        padding: '15px 32px',
+                                                        textAlign: 'center',
+                                                        textDecoration: 'none',
+                                                        display: 'inline-block',
+                                                        fontSize: '16px',
+                                                        margin: '4px 0px',
+                                                        cursor: 'pointer',
+                                                        transition: 'background-color 0.3s ease',
+                                                        borderRadius: '4px',
+
+                                                    }}>
                                                         Book For A Family Member
-                                                    </Button>
+                                                    </button>
                                                 </TableCell>
                                             </TableRow>
                                         ))
@@ -202,9 +228,22 @@ function DoctorDetails() {
                         ) : (<p>No Available Time Slots</p>)}
                         <br />
                         {(hasAppointments) ? (
-                            <Button color='primary' variant='contained' onClick={e => window.location.href = `/patient-dashboard/${patientID}/selectDoctor/${doctorID}/chatWithDoctor?sessionPrice=${sessionPrice}&&doctorName=${doctors[0].name}`}>
+                            <button color='primary' variant='contained' onClick={e => window.location.href = `/patient-dashboard/${patientID}/selectDoctor/${doctorID}/chatWithDoctor?sessionPrice=${sessionPrice}&&doctorName=${doctors[0].name}`} style={{
+                                backgroundColor: '#56cdf1',
+                                color: 'black',
+                                padding: '15px 32px',
+                                textAlign: 'center',
+                                textDecoration: 'none',
+                                display: 'inline-block',
+                                fontSize: '16px',
+                                margin: '4px 0px',
+                                cursor: 'pointer',
+                                transition: 'background-color 0.3s ease',
+                                borderRadius: '4px',
+
+                            }}>
                                 Chat With Doctor
-                            </Button>
+                            </button>
                         ) : (<p></p>)}
                     </Container>
                 </Grid>
