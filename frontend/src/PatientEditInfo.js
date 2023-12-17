@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 // import { styled } from '@mui/material/styles';
-import { Button, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody, AppBar, Toolbar, Paper, ListItemButton, List, ListItem, ListItemText, Container } from '@mui/material';
+import { Button, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody, AppBar, Toolbar, Paper, ListItemButton, List, ListItem, ListItemText, Container, TextField } from '@mui/material';
 import { AddCircleOutline, ExitToApp, CloudUpload, EditAttributes } from '@mui/icons-material';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 // import { CloudUpload } from '@mui/icons-material';
@@ -144,8 +144,12 @@ function PatientEditInfo() {
             <form>
               <Grid container spacing={3} direction="column">
                 <Grid item>
-                  <input type='file' onChange={(e) => setFile(e.target.files[0])} />
+                  <label >Upload Document</label>
+                  <TextField type="file" onChange={(e) => setFile(e.target.files[0])} fullWidth/>
+                  <br /><br />
+                  {/* <input type='file' onChange={(e) => setFile(e.target.files[0])} /> */}
                   <Button startIcon={<CloudUpload />} variant='contained' color='primary' onClick={uploadFiles}>Upload</Button>
+                  <br /><br />
                 </Grid>
                 <Grid>
                   {(uploadedFiles && uploadedFiles.length === 0) ? (<p>No Documents Uploaded</p>) : (
