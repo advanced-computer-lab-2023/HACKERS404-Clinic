@@ -56,7 +56,7 @@ Add badges from somewhere like: [shields.io](https://shields.io/)
 ## Screenshots
 
 ![App Screenshot](https://via.placeholder.com/468x300?text=App+Screenshot+Here)
-![Login](./ScreenShots/login.png)
+![Login](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/d8ac1363-7015-474b-b6af-1b6594c009de)
 ![Register doctor](./ScreenShots/register doctor.png)
 ![Register patient](./ScreenShots/register patient.png)
 ![doctor dashboard](./ScreenShots/doctor dashboard.png)
@@ -2272,11 +2272,11 @@ Also, tests can be done using Postman on any route.
 
 To run backend 
 ```bash
-cd backend && node App.js
+cd backend && cd src && node server.js
 ```
 To run frontend
 ```bash
-cd frontend && npm run start
+cd frontend && npm  start
 ```
 *The backend server and frontend will be running on the specified ports in your .env file.
 # Contribute 
