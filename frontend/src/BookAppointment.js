@@ -121,13 +121,39 @@ function BookAppointment({ myself }) {
                                     </Select>
                                 </FormControl>
                                 <br /><br /><br />
-                                <Button color='primary' variant='contained' onClick={makeAppointmentWithWallet}>
+                                <button color='primary' variant='contained' onClick={makeAppointmentWithWallet} style={{
+                                    backgroundColor: '#56cdf1',
+                                    color: 'black',
+                                    padding: '15px 32px',
+                                    textAlign: 'center',
+                                    textDecoration: 'none',
+                                    display: 'inline-block',
+                                    fontSize: '16px',
+                                    margin: '4px 0px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.3s ease',
+                                    borderRadius: '4px',
+
+                                }}>
                                     Pay With Wallet
-                                </Button>
+                                </button>
                                 <br /><br /><br />
-                                <Button color='primary' variant='contained' onClick={createCheckoutSession}>
+                                <button color='primary' variant='contained' onClick={createCheckoutSession} style={{
+                                    backgroundColor: '#56cdf1',
+                                    color: 'black',
+                                    padding: '15px 32px',
+                                    textAlign: 'center',
+                                    textDecoration: 'none',
+                                    display: 'inline-block',
+                                    fontSize: '16px',
+                                    margin: '4px 0px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.3s ease',
+                                    borderRadius: '4px',
+
+                                }}>
                                     Pay With Credit Card
-                                </Button>
+                                </button>
                             </div>
                         ) : (
                             <div>
@@ -168,20 +194,59 @@ function BookAppointment({ myself }) {
                                                 <TableCell>{familyMember.gender}</TableCell>
                                                 <TableCell>{familyMember.relation}</TableCell>
                                                 <TableCell>
-                                                    <Button color='primary' variant='contained' onClick={(e) => setNationalID(familyMember.nationalID)}>Choose</Button>
+                                                    <button color='primary' variant='contained' onClick={(e) => setNationalID(familyMember.nationalID)} style={{
+                                                        backgroundColor: '#56cdf1',
+                                                        color: 'black',
+                                                        padding: '15px 32px',
+                                                        textAlign: 'center',
+                                                        textDecoration: 'none',
+                                                        display: 'inline-block',
+                                                        fontSize: '16px',
+                                                        margin: '4px 0px',
+                                                        cursor: 'pointer',
+                                                        transition: 'background-color 0.3s ease',
+                                                        borderRadius: '4px',
+
+                                                    }}>Choose</button>
                                                 </TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>
                                 </Table>
                                 <br /><br />
-                                <Button color='primary' variant='contained' onClick={makeAppointmentForFamilyWithWallet}>
+                                <button color='primary' variant='contained' onClick={makeAppointmentForFamilyWithWallet} style={{
+                                    backgroundColor: '#56cdf1',
+                                    color: 'black',
+                                    padding: '15px 32px',
+                                    textAlign: 'center',
+                                    textDecoration: 'none',
+                                    display: 'inline-block',
+                                    fontSize: '16px',
+                                    margin: '4px 0px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.3s ease',
+                                    borderRadius: '4px',
+
+                                }}>
                                     Pay With Wallet
-                                </Button>
+                                </button>
                                 <br /><br /><br />
-                                <Button color='primary' variant='contained' onClick={createCheckoutSessionForFamily}>
+                                <button color='primary' variant='contained' onClick={createCheckoutSessionForFamily} style={{
+                                    backgroundColor: '#56cdf1',
+                                    color: 'black',
+                                    padding: '15px 32px',
+                                    textAlign: 'center',
+                                    textDecoration: 'none',
+                                    display: 'inline-block',
+                                    fontSize: '16px',
+                                    margin: '4px 0px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.3s ease',
+                                    borderRadius: '4px',
+
+                                }}>
                                     Pay With Credit Card
-                                </Button>
+                                </button>
                             </div>
                         )}
                     </Container>
