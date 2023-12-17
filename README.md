@@ -30,7 +30,9 @@ Add badges from somewhere like: [shields.io](https://shields.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/)
 [![Axios](https://img.shields.io/badge/Axios-56A5EB?style=flat&logo=axios&logoColor=white)](https://axios-http.com/)
 [![Jest](https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white)](https://jestjs.io/)
-
+[![Stripe](https://img.shields.io/badge/Stripe-Your_Stripe_Version-blue.svg)](https://stripe.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-Your_Firebase_Version-orange.svg)](https://firebase.google.com/)
+[![Daily](https://img.shields.io/badge/Daily-Your_Daily_Version-lightgrey.svg)](https://www.daily.co/)
 
 
 ## Build Status
@@ -55,19 +57,26 @@ Add badges from somewhere like: [shields.io](https://shields.io/)
 
 ## Screenshots
 
-![App Screenshot](https://via.placeholder.com/468x300?text=App+Screenshot+Here)
+1:Login:
 ![Login](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/d8ac1363-7015-474b-b6af-1b6594c009de)
-![Register doctor](./ScreenShots/register doctor.png)
-![Register patient](./ScreenShots/register patient.png)
-![doctor dashboard](./ScreenShots/doctor dashboard.png)
-![patient dashboard](./ScreenShots/patient dashboard.png)
-![admin dashboard](./ScreenShots/admin dashboard.png)
-![doctor information](./ScreenShots/doc info.png)
-![View doctor](./ScreenShots/View doctors.png)
-![doctor dashboard](./ScreenShots/doctor dashboard.png)
-![Video call](./ScreenShots/Video call.png)
-![Packages and subscription](./ScreenShots/packages and subscription.png)
-
+2:Register Doctor:
+![register doctor](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/1483a650-7c83-4fc4-b41b-c817c103e78e)
+3:Register Patient:
+![register patient](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/a7ac2f1a-dc1d-4392-810d-7d58132fa54b)
+4:Doctor Dashboard:
+![doctor dashboard](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/298c18a8-cbc4-45b2-bb48-b2770973c17b)
+5:Patient Dashboard:
+![patient dashboard](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/f7df5c96-1ce5-4cec-a820-081cce5c9f4e)
+6:Admin Dashboard:
+![admin dashboard](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/bfca86fe-cecf-47cc-80eb-8bbbdcc9de22)
+7:Doctor Information
+![doc information](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/e909b968-b5d7-4d8c-a694-7eb036069e05)
+8:View Doctors:
+![View doctors](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/73b01c4d-1c0c-4a8b-8929-774ec6b6d3d1)
+9:Video Call:
+![Video call](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/7cb498dd-6c02-4b81-9300-0cd1435e961c)
+10:Packages and Subscription:
+![packages and subscription](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/4919fbca-c10f-419e-b31c-130dbb2acdc4)
 
 
 
@@ -2301,7 +2310,9 @@ Any contributions to our code is welcomed. You can always improve the frontend f
 MIT License
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
+[![Stripe](https://img.shields.io/badge/Stripe-YourStripeVersion-Blue)](https://stripe.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-YourFirebaseVersion-Orange)](https://firebase.google.com/)
+[![Daily](https://img.shields.io/badge/Daily-LicenseType-Red)](https://www.daily.co/)
 
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
