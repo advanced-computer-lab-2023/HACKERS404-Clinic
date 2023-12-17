@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Table, TableHead, TableBody, TableRow, TableCell, Button, TextField, AppBar, Toolbar, Paper, Grid, ListItemButton, List, ListItem, ListItemText, Container } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-import { AddCircleOutline, ExitToApp } from '@mui/icons-material';
+import { AddCircleOutline, ExitToApp, LocalHospital } from '@mui/icons-material';
 
 function ViewDoctors() {
     const [doctorData, setDoctorData] = useState([]);
@@ -77,12 +77,15 @@ function ViewDoctors() {
                     <Button
                         color="inherit"
                         style={{ fontSize: '18px', marginRight: 900 }}
+                        startIcon={<LocalHospital />}
+
                     >
                         View Doctors
                     </Button>
                     <Button
                         color="inherit"
                         startIcon={<ExitToApp />}
+                        style={{marginLeft: 300}}
                         component={RouterLink}
                         to={patientDashboard}
                         onMouseOver={(e) => e.currentTarget.style.color = 'white'}

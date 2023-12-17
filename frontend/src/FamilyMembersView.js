@@ -43,6 +43,7 @@ function FamilyMembersView() {
           <Button
             color="inherit"
             startIcon={<ExitToApp />}
+            style={{marginLeft: 270}}
             component={RouterLink}
             to={patientDashboard}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}

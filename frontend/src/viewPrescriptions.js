@@ -53,7 +53,7 @@ const Prescriptions = () => {
 
                     <Button
                         color="inherit"
-                        style={{ marginLeft: 230 }}
+                        style={{ marginLeft: 210 }}
                         startIcon={<ExitToAppIcon />}
                         component={RouterLink}
                         to={patientDashboard}
@@ -66,7 +66,7 @@ const Prescriptions = () => {
             </AppBar>
             <Grid container spacing={12}>
                 <Grid item xs={3}>
-                    <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '80px' }}>
+                    <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
                         <List>
                             <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
                                 <ListItemButton style={{ backgroundColor: '#000000' }}>
@@ -134,7 +134,7 @@ const Prescriptions = () => {
                     </Paper>
                 </Grid>
                 <Grid item xs={8.5}>
-                    <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
+                    <Container style={{ marginTop: '100px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
                         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
 
                         </div>

@@ -83,7 +83,7 @@ const PackagesAndSubscriptions = () => {
           >
             Packages & Subscriptions
           </Button>
-          <div style={{ marginLeft: '720px', display: 'flex', alignItems: 'center' }}>
+          <div style={{ marginLeft: '880px', display: 'flex', alignItems: 'center' }}>
             <div>
               Wallet Balance: {balance} EGP
             </div>

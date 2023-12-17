@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { AppBar, Typography, Button, Toolbar, Container, MenuItem, Select, FormControl, Paper, Grid, ListItemButton, List, ListItem, ListItemText, TextField } from '@mui/material';
 import { useParams, Link as RouterLink } from 'react-router-dom';
-import { ExitToApp } from '@mui/icons-material';
+import { ExitToApp, AddLink } from '@mui/icons-material';
 
 function LinkPatient() {
     const [email, setEmail] = useState('');
@@ -37,11 +37,18 @@ function LinkPatient() {
 
     return (
         <div>
-            <AppBar>
+            <AppBar  style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
-                    <Typography variant="h6" style={{ flexGrow: 1 }}>
+                   
+                    <Button
+                        color="inherit"
+                        startIcon={<AddLink />}
+                        style={{ fontSize: '18px', marginRight: 1230 }}
+                      
+
+                    >
                         Link Patient
-                    </Typography>
+                    </Button>
                     <Button
                         color="inherit"
                         startIcon={<ExitToApp />}

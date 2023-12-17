@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 // import { styled } from '@mui/material/styles';
 import { Button, Typography, Grid, Table, TableHead, TableRow, TableCell, TableBody, AppBar, Toolbar, Paper, ListItemButton, List, ListItem, ListItemText, Container } from '@mui/material';
-import { AddCircleOutline, ExitToApp, CloudUpload } from '@mui/icons-material';
+import { AddCircleOutline, ExitToApp, CloudUpload, EditAttributes } from '@mui/icons-material';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 // import { CloudUpload } from '@mui/icons-material';
 
@@ -51,7 +51,10 @@ function PatientEditInfo() {
         <Toolbar>
           <Button
             color="inherit"
-            style={{ fontSize: '16px', marginRight: 800 }}
+            style={{ fontSize: '16px', marginRight: 1100 }}
+            startIcon={<EditAttributes />}
+
+
           >
             Upload/Remove Documents
           </Button>

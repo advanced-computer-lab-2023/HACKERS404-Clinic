@@ -48,7 +48,7 @@ function AddFamilyMemberForm() {
 
   return (
     <div>
-      <AppBar>
+      <AppBar  style={{ backgroundColor: '#0066ff' }}>
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Add Family Member
@@ -56,6 +56,7 @@ function AddFamilyMemberForm() {
           <Button
             color="inherit"
             startIcon={<ExitToApp />}
+            style={{marginLeft: 300}}
             component={RouterLink}
             to={patientDashboard}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}

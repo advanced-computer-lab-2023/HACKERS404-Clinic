@@ -80,7 +80,7 @@ function ChangepatientPasswordForm() {
       <Grid container spacing={12}>
 
         <Grid item xs={3}>
-          <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '80px', marginLeft: '100px' }}>
+          <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
             <List>
               <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
                 <ListItemButton style={{ backgroundColor: '#000000' }}>
@@ -162,7 +162,7 @@ function ChangepatientPasswordForm() {
         </Grid>
 
         <Grid item xs={6}>
-          <Container maxWidth="sm" style={{ marginTop: 150, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+          <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
             <form onSubmit={handlePasswordChange}>
               <Grid container spacing={3} direction="column">
 

@@ -7,7 +7,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormControl from '@mui/material/FormControl';
 import FormLabel from '@mui/material/FormLabel';
-import { ExitToApp } from '@mui/icons-material';
+import { ExitToApp , AccessTime} from '@mui/icons-material';
 
 
 function ViewAppointmentsPatient() {
@@ -144,13 +144,18 @@ function ViewAppointmentsPatient() {
                 <Toolbar>
                     <Button
                         color="inherit"
+                        startIcon={<AccessTime />}
                         style={{ fontSize: '18px', marginRight: 900 }}
+                      
+
                     >
                         View Appointments
                     </Button>
                     <Button
                         color="inherit"
                         startIcon={<ExitToApp />}
+                        style={{ marginLeft: 250 }}
+
                         component={RouterLink}
                         to={patientDashboard}
                         onMouseOver={(e) => e.currentTarget.style.color = 'white'}
