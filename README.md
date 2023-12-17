@@ -30,9 +30,9 @@ Add badges from somewhere like: [shields.io](https://shields.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/)
 [![Axios](https://img.shields.io/badge/Axios-56A5EB?style=flat&logo=axios&logoColor=white)](https://axios-http.com/)
 [![Jest](https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white)](https://jestjs.io/)
-[![Stripe](https://img.shields.io/badge/Stripe-Your_Stripe_Version-blue.svg)](https://stripe.com/)
-[![Firebase](https://img.shields.io/badge/Firebase-Your_Firebase_Version-orange.svg)](https://firebase.google.com/)
-[![Daily](https://img.shields.io/badge/Daily-Your_Daily_Version-lightgrey.svg)](https://www.daily.co/)
+[![Stripe](https://img.shields.io/badge/Stripe-v4.7.0-blue.svg)](https://stripe.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-v9.1.3-orange.svg)](https://firebase.google.com/)
+[![Daily](https://img.shields.io/badge/Daily-v2.14.1-lightgrey.svg)](https://www.daily.co/)
 
 
 ## Build Status
