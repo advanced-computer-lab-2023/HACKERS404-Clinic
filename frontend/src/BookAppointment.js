@@ -15,17 +15,6 @@ function BookAppointment({ myself }) {
     const [nationalID, setNationalID] = useState('');
     const [familyMemberData, setFamilyMemberData] = useState([]);
     const navigate = useNavigate();
-    const patientDashboard = `/patient-dashboard/${patientID}`;
-    const addFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
-    const viewDoctors = `/patient-dashboard/${patientID}/viewDoctors`;
-    const viewPrescriptions = `/patient-dashboard/${patientID}/viewPrescriptions`;
-    const viewAppointments = `/patient-dashboard/${patientID}/viewAppointments`;
-    const linkPatient = `/patient-dashboard/${patientID}/linkPatient`;
-    const viewHealthRecords = `/patient-dashboard/${patientID}/viewHealthRecords`;
-    const changePassword = `/patient-dashboard/${patientID}/ChangePatientPassword`;
-    const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
-    const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
-    const uploadRemoveDocuments = `/patient-dashboard/${patientID}/editInfo`;
 
     useEffect(() => {
         axios.get(`http://localhost:8000/patient/viewRegisteredFamilyMembers/${patientID}`)
