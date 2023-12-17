@@ -1,7 +1,7 @@
-import React, { useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts, ExitToApp } from '@mui/icons-material';
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField, CircularProgress, ListItemButton, Drawer, List, ListItem, ListItemText } from '@mui/material';
+import { AddCircleOutline, LocalPharmacy, Person, LocalHospital, ManageAccounts, ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import MoreTimeIcon from '@mui/icons-material/MoreTime';
 
@@ -25,6 +25,7 @@ const AddAvailableAppointments = () => {
   const VideoCall = `/doctor-dashboard/${doctorID}/video`;
   const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
   const pathToViewPrescriptionsForDoctor = `/doctor-dashboard/${doctorID}/viewDoctorPrescriptions`;
+  const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -42,11 +43,11 @@ const AddAvailableAppointments = () => {
         setErrorMessage('Doctor ID or date-time is missing.');
         return;
       }
-  
+
       const response = await axios.put(`http://localhost:8000/doctor/addAvailableAppointments/${doctorID}`, {
         availableSlots: formData.availableSlots,
       });
-  
+
       console.log(response.data); // Log the response from the server
       setSuccessMessage('Added Appointments successfully');
       setErrorMessage('');
@@ -59,136 +60,141 @@ const AddAvailableAppointments = () => {
   return (
     <div>
       <AppBar style={{ backgroundColor: '#0066ff' }}>
-                <Toolbar>
-                    <Button color="inherit" startIcon={<MoreTimeIcon />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 920 }}>
-                        Add Available Appointments
-                    </Button>
-                    <Button
-                      color= "inherit"
-                      style={{ marginLeft: 130 }}
-                      startIcon={<ExitToApp />}
-                      component={RouterLink}
-                      to={DoctorDashboard}
-                      onMouseOver={(e) => e.currentTarget.style.color = 'white'}
-                      onMouseOut={(e) => e.currentTarget.style.color = ''}
-                    >
-                      Back
-                    </Button>
-                </Toolbar>
-            </AppBar>
-            <Grid container spacing={12}>
+        <Toolbar>
+          <Button color="inherit" startIcon={<MoreTimeIcon />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 920 }}>
+            Add Available Appointments
+          </Button>
+          <Button
+            color="inherit"
+            style={{ marginLeft: 130 }}
+            startIcon={<ExitToApp />}
+            component={RouterLink}
+            to={DoctorDashboard}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+          >
+            Back
+          </Button>
+        </Toolbar>
+      </AppBar>
+      <Grid container spacing={12}>
 
-            <Grid item xs={3}>
-            <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '100px', marginLeft: '10px'}}>
-                    <List> 
-                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
-                       <ListItemButton  style={{backgroundColor: '#000000', padding: '5px 10px'}}>
-                          <ListItemText primary="Navigate" />
-                        </ListItemButton>              
-                      </ListItem>   
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorDashboard}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="Dashboard" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={UpdateDoctorInfo}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="Update Info" />
-                        </ListItemButton>
-                      </ListItem>
+        <Grid item xs={3}>
+          <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
+            <List>
+              <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
+                <ListItemButton style={{ backgroundColor: '#000000', padding: '5px 10px' }}>
+                  <ListItemText primary="Navigate" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={DoctorDashboard}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Dashboard" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={UpdateDoctorInfo}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Update Info" />
+                </ListItemButton>
+              </ListItem>
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor_Patient_Lists}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="View My Patients" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={FilterAppointments}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="Filter Appointment" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={pathToViewAppointments}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="View Appointments" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeDoctorPassword}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="Change Password" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={pathToViewPrescriptionsForDoctor}>
-                        <ListItemButton style={{ padding: '5px 10px'}}>
-                          <ListItemText primary="Prescriptions" />
-                        </ListItemButton>
-                      </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Doctor_Patient_Lists}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="View My Patients" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={FilterAppointments}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Filter Appointment" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewAppointments}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="View Appointments" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ChangeDoctorPassword}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Change Password" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={pathToViewPrescriptionsForDoctor}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Prescriptions" />
+                </ListItemButton>
+              </ListItem>
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
-                        <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="Video Call" />
-                        </ListItemButton>
-                      </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={VideoCall}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="Video Call" />
+                </ListItemButton>
+              </ListItem>
 
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewFollowUpRequests}>
-                      <ListItemButton style={{padding: '5px 10px'}}>
-                          <ListItemText primary="View Follow Up Requests" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1',padding: '5px 10px'}}>
-                          <ListItemText primary="Add Available Appointments" />
-                        </ListItemButton>
-                      </ListItem>
-                    </List>
-                  </Paper>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewFollowUpRequests}>
+                <ListItemButton style={{ padding: '5px 10px' }}>
+                  <ListItemText primary="View Follow Up Requests" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }}>
+                <ListItemButton style={{ backgroundColor: '#56cdf1', padding: '5px 10px' }}>
+                  <ListItemText primary="Add Available Appointments" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewPharmacists}>
+                <ListItemButton>
+                  <ListItemText primary="Pharmacists" />
+                </ListItemButton>
+              </ListItem>
+            </List>
+          </Paper>
+        </Grid>
+
+        <Grid item xs={6}>
+          <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+            <form onSubmit={handleAddAppointment}>
+              <Grid container spacing={3} direction="column">
+
+                <Grid item>
+                  <label htmlFor="Appointments" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Add Appointments</label>
+                  <br>
+                  </br>
+                  <TextField id="Appointments" name="availableSlots" type="datetime-local" required onChange={handleChange} fullWidth />
+                </Grid>
+                <Grid item>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    style={{
+                      backgroundColor: '#56cdf1',
+                      color: 'black',
+                      padding: '15px 32px',
+                      textAlign: 'center',
+                      textDecoration: 'none',
+                      display: 'inline-block',
+                      fontSize: '16px',
+                      margin: '4px 0px',
+                      cursor: 'pointer',
+                      transition: 'background-color 0.3s ease',
+                      borderRadius: '4px',
+
+                    }}
+                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#56cdf1'}
+                  >
+                    {loading ? 'Changing' : 'Add Appointments'}
+                  </button>
+                </Grid>
               </Grid>
 
-              <Grid item xs={6}>
-                <Container maxWidth="sm" style={{ marginTop: 100, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
-                  <form onSubmit={handleAddAppointment}>
-                    <Grid container spacing={3} direction="column">
-                    
-                      <Grid item>
-                        <label htmlFor="Appointments" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Add Appointments</label>
-                        <br>
-                        </br>
-                        <TextField id="Appointments"  name="availableSlots" type="datetime-local" required onChange={handleChange} fullWidth />
-                      </Grid>
-                      <Grid item>
-
-                      <button 
-                        type="submit" 
-                        disabled={loading} 
-                        style={{ 
-                            backgroundColor: '#56cdf1', 
-                            color: 'black', 
-                            padding: '15px 32px', 
-                            textAlign: 'center', 
-                            textDecoration: 'none', 
-                            display: 'inline-block', 
-                            fontSize: '16px', 
-                            margin: '4px 0px', 
-                            cursor: 'pointer',
-                            transition: 'background-color 0.3s ease',
-                            borderRadius: '4px',
-
-                        }}
-                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
-                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#56cdf1'}
-                    >
-                        {loading ? 'Changing' : 'Add Appointments'}
-                    </button>
-                      </Grid>
-                    </Grid>
-
-                    </form>
-                  <div>
-                    {successMessage && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>Added Appointments successfully!</p>}
-                    {errorMessage && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{errorMessage}</p>}
-                  </div>
-                </Container>
-              </Grid>
-            </Grid>
+            </form>
+            <div>
+              {successMessage && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>Added Appointments successfully!</p>}
+              {errorMessage && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{errorMessage}</p>}
+            </div>
+          </Container>
+        </Grid>
+      </Grid>
     </div>
   );
 };

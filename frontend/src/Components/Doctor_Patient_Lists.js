@@ -28,6 +28,7 @@ function ViewDoctorPatients() {
   const VideoCall = `/doctor-dashboard/${doctorID}/video`;
   const ViewFollowUpRequests = `/doctor/${doctorID}/follow-up-requests`;
   const pathToViewPrescriptionsForDoctor = `/doctor-dashboard/${doctorID}/viewDoctorPrescriptions`;
+  const ViewPharmacists = `/doctor-dashboard/${doctorID}/viewPharmacists`;
 
   useEffect(() => {
     axios
@@ -136,6 +137,11 @@ function ViewDoctorPatients() {
               <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={AddAvailableAppointments}>
                 <ListItemButton style={{ padding: '5px 10px' }}>
                   <ListItemText primary="Add Available Appointments" />
+                </ListItemButton>
+              </ListItem>
+              <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ViewPharmacists}>
+                <ListItemButton>
+                  <ListItemText primary="Pharmacists" />
                 </ListItemButton>
               </ListItem>
             </List>
