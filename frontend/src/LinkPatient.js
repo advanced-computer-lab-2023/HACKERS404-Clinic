@@ -162,7 +162,7 @@ function LinkPatient() {
                                         type="submit"
                                         variant="contained"
                                         style={{
-                                            backgroundColor: '#0066ff',
+                                            backgroundColor: '#56cdf1',
                                             color: 'white',
                                             padding: '15px 32px',
                                             textAlign: 'center',

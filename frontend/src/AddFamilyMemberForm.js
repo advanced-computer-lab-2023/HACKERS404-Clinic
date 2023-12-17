@@ -48,7 +48,7 @@ function AddFamilyMemberForm() {
 
   return (
     <div>
-      <AppBar  style={{ backgroundColor: '#0066ff' }}>
+      <AppBar style={{ backgroundColor: '#0066ff' }}>
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Add Family Member
@@ -56,7 +56,7 @@ function AddFamilyMemberForm() {
           <Button
             color="inherit"
             startIcon={<ExitToApp />}
-            style={{marginLeft: 300}}
+            style={{ marginLeft: 300 }}
             component={RouterLink}
             to={patientDashboard}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -171,7 +171,20 @@ function AddFamilyMemberForm() {
                   </FormControl>
                 </Grid>
                 <Grid item>
-                  <Button type="submit" variant="contained" color="primary">Submit Request</Button>
+                  <button type="submit" variant="contained" color="primary" style={{
+                    backgroundColor: '#56cdf1',
+                    color: 'black',
+                    padding: '15px 32px',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    display: 'inline-block',
+                    fontSize: '16px',
+                    margin: '4px 0px',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.3s ease',
+                    borderRadius: '4px',
+
+                  }}>Submit Request</button>
                 </Grid>
               </Grid>
             </form>
