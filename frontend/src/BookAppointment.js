@@ -1,4 +1,4 @@
-import { AppBar, Typography, Button, Toolbar, Container, FormControl, MenuItem, Select, TextField, Grid, ListItemButton, ListItemText, Paper, ListItem, List } from '@mui/material';
+import { AppBar, Typography, Button, Toolbar, Container, FormControl, MenuItem, Select, TextField, Grid, ListItemButton, ListItemText, Paper, ListItem, List, TableCell, TableRow, TableBody, Table, TableHead, Tab } from '@mui/material';
 import { AddCircleOutline, Accessibility, EditAttributes } from '@mui/icons-material';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
@@ -11,8 +11,9 @@ function BookAppointment({ myself }) {
     const date = searchParams.get('date');
     const sessionPrice = searchParams.get('sessionPrice');
     const location = searchParams.get('location');
-    const [onSite, setOnSite] = useState('');
+    const [onSite, setOnSite] = useState('Yes');
     const [nationalID, setNationalID] = useState('');
+    const [familyMemberData, setFamilyMemberData] = useState([]);
     const navigate = useNavigate();
     const patientDashboard = `/patient-dashboard/${patientID}`;
     const addFamilyMember = `/patient-dashboard/${patientID}/addFamilyMember`;
@@ -25,6 +26,16 @@ function BookAppointment({ myself }) {
     const viewPackagesAndSubscriptions = `/packages-and-subscriptions/${patientID}`;
     const viewFamilyMembers = `/patient-dashboard/${patientID}/viewFamilyMembers`;
     const uploadRemoveDocuments = `/patient-dashboard/${patientID}/editInfo`;
+
+    useEffect(() => {
+        axios.get(`http://localhost:8000/patient/viewRegisteredFamilyMembers/${patientID}`)
+            .then(response => {
+                setFamilyMemberData(response.data);
+            })
+            .catch(error => {
+                console.error('Error fetching doctor data:', error);
+            });
+    }, []);
 
     const createCheckoutSession = async (event) => {
         const data = {
@@ -106,73 +117,8 @@ function BookAppointment({ myself }) {
                 </Toolbar>
             </AppBar>
             <Grid container spacing={12}>
-                <Grid item xs={3}>
-                    <Paper style={{ backgroundColor: '#f7fcfe', color: 'black', marginTop: '100px', marginLeft: '10px' }}>
-                        <List>
-                            <ListItem style={{ color: 'white', fontFamily: 'Arial, sans-serif' }} >
-                                <ListItemButton style={{ backgroundColor: '#000000' }}>
-                                    <ListItemText primary="Navigate" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
-                                <ListItemButton>
-                                    <ListItemText primary="Dashboard" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={addFamilyMember}>
-                                <ListItemButton>
-                                    <ListItemText primary="Add Family Member" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewFamilyMembers}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Family Members" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewDoctors}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Doctors" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPrescriptions}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Perscription" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewAppointments}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Appointments" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={linkPatient}>
-                                <ListItemButton>
-                                    <ListItemText primary="Link Patient" />
-                                </ListItemButton>
-                            </ListItem>
-
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewHealthRecords}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Health Records" />
-                                </ListItemButton>
-                            </ListItem>
-
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={changePassword}>
-                                <ListItemButton>
-                                    <ListItemText primary="Change Password" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={viewPackagesAndSubscriptions}>
-                                <ListItemButton>
-                                    <ListItemText primary="View Packages and Subscription" />
-                                </ListItemButton>
-                            </ListItem>
-                            <ListItem style={{ color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={uploadRemoveDocuments}>
-                                <ListItemButton>
-                                    <ListItemText primary="Upload/Remove Documents" />
-                                </ListItemButton>
-                            </ListItem>
-                        </List>
-                    </Paper>
+                <Grid item xs={2}>
+                    {/* Ignore This Grid */}
                 </Grid>
                 <Grid item xs={8.5}>
                     <Container style={{ marginTop: '110px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX: 'auto', maxWidth: '100%' }}>
@@ -189,14 +135,14 @@ function BookAppointment({ myself }) {
                                 <Button color='primary' variant='contained' onClick={makeAppointmentWithWallet}>
                                     Pay With Wallet
                                 </Button>
-                                <br/><br/><br/>
+                                <br /><br /><br />
                                 <Button color='primary' variant='contained' onClick={createCheckoutSession}>
                                     Pay With Credit Card
                                 </Button>
                             </div>
                         ) : (
                             <div>
-                                <label>National ID: &nbsp;</label>
+                                {/* <label>National ID: &nbsp;</label>
                                 <TextField
                                     label='National ID'
                                     name='National ID'
@@ -204,19 +150,46 @@ function BookAppointment({ myself }) {
                                     size='small'
                                     type='text'
                                     onChange={e => setNationalID(e.target.value)}
-                                />
-                                <br /><br /><br />
+                                /> */}
                                 <label>On Site:&nbsp;</label>
-                                <FormControl>
+                                <FormControl fullWidth>
                                     <Select labelId="onSite" name="onSite" onChange={e => setOnSite(e.target.value)} displayEmpty value={onSite}>
                                         <MenuItem value="Yes"><em>Yes</em></MenuItem>
                                         <MenuItem value="No">No</MenuItem>
                                     </Select>
                                 </FormControl>
                                 <br /><br /><br />
+                                <Table style={{ width: '100%' }}>
+                                    <TableHead>
+                                        <TableRow>
+                                            <TableCell><b>Name</b></TableCell>
+                                            <TableCell><b>National ID</b></TableCell>
+                                            <TableCell><b>Age</b></TableCell>
+                                            <TableCell><b>Gender</b></TableCell>
+                                            <TableCell><b>Relation</b></TableCell>
+                                            <TableCell><b>Choose</b></TableCell>
+                                        </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                        {familyMemberData.map(familyMember => (
+                                            <TableRow key={familyMember._id}>
+                                                <TableCell>{familyMember.name}</TableCell>
+                                                <TableCell>{familyMember.nationalID}</TableCell>
+                                                <TableCell>{familyMember.age}</TableCell>
+                                                <TableCell>{familyMember.gender}</TableCell>
+                                                <TableCell>{familyMember.relation}</TableCell>
+                                                <TableCell>
+                                                    <Button color='primary' variant='contained' onClick={(e) => setNationalID(familyMember.nationalID)}>Choose</Button>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                                <br /><br />
                                 <Button color='primary' variant='contained' onClick={makeAppointmentForFamilyWithWallet}>
                                     Pay With Wallet
                                 </Button>
+                                <br /><br /><br />
                                 <Button color='primary' variant='contained' onClick={createCheckoutSessionForFamily}>
                                     Pay With Credit Card
                                 </Button>
